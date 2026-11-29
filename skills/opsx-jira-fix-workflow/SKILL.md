@@ -36,6 +36,7 @@ dependencies:
   - figma-pixel-verify
   - runtime-verification-discipline
   - context-budget-discipline
+  - observability-advisory-discipline
 ---
 
 # OPSX Jira Bug-Fix Workflow
@@ -289,6 +290,10 @@ Task requirements:
 - Include necessary test, verification, rollback, OpenSpec archive, and post-merge Jira-writeback steps.
 - No `TBD`, `TODO`, "handle appropriately", "similar to above", or other non-actionable descriptions.
 
+### Observability advisory (if provider installed)
+
+Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. Repair scenarios must also produce a verification spec for post-release validation. It is a no-op when the project has no provider installed.
+
 In manual mode, output the plan and pause; in auto mode, the normal case auto-advances to stage 6 — difficult or very-difficult cases must pause for confirmation.
 
 > 🚩 **Red Flags (stage 5)**:
@@ -383,6 +388,10 @@ Before merging or preparing to merge, confirm archiving is complete (consistent 
 - A PR with no associated change: Part A passes through, archiving not required.
 
 Default: after verification passes, archive first, confirm the `openspec/specs/` update and the `openspec/changes/archive/` move are in the diff, then deliver and close out.
+
+### Observability advisory (if provider installed)
+
+Follow `observability-advisory-discipline` at this exit with `stage=pre-delivery`, before `delivery-discipline`. If this issue has a verification checklist, write it back to Jira before `delivery-discipline` runs. It is a no-op when the project has no provider installed.
 
 ### 8.2 Commit & PR (`delivery-discipline`)
 
