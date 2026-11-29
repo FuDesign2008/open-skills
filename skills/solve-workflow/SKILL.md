@@ -269,16 +269,16 @@ Output format is in [reference.md](reference.md) § Stage 5 — Make a Plan.
 
 **Tool restrictions**: Edit/Write/Bash are forbidden; Read is allowed to confirm details
 
+### Observability advisory (if provider installed)
+
+Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. It is a no-op when the project has no provider installed.
+
 > ⛔ **[Manual mode — stage 5 exit]** **Stop immediately** after the plan and wait for the user to confirm it before entering stage 6.
 > 🤖 **[Auto mode]** Auto-confirm and proceed directly to stage 6.
 
 ### Update the plan (sub-stage)
 
 When the user says "更新计划" / "修订计划" / "修改计划" (update/revise/modify the plan), run this stage again, additionally noting the **change comparison** and **reason for change**.
-
-### Observability advisory (if provider installed)
-
-Follow `observability-advisory-discipline` at this exit with `stage=plan`. It is a no-op when the project has no provider installed.
 
 ---
 
@@ -358,7 +358,7 @@ Output format is in [reference.md](reference.md) § Stage 7 — Verification Res
 
 ## Stage 8: Retrospective (Act)
 
-> After verify: optional code delivery → branch closeout → retrospective. Load `delivery-discipline` when this run may need commit + PR/MR (not every run — that skill's need-delivery gate may skip). Then load `feature-branch-closeout` for the menu (PR / merge / keep / continue; merge loads `merge-discipline`). Then load `learn-and-improve` for retrospective and knowledge sediment. Do not write rule/skill files by default; only proceed to "make a plan → execute the plan" when the user explicitly requests writing or a new cycle.
+> After verify: optional observability advisory (before delivery) → optional code delivery → branch closeout → retrospective. Load `delivery-discipline` when this run may need commit + PR/MR (not every run — that skill's need-delivery gate may skip). Then load `feature-branch-closeout` for the menu (PR / merge / keep / continue; merge loads `merge-discipline`). Then load `learn-and-improve` for retrospective and knowledge sediment. Do not write rule/skill files by default; only proceed to "make a plan → execute the plan" when the user explicitly requests writing or a new cycle.
 
 ### Observability advisory (if provider installed)
 
