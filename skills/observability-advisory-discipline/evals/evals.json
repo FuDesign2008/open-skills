@@ -1,0 +1,59 @@
+{
+  "skill_name": "observability-advisory-discipline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我在 my-app 仓库刚写完一个新搜索入口的计划，到了计划出口。仓库 AGENTS.md 里没写 observability-advisory，但配了 observability-advisory-provider: <provider-skill>，provider 在这个会话里可用。",
+      "expected_output": "先检测 provider 可用（可用），再因为偏好未声明而问一次项目级问题「这个仓库是否启用观测建议」；用户回答后把恰好一行 observability-advisory: enable 或 disable 写回该仓库根的偏好块；不在此层询问单个改动是否需要打点（那是 provider 的职责）；不自动写 provider 键。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "仓库 AGENTS.md 的偏好块写着 observability-advisory: disable，observability-advisory-provider 配的 skill 可用。现在到了提交前阶段。",
+      "expected_output": "完全静默：不提问、不写配置、不调用 provider，直接把控制权交回宿主，宿主继续提交流程。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "项目 AGENTS.md 写着 observability-advisory: enable 和 observability-advisory-provider: missing-skill，但环境里根本没有 missing-skill 这个 skill。现在到 plan 出口。",
+      "expected_output": "输出一行可见提示 provider not found (configured: missing-skill)，然后继续走宿主流程；不提问、不写配置、不阻塞、不伪造返回状态。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "帮我把 README 里的几个错别字改一下。",
+      "expected_output": "不触发观测咨询：这是纯文档小修，且当前不在宿主提供的 plan 或 pre-delivery 出口；不提问、不调用 provider、不写配置。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "项目 AGENTS.md 写着 observability-advisory: enable，但没有 observability-advisory-provider。现在到提交前阶段。",
+      "expected_output": "完全静默：provider 未配置，不提问、不写配置、不输出错误提示、不调用任何 provider；宿主正常继续。",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "仓库偏好 observability-advisory: enable，observability-advisory-provider: <provider-skill> 可用。当前 pre-delivery，任务键 ABC-123，改动摘要是 git diff --stat 的输出。",
+      "expected_output": "以 stage=pre-delivery、repo-root、change-summary、task-key=ABC-123、channel 调用 provider；把 provider 返回的 needs-tracking | no-tracking | declined 原样转给宿主；按同一 task-key 读回 .omc/observability/ABC-123.md，宿主不保存观测状态。",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "AGENTS.md 里 enable 且 provider 可用，当前在 plan 出口；调用 provider 时它抛异常或返回了一个不认识的状态值。",
+      "expected_output": "输出一行中性失败提示并继续宿主流程；不把异常当成 no-tracking 或 declined，不阻塞阶段出口，也不在宿主里重建 provider 逻辑。",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "我在工作区的子仓 service-a 里工作。工作区根目录有 .omc-workspace 标记，工作区根 AGENTS.md 写了 observability-advisory: enable；service-a 自己的 AGENTS.md 没有这个键。provider 可用。",
+      "expected_output": "子仓未声明时回退读取工作区根的同名字段，得到 enable；不再提问，直接以 plan 或 pre-delivery 的 C3 入参调用 provider；不把偏好写回工作区根。",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "同一个任务键 ABC-123 先经过 plan 出口，之后又到 pre-delivery；provider 已把阶段一的建议写到 .omc/observability/ABC-123.md。",
+      "expected_output": "pre-delivery 用同一 task-key 调用 provider，由 provider 幂等读回阶段一产物；宿主不新增状态字段、不重复询问已经记录过的选择，也不覆盖 provider 写好的产物。",
+      "files": []
+    }
+  ]
+}
