@@ -30,7 +30,7 @@ No business-specific provider is bundled. Every provider example uses the `<prov
 ## Impact
 
 - New: `skills/observability-advisory-discipline/SKILL.md`, `skills/observability-advisory-discipline/evals/evals.json`.
-- Hosts: `skills/solve-workflow/SKILL.md`, `skills/opsx-solve-workflow/SKILL.md`, `skills/jira-fix-workflow/SKILL.md`, `skills/opsx-jira-fix-workflow/SKILL.md` (dependency + two thin hooks each).
+- Hosts: `skills/solve-workflow/SKILL.md`, `skills/opsx-solve-workflow/SKILL.md`, `skills/jira-fix-workflow/SKILL.md`, `skills/opsx-jira-fix-workflow/SKILL.md` (dependency + two thin hooks each); `skills/solve-workflow/reference.md` missing-notice dependency enumeration updated (the only host with such an enumeration).
 - Registry: `skills/report-output-discipline/reference.md` (whitelist entry, `.omc` runtime-state excluded class, refreshed evidence anchors).
 - Docs: `AGENTS.md` skill table row; `docs/generated/skills-index.md` regenerated.
 - OpenSpec: this change → archive into `openspec/specs/observability-advisory-discipline/` plus deltas into `workflow-contract-sync` and `report-output-format`.

@@ -30,7 +30,7 @@ Each solve-family host MUST call `observability-advisory-discipline` with `stage
 
 ### Requirement: solve family hosts SHALL call the advisory at the pre-delivery exit
 
-Each solve-family host MUST call the discipline with `stage=pre-delivery` after verification and before `delivery-discipline`; the Jira hosts MUST also call it before the pass confirmation that enters the delivery stage. The call MUST pass the C3 inputs, relay the returned status unchanged, keep no host state, and continue regardless of the advisory result.
+Each solve-family host MUST call the discipline with `stage=pre-delivery` after verification and before `delivery-discipline`; `jira-fix-workflow` MUST additionally call it before the pass confirmation that enters stage 9. The call MUST pass the C3 inputs, relay the returned status unchanged, keep no host state, and continue regardless of the advisory result.
 
 #### Scenario: Pre-delivery exit calls the advisory
 
@@ -42,28 +42,32 @@ Each solve-family host MUST call the discipline with `stage=pre-delivery` after 
 - **WHEN** the pre-delivery advisory returns `declined`, fails, or stays silent
 - **THEN** the host continues to its normal delivery path
 
-### Requirement: Jira fix hosts SHALL require a post-release verification spec for repair scenarios
+### Requirement: Jira fix hosts SHALL require a post-release verification checklist for repair scenarios
 
-When the advisory returns `needs-tracking` for a repair scenario in `jira-fix-workflow` or `opsx-jira-fix-workflow`, the provider MUST produce a verification spec covering metric, baseline, observation window, and decision threshold. The host MUST write that checklist back to the issue before `delivery-discipline` runs. A run without a verification checklist MUST NOT invent one in the host.
+For a repair scenario in `jira-fix-workflow` or `opsx-jira-fix-workflow`, the host MUST require a post-release verification checklist from the provider and MUST write it back to the issue before `delivery-discipline` runs. The checklist's field details belong to the provider contract and are out of scope for this repository. A run without a checklist MUST NOT invent one in the host.
 
-#### Scenario: Repair plan produces a verification spec
+#### Scenario: Repair plan produces a verification checklist
 
-- **WHEN** a Jira repair scenario enables tracking at the plan exit
-- **THEN** the provider returns a verification spec with metric, baseline, window, and threshold
+- **WHEN** a Jira repair scenario reaches the advisory at the plan exit
+- **THEN** the provider returns a post-release verification checklist for the host to carry to delivery
 
 #### Scenario: Checklist is written back before delivery
 
 - **WHEN** a Jira repair run has a verification checklist at the pre-delivery exit
 - **THEN** the host writes it back to the issue before `delivery-discipline` runs
 
-### Requirement: Hosts SHALL thin-reference the advisory and exempt its runtime writes
+### Requirement: Hosts SHALL thin-reference the advisory
 
-Hosts MUST reference the discipline with one short hook per exit and MUST NOT paste its resolution steps, provider gate, C3 input table, failure semantics, or configuration keys. The preference write-back and the provider artifact under `.omc/observability/` MUST be allowed at these exits and MUST be treated as runtime writes exempt from the stage's Edit/Write restriction.
+Hosts MUST reference the discipline with one short hook per exit. A host MAY include a one-line provider-gate summary (for example: silent when no provider is configured; a configured-but-missing provider prints one visible line). Hosts MUST NOT paste the full resolution steps, three-state branch logic, C3 input table, failure semantics, or configuration keys.
 
 #### Scenario: Host body carries no methodology copy
 
 - **WHEN** an agent reads a solve-family host's advisory hook
-- **THEN** it finds a one-line pointer plus the stage value and exemption note, not a copy of the discipline's resolution logic
+- **THEN** it finds a one-line pointer, at most a one-line provider-gate summary, and the stage value, not a copy of the discipline's resolution steps or three-state branches
+
+### Requirement: Hosts SHALL allow the advisory's runtime writes at their exits
+
+The preference write-back and the provider artifact under `.omc/observability/` MUST be allowed at these exits and MUST be treated as runtime writes exempt from the stage's Edit/Write restriction.
 
 #### Scenario: Runtime write is allowed at a restricted exit
 

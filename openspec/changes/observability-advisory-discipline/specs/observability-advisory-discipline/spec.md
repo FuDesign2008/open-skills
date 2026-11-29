@@ -2,12 +2,17 @@
 
 ### Requirement: Advisory runs only at host-provided exits
 
-The skill MUST act only at the two stages a host passes: `plan` and `pre-delivery`. Any other `stage` value MUST be a no-op that returns control to the host without a message. The skill MUST NOT use a timer, scan repositories on its own, or invent a call point the host did not provide.
+The skill MUST act only at the two stages a host passes: `plan` and `pre-delivery`. Any other `stage` value MUST be a no-op that returns control to the host without a message. The skill MUST NOT use a timer, scan repositories on its own, or invent a call point the host did not provide. When a human invokes it directly, the caller MUST supply `stage` as `plan` or `pre-delivery`.
 
 #### Scenario: Unknown stage is a no-op
 
 - **WHEN** a host passes a `stage` other than `plan` or `pre-delivery`
 - **THEN** the skill returns control silently and performs no lookup, question, write, or invocation
+
+#### Scenario: Direct invocation supplies a stage
+
+- **WHEN** a human invokes the skill without a host
+- **THEN** the caller supplies `stage` as `plan` or `pre-delivery`, and any other value is a no-op
 
 ### Requirement: Skill is user-invocable and stays neutral
 

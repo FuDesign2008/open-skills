@@ -54,6 +54,14 @@ The provider writes `.omc/observability/<task-key>.md` and is idempotent by task
 
 The plan and pre-delivery exits may restrict Edit/Write for normal host work. The preference write-back and the provider artifact are explicitly allowed there, so the advisory does not fight the host's stage restriction.
 
+### Hosts may keep a one-line provider-gate summary
+
+Thin reference forbids copying resolution steps and three-state branches, not every sentence about the gate. A single line stating that an unconfigured provider is silent and a configured-but-missing provider prints one visible line is allowed, because it tells the agent which path the exit takes. The authoritative order and details remain in the discipline.
+
+### The report-output-format delta merges into the existing exception list
+
+The delta adds `.omc` runtime state as an excluded class beside the capability's existing exception enumeration. On archive it must be merged into that single exception list; two parallel lists must not survive. This round only records the merge obligation.
+
 ## Risks / Trade-offs
 
 - **Noise** → three-state preference, provider gate, and unattended no-ask behavior keep the capability silent by default.

@@ -17,7 +17,8 @@
 - [x] 3.2 Add the `stage=plan` hook after plan production and before the mode-exit decision
 - [x] 3.3 Add the `stage=pre-delivery` hook after verification and before `delivery-discipline`
 - [x] 3.4 Require a post-release verification spec for Jira repair scenarios and write the checklist back before delivery
-- [x] 3.5 Keep hooks thin: no resolution steps, provider gate, C3 table, or failure semantics copied into hosts
+- [x] 3.5 Keep hooks thin: one-line pointer and at most a one-line provider-gate summary; no resolution steps, three-state branches, C3 table, or failure semantics copied into hosts
+- [x] 3.6 Update the `skills/solve-workflow/reference.md` missing-notice dependency enumeration (the only host with such an enumeration) to include the new dependency
 
 ## 4. Registry and docs
 
@@ -25,10 +26,11 @@
 - [x] 4.2 Document `.omc` runtime state as an excluded class
 - [x] 4.3 Refresh evidence anchors affected by the host line shifts
 - [x] 4.4 Add the AGENTS.md skill-table row and regenerate `docs/generated/skills-index.md`
+- [x] 4.5 Record the archive-time obligation to merge the `.omc` requirement into the existing report-output-format exception list
 
 ## 5. Verification
 
 - [x] 5.1 Run `openspec validate observability-advisory-discipline --strict` when the CLI is available
 - [x] 5.2 Run `npm test` (`node --test`)
-- [x] 5.3 Run `npm run lint:deid` and confirm no internal-identifier hits
+- [x] 5.3 Run `npm run lint:deid`; note that the script does not scan `openspec/`, so also grep this change directory manually for internal identifiers
 - [x] 5.4 Run `npm run lint:skill-description` on the new skill description
