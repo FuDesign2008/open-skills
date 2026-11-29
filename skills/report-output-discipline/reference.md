@@ -44,7 +44,7 @@ Single source of truth for artifact format decisions. Column order is fixed and 
 
 Skills with no registered product. A skill absent from both this list and the table fails the coverage test.
 
-These produce only excluded classes — source or test files, version declarations, external-system writes, evidence screenshots, unpacked payloads, in-session scripts — or delegate their output to a skill that already holds a row:
+These produce only excluded classes — source or test files, version declarations, external-system writes, `.omc` runtime state, evidence screenshots, unpacked payloads, in-session scripts — or delegate their output to a skill that already holds a row:
 
 - `ai-proxy-discipline`, `analysis-core`, `article-writer`, `astrill-control`, `browser-debug-toolkit`, `clarifying-question-discipline`, `code-design-review`, `completion-evidence-discipline`, `decision-fog-discipline`, `delivery-discipline`, `design-approval-gate`, `effective-web-research`, `feature-branch-closeout`, `git-branch-protect`, `git-commit`, `git-conflict-resolve`, `git-release-start`, `git-worktree-discipline`, `hybrid-debug`, `intake-interview-discipline`, `jira-fix-queue`, `jira-status-lifecycle`, `jira-status-writeback`, `jira-wiki-markup`, `known-issue-research`, `macos-permission-align`, `merge-discipline`, `multi-agent-debate`, `node-version-discipline`, `observability-advisory-discipline`, `opsx-jira-fix-queue`, `opsx-workspace-gate`, `pr-code-review`, `report-output-discipline`, `runtime-evidence-debug`, `runtime-verification-discipline`, `session-cleanup`, `solve-workflow`, `solution-review`, `staged-review-flow`, `system-browser-open-discipline`, `test-first-discipline`, `test-suite-ensure`, `think-big`, `typescript-check`, `upstream-dependency-debug`, `workflow-mode-lifecycle`, `write-workflow`, `xquik-social-data`
 
@@ -54,7 +54,7 @@ Whitelist changes record their reason here:
 - 2026-11-05 — `jira-status-lifecycle` only decides external Jira status transitions. It does not write a repository report.
 - 2026-11-11 — `system-browser-open-discipline` only directs human-view opens to the system default browser; it does not write a repository report.
 - 2026-11-23 — `macos-permission-align` guides macOS Privacy & Security grant alignment in-session; it does not write a repository report product.
-- 2026-11-29 — `observability-advisory-discipline` is a host discipline; its only artifact is the provider-written runtime state at `.omc/observability/<task-key>.md`, so it does not write a repository report product.
+- 2026-11-29 — `observability-advisory-discipline` is a host discipline; its only outputs are provider-written runtime state at `.omc/observability/<task-key>.md` plus one written-back preference line, so it does not write a repository report product.
 
 ## Renderer
 

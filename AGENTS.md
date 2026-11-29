@@ -126,6 +126,7 @@ open-skills/
 | decision-fog-discipline | 工作流纪律 | 无 |
 | intake-interview-discipline | 工作流纪律 | clarifying-question-discipline、decision-fog-discipline |
 | ai-proxy-discipline | 工作流纪律 | intake-interview-discipline（缺席模式的 AI 代理：有界授权章程+对抗协议+账本集成；goal-driven 双 host opt-in 引用） |
+| observability-advisory-discipline | 工作流纪律 | 无（可选观测建议扩展点；宿主在 plan / pre-delivery 出口经 frontmatter `dependencies` 引用，未配置 provider 时静默） |
 | git-worktree-discipline | 工作流纪律 | 无 |
 | merge-discipline | 合并纪律 | pr-code-review |
 | pr-code-review | 审查 | 无 |
