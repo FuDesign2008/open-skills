@@ -2,7 +2,7 @@
 name: observability-advisory-discipline
 version: "1.0.0"
 user-invocable: true
-description: "Neutral optional observability advisory extension point for workflow hosts: resolve the project preference and a configured provider skill, then ask once whether the change needs tracking and hand off to that provider. Use at a plan-stage exit or a pre-delivery exit, or when the user asks 「要不要打点」「埋点建议」「观测建议」「要不要做观测」 / \"observability advisory\", \"should we add tracking\". Do NOT use for business-specific event design, metric queries, or post-release verification — those belong to the provider skill — and do not use on hosts that expose no plan or pre-delivery call point."
+description: "Neutral optional observability advisory extension point for workflow hosts: resolve the project preference and a configured provider skill, then ask once whether this repository should enable the advisory and hand off to that provider. Use at a plan-stage exit or a pre-delivery exit, or when the user asks 「要不要打点」「埋点建议」「观测建议」「要不要做观测」 / \"observability advisory\", \"should we add tracking\". Do NOT use for business-specific event design, metric queries, or post-release verification — those belong to the provider skill — and do not use on hosts that expose no plan or pre-delivery call point."
 ---
 
 # Observability Advisory Discipline
@@ -69,6 +69,8 @@ The question at this layer is **project-level** — "should this repository use 
 
 Ask with one structured single-select question and a recommended option when a default is reasonable; fall back to plain prose when the session has no structured question capability.
 
+**Unattended runs never ask.** When no interactive user is present — non-interactive `claude -p`, a goal-driven queue, or any channel that cannot answer — do not ask. Treat undeclared as "skip for this run", do not write the preference back, and leave the project-level question to the next attended run. When `ai-proxy-discipline` is active, the host proxy answers in the human's seat instead of blocking.
+
 ## Provider invocation contract (C1–C4)
 
 **C1 — configuration keys.** `observability-advisory` takes `enable` or `disable`; undeclared means ask. `observability-advisory-provider` holds the provider skill name. These two keys are the whole configuration surface.
@@ -77,18 +79,21 @@ Ask with one structured single-select question and a recommended option when a d
 
 **C3 — call inputs.** Pass `stage` (`plan` or `pre-delivery`), `repo-root`, `change-summary`, `task-key`, and `channel`. Do not require additional fields; if the provider skill declares optional extras, supply them only when the host already has the data.
 
-**C4 — artifact and idempotency.** The provider writes its output to `<repo-root>/.omc/observability/<task-key>.md` and must be idempotent by `task-key`. The `pre-delivery` call reads back the `plan` artifact for the same task key; neither stage re-asks what that artifact already answers.
+**C4 — artifact and idempotency.** The provider writes its output to `<repo-root>/.omc/observability/<task-key>.md` and must be idempotent by `task-key`. Sanitize `task-key` for the filename by replacing `/` and spaces with `-` so the `plan` and `pre-delivery` calls map to the same file. The `pre-delivery` call reads back the `plan` artifact for the same task key; neither stage re-asks what that artifact already answers.
 
 The host keeps no observability state. Cross-stage continuity lives in the artifact, keyed by `task-key`, so an interrupted run resumes without replaying the plan-stage conversation.
 
 ## Failure semantics
 
-The advisory never blocks the host.
+Under no circumstances does the advisory block or hang the host.
 
+- No interactive user, or a non-interactive / unattended run (`claude -p`, a goal-driven queue, any channel that cannot answer) → do not ask. Treat undeclared as "skip for this run", do not write the preference back, and leave the project-level question to the next attended run. When `ai-proxy-discipline` is active, answer through the host proxy instead of a human.
 - Provider throws, fails to load at invocation time, or returns an unrecognized status → print one neutral line naming the provider and the failure, then continue the host workflow. Borrow the `provider not found (configured: <name>)` shape for a missing skill; use a similarly plain line for other failures.
 - Artifact missing at `pre-delivery` → let the provider recreate it. Do not reconstruct provider content inside the host.
 - Configuration file unreadable → treat the key as undeclared, with the provider gate from step 3 still applied.
 - A failed advisory never changes the host's stage-exit decision.
+
+The preference write-back and the provider's `.omc/observability/` artifact are runtime and configuration writes. They are allowed at these exits and are not subject to the host stage's Edit/Write restriction.
 
 ## Writing the preference back
 

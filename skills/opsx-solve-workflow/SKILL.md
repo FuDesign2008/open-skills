@@ -268,7 +268,7 @@ Load `staged-review-flow` and execute its full review contract. This workflow's 
 
 ### Observability advisory (if provider installed)
 
-Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. It is a no-op when the project has no provider installed.
+Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
 
 In manual mode, output the plan and pause; wait for user confirmation before entering stage 6.
 
@@ -352,7 +352,7 @@ If `openspec-archive-change` fails, do **not** manually manipulate the `openspec
 
 ### Observability advisory (if provider installed)
 
-Follow `observability-advisory-discipline` at this exit with `stage=pre-delivery`, before `delivery-discipline`. It is a no-op when the project has no provider installed.
+Follow `observability-advisory-discipline` at this exit with `stage=pre-delivery`, before `delivery-discipline`. It runs after archive confirmation and before delivery — the "hook before the exit wait" rule governs the plan-stage hook, not this one. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
 
 After archiving, always check the diff to confirm both the main-specs update and the archive-directory move landed in the project root's git working-tree changes. Then load `delivery-discipline` when this run may need commit + PR/MR (archive diffs usually need delivery; the skill's need-delivery gate may still skip). Then load `feature-branch-closeout` for the closeout menu (PR / merge / keep / continue). Never declare completion while tests haven't passed, archiving isn't complete, or the diff hasn't been reviewed.
 

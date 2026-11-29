@@ -271,7 +271,7 @@ Output format is in [reference.md](reference.md) § Stage 5 — Make a Plan.
 
 ### Observability advisory (if provider installed)
 
-Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. It is a no-op when the project has no provider installed.
+Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
 
 > ⛔ **[Manual mode — stage 5 exit]** **Stop immediately** after the plan and wait for the user to confirm it before entering stage 6.
 > 🤖 **[Auto mode]** Auto-confirm and proceed directly to stage 6.
@@ -362,7 +362,7 @@ Output format is in [reference.md](reference.md) § Stage 7 — Verification Res
 
 ### Observability advisory (if provider installed)
 
-Follow `observability-advisory-discipline` at this exit with `stage=pre-delivery`, before `delivery-discipline`. It is a no-op when the project has no provider installed.
+Follow `observability-advisory-discipline` at this exit with `stage=pre-delivery`, before `delivery-discipline`. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
 
 ### Optional delivery (`delivery-discipline`)
 
