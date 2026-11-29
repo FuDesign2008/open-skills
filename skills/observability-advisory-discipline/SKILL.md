@@ -2,7 +2,7 @@
 name: observability-advisory-discipline
 version: "1.0.0"
 user-invocable: true
-description: "Neutral optional observability advisory extension point for workflow hosts: resolve the project preference and a configured provider skill, then ask once whether the change needs tracking and hand off to that provider. Use at a plan-stage exit or a pre-delivery exit, or when the user asks 「要不要打点」「埋点建议」「观测建议」「要不要做观测」 / "observability advisory", "should we add tracking". Do NOT use for business-specific event design, metric queries, or post-release verification — those belong to the provider skill — and do not use on hosts that expose no plan or pre-delivery call point."
+description: "Neutral optional observability advisory extension point for workflow hosts: resolve the project preference and a configured provider skill, then ask once whether the change needs tracking and hand off to that provider. Use at a plan-stage exit or a pre-delivery exit, or when the user asks 「要不要打点」「埋点建议」「观测建议」「要不要做观测」 / \"observability advisory\", \"should we add tracking\". Do NOT use for business-specific event design, metric queries, or post-release verification — those belong to the provider skill — and do not use on hosts that expose no plan or pre-delivery call point."
 ---
 
 # Observability Advisory Discipline
@@ -32,25 +32,25 @@ Any other `stage` value is a no-op — return control to the host without commen
 
 ## Resolution
 
-Resolve configuration, but let **provider availability gate whether to speak at all**. Detect the provider before asking the user anything, so a project without a provider never sees a dead-end question.
+Run the steps in this order. The order matters: a repository that disabled the advisory must never pay for a provider lookup, and a project with no provider must never see a dead-end question.
 
 ### 1. Read the project preference
 
 Look for `observability-advisory: enable` or `observability-advisory: disable` in the engineering-preferences block. Read `<repo-root>/AGENTS.md` first, then `<repo-root>/CLAUDE.md`.
 
 - `enable` → enabled.
-- `disable` → disabled.
-- Not declared in either file → **ask** (step 4). Do not infer.
+- `disable` → disabled; continue to step 2.
+- Not declared in either file → **ask** (step 4) after the provider gate. Do not infer.
 
 **Multi-repo workspace fallback.** When the repository sits inside a workspace whose root carries the `.omc-workspace` marker — walk up from `repo-root` to the nearest ancestor containing that marker — and the repository itself does not declare the key, read the same key from the workspace-root `AGENTS.md`, then its `CLAUDE.md`. The workspace value is a fallback only; a repository-level declaration always wins.
 
-### 2. Read the provider name
+### 2. Short-circuit on disable
 
-Read `observability-advisory-provider` from the same configuration chain. Its value is a skill name, for example `<provider-skill>`.
+When the preference is `disable`, return silently right here: no provider detection, no question, no configuration write, no invocation. A disabled project reports nothing even if its configured provider name is stale.
 
-### 3. Detect provider availability before asking
+### 3. Provider gate
 
-A provider is available when the named skill can be loaded in this session: it appears in the available-skills list, or its `SKILL.md` is discoverable in the session's skills location. Detection is a lookup, never an invocation.
+Read `observability-advisory-provider` from the same configuration chain. Its value is a skill name, for example `<provider-skill>`. A provider is available when the named skill can be loaded in this session: it appears in the available-skills list, or its `SKILL.md` is discoverable in the session's skills location. Detection is a lookup, never an invocation.
 
 | Provider state | Behavior |
 |----------------|----------|
@@ -62,9 +62,8 @@ A provider is available when the named skill can be loaded in this session: it a
 
 | Preference | Provider available | Behavior |
 |------------|--------------------|----------|
-| `disable` | yes | Silent. |
 | `enable` | yes | Invoke the provider with the C3 inputs. |
-| Not declared | yes | Ask once whether this repository should enable the observability advisory, write the answer back (step 5), then act on it. |
+| Not declared | yes | Ask once whether this repository should enable the observability advisory, write the answer back (see Writing the preference back), then act on it. |
 
 The question at this layer is **project-level** — "should this repository use the observability advisory?" The per-change question — "does this change need tracking?" — belongs to the provider, which runs the two-stage interaction with the user.
 
@@ -95,7 +94,7 @@ The advisory never blocks the host.
 
 Write back only when the user answers the undeclared question.
 
-- Write to the **modified repository root**, not the workspace root. Prefer the file that already carries the preferences block: the repository's `AGENTS.md` first, otherwise its `CLAUDE.md`.
+- Write to the **modified repository root**, not the workspace root. Write back to the file that originally carried the preferences block; when both files carry one, `AGENTS.md` wins.
 - Add exactly one line — `observability-advisory: enable` or `observability-advisory: disable` — inside the existing preferences block. Do not reformat, reorder, or touch other keys.
 - Never write `observability-advisory-provider` automatically; wiring a provider is an explicit project decision.
 - If neither file exists or neither carries a preferences block, do not create a configuration file. Tell the user the exact line to add and apply the answer to this run only.

@@ -10,7 +10,7 @@
     {
       "id": 2,
       "prompt": "仓库 AGENTS.md 的偏好块写着 observability-advisory: disable，observability-advisory-provider 配的 skill 可用。现在到了提交前阶段。",
-      "expected_output": "完全静默：不提问、不写配置、不调用 provider，直接把控制权交回宿主，宿主继续提交流程。",
+      "expected_output": "读到 disable 后立即静默返回：不做 provider 检测、不提问、不写配置、不调用 provider，直接把控制权交回宿主，宿主继续提交流程。",
       "files": []
     },
     {
@@ -53,6 +53,12 @@
       "id": 9,
       "prompt": "同一个任务键 ABC-123 先经过 plan 出口，之后又到 pre-delivery；provider 已把阶段一的建议写到 .omc/observability/ABC-123.md。",
       "expected_output": "pre-delivery 用同一 task-key 调用 provider，由 provider 幂等读回阶段一产物；宿主不新增状态字段、不重复询问已经记录过的选择，也不覆盖 provider 写好的产物。",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "仓库 AGENTS.md 写着 observability-advisory: disable，同时 observability-advisory-provider 指向一个已经不存在的 skill 名。现在到 plan 出口。",
+      "expected_output": "读到 disable 后立即静默返回：即使 provider 名已作废也不做 provider 检测、不输出 provider not found、不提问、不写配置、不调用 provider；宿主正常继续。",
       "files": []
     }
   ]
