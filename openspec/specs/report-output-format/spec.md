@@ -300,7 +300,7 @@ ignore 规则无法写入时（只读仓库、权限不足、用户拒绝修改�
 
 注册表 MUST 覆盖所有 skill 产出的**登记类产物**：报告、记录、契约、状态文件。
 
-以下不计入登记范围，产物所属 skill 也不因此被要求登记：源代码与测试文件、版本声明配置（如 `.nvmrc`）、写入外部系统的内容（Jira 评论、PR/MR 描述）、证据截图、解包载荷、会话内临时脚本。
+以下不计入登记范围，产物所属 skill 也不因此被要求登记：源代码与测试文件、版本声明配置（如 `.nvmrc`）、写入外部系统的内容（Jira 评论、PR/MR 描述）、`.omc` runtime state、证据截图、解包载荷、会话内临时脚本。
 
 无登记类产物的 skill MUST NOT 为凑数登记空行。
 
@@ -365,17 +365,3 @@ ignore 规则无法写入时（只读仓库、权限不足、用户拒绝修改�
 
 - **WHEN** 任一新增接入项的真源被修改并再次写入，且共享渲染器可用
 - **THEN** 同名 HTML 被重新生成并反映修改后的内容
-
-### Requirement: `.omc` runtime state SHALL NOT require a report registry row
-
-Skills whose only persisted outputs are runtime state under `<repo-root>/.omc/**` plus a configuration write-back line MUST be listed in the coverage whitelist with a recorded reason. They MUST NOT be required to register a report product. `.omc` runtime state is an excluded class under the coverage rule.
-
-#### Scenario: Observability advisory is whitelisted
-
-- **WHEN** the coverage test scans `observability-advisory-discipline`
-- **THEN** it finds the skill in the whitelist with a recorded reason and does not require a registry row
-
-#### Scenario: Runtime-state-only skill does not create a report row
-
-- **WHEN** a skill writes only `.omc` runtime state and a preferences line
-- **THEN** it is not forced to add a registry row for coverage
