@@ -292,7 +292,7 @@ Task requirements:
 
 ### Observability advisory (if provider installed)
 
-Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. Repair scenarios must also produce a verification spec for post-release validation. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
+Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. Repair scenarios must also produce a verification checklist for post-release validation. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
 
 In manual mode, output the plan and pause; in auto mode, the normal case auto-advances to stage 6 — difficult or very-difficult cases must pause for confirmation.
 
