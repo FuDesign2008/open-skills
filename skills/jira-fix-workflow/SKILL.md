@@ -36,6 +36,7 @@ dependencies:
   - runtime-verification-discipline
   - ai-proxy-discipline
   - context-budget-discipline
+  - observability-advisory-discipline
 ---
 
 # Jira Bug-Fix Workflow
@@ -207,6 +208,10 @@ Output: list → expanded detail → **one** comparison table (see reference.md 
 
 Must include: root-cause/solution recap, architecture (optional Mermaid), file change table, order, test scenarios, impact scope, rollback. Save `04-plan.md`.
 
+### Observability advisory (if provider installed)
+
+Follow `observability-advisory-discipline` with `stage=plan` after the plan is produced and before the mode-exit stop/auto decision. Repair scenarios must also produce a verification checklist for post-release validation. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
+
 | Scenario | Behavior |
 |------|------|
 | 🤖 Normal | Auto→7 |
@@ -246,6 +251,10 @@ Checks that stay with the host, not delegated through roles: Figma verification,
 |------|------|
 | ✅ | →9 |
 | ❌ | Implementation error→7; solution flaw→5; incomplete root cause→3 |
+
+### Observability advisory (if provider installed)
+
+On the ✅ path, follow `observability-advisory-discipline` with `stage=pre-delivery` before presenting the pass confirmation and entering stage 9, and before `delivery-discipline`. If this issue has a verification checklist, write it back to Jira before `delivery-discipline` runs. It is silent when no provider is configured; a configured-but-missing provider prints one visible line. Its preference write-back and provider artifact are runtime writes allowed at this exit, exempt from the stage's Edit/Write restriction.
 
 🤖 auto-rolls back on under-threshold results, capped at 2, then pauses. 👤 waits for "通过" (pass) / "返回修复" (return to fix) / "重选方案" (reselect solution). Save `06-verification.md`.
 
