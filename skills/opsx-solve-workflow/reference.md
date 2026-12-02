@@ -12,8 +12,8 @@ Stage-2 analysis methodology lives in `analysis-core` (not repeated here).
 【Problem restatement】...
 (describe only the user's intent and symptoms — no root-cause judgment or fix suggestion; technical conclusions belong to stage 2)
 【Key elements】Goal: ... / Constraints: ... / Background: ... / Expected outcome: ...
-【OpenSpec change】Suggested change name: ...
-【Confirmation needed】Proceed with this change?
+【OpenSpec change】Settled change name: ... (announced; not a naming pause)
+【Confirmation needed】Problem understanding confirmed? Proceed to create the change and enter Stage 2?
 ```
 
 ---
