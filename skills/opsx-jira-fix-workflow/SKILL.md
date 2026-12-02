@@ -1,6 +1,6 @@
 ---
 name: opsx-jira-fix-workflow
-version: "1.30.0"
+version: "1.31.0"
 user-invocable: true
 description: "OpenSpec-flavored end-to-end Jira bug-fix workflow that persists root cause, behavior change, fix plan, verification, and archive into OpenSpec artifacts (openspec/changes/<name>/, archived into openspec/specs/) instead of leaving them only in chat context or Jira comments. Use when a Jira issue needs long-term behavioral-contract traceability, team review, or auditability. Do NOT use for a quick fix needing no traceability — use jira-fix-workflow instead. Triggers：「opsx-jira-fix」「OpenSpec Jira 修复」「规范化修复 Jira」「opsx修复Jira」「Jira OpenSpec 修复」「opsx自动修复Jira」「用OpenSpec修复Jira」「opsx-jira-fix-workflow」；「ai-proxy 模式」「AI 代理模式」「切换 ai-proxy」 / opsx jira fix, OpenSpec Jira fix workflow, ai-proxy mode, switch to ai-proxy."
 dependencies:
@@ -125,7 +125,7 @@ Any key check failing pauses the flow — do not enter the fix:
 3. Check Git status: auto mode may stash; manual mode prompts the user to handle it.
 4. **OpenSpec workspace and native-skill gate**: load `opsx-workspace-gate` and run its project-root location, `openspec/` check, and exact native-OPSX-skill gate; continue this workflow once it passes.
 5. Check OpenSpec commands (run from the project root): prefer `openspec list`, `openspec status`, `openspec validate`.
-6. When continuing a fix, locate the OpenSpec change first: prefer inferring it from the current branch name; then search `openspec/changes/*/{proposal.md,design.md,tasks.md}` for the Jira ID; then check the PR/MR description for an OpenSpec change path; if still not uniquely determined, ask the user exactly 1 question to confirm the change name. Once located, recover progress from `openspec status --change <name>`, `openspec show <change-name>`, `design.md`, `tasks.md` checkboxes, and the current Git branch.
+6. When continuing a fix, locate the OpenSpec change first: prefer inferring it from the current branch name; then search `openspec/changes/*/{proposal.md,design.md,tasks.md}` for the Jira ID; then check the PR/MR description for an OpenSpec change path; if still not uniquely determined, ask the user exactly 1 question to disambiguate which existing change to reuse (locate-existing-change, not a new-name approval gate). Once located, recover progress from `openspec status --change <name>`, `openspec show <change-name>`, `design.md`, `tasks.md` checkboxes, and the current Git branch.
 
 ## OpenSpec record model
 
@@ -158,9 +158,9 @@ Never create an extra local runtime directory for an OPSX Jira fix. To continue 
 | Stage | Manual mode | Auto mode |
 |------|---------|---------|
 | 0 Prerequisite check | Git not clean → prompt the user | Git not clean → auto-stash |
-| 1 Read Jira | Output a candidate change name, wait for confirmation | Auto-create a draft change |
+| 1 Read Jira | Settle/announce change name, create draft (no name wait) | Settle/announce change name, create draft |
 | 2 Analyze the problem | Same as auto mode | Same as manual mode |
-| 3 Create the change | Create after the user confirms the name | Auto-generate and create |
+| 3 Create the change | Validate/complete artifacts; no name re-confirm | Validate/complete artifacts; no name re-confirm |
 | 4 Explore solutions | Output the solution table and pause for the user's pick | Auto-pick the best solution |
 | 5 Make the plan | Output the plan and pause for confirmation | Normal: auto-advance to stage 6; difficult/very-difficult: pause |
 | 6 Execute & verify | Same as auto mode | Same as manual mode |
@@ -178,11 +178,11 @@ Read the latest Jira data and write it into OpenSpec artifacts as early as possi
 - Attachments, comments, historical context
 - Data source (live / cache / user-provided)
 
-Once stage 1 completes, an OpenSpec change must be determined or created:
+Once stage 1 completes, an OpenSpec change must be determined or created (naming is not a pause gate):
 
-- Auto mode: create a draft change per stage 3's naming rule, and write the Jira context into `design.md`.
-- Manual mode: output a candidate change name and wait for confirmation; do not enter deep analysis before confirmation.
-- Continue fixing: reuse the existing change located in stage 0, and merge the latest Jira context into `design.md`.
+- Prefer a user-supplied change name when present; otherwise derive `fix-<jira-id-lower>-<short-topic>` (Stage 3 naming rule), announce the settled name, create the draft via `openspec-new-change`, and write the Jira context into `design.md`. Manual and auto mode share this path — do not wait solely for name confirmation, and do not block deep analysis on a naming menu.
+- Continue fixing: reuse the existing change located in stage 0, and merge the latest Jira context into `design.md`. When stage 0 could not uniquely determine the change, the one-question disambiguation remains (locate-existing-change), not a new-name approval gate.
+- Invalid names or an existing directory follow `openspec-new-change` guardrails.
 
 Tool limits: Jira API / jira-read allowed; Edit/Write of business code forbidden; Bash commands that change the implementation forbidden.
 
@@ -248,10 +248,10 @@ Grading and path table:
 
 🔌 **OPSX skills invocation discipline**: before delegating to any native OPSX skill in this or later stages, read that skill's SKILL.md first — never call from memory.
 
-Confirm or create the Jira issue's OpenSpec change. If stage 1 already created or reused a change, this stage only validates and completes the artifacts; manual mode must confirm the change name first; auto mode may generate and continue.
+Confirm or create the Jira issue's OpenSpec change. If stage 1 already created or reused a change, this stage only validates and completes the artifacts — do not re-confirm the change name in manual or auto mode.
 
-- **Naming**: `fix-<jira-id-lower>-<short-topic>` (e.g. `fix-proj-12167-ai-summary-button`)
-- **Creation**: delegate to `openspec-new-change` (read its SKILL.md; `/opsx:new` is an entry alias)
+- **Naming**: `fix-<jira-id-lower>-<short-topic>` (e.g. `fix-proj-12167-ai-summary-button`); settle and announce when creating; user-supplied names win
+- **Creation**: delegate to `openspec-new-change` (read its SKILL.md; `/opsx:new` is an entry alias) when stage 1 has not already created the change
 - **Jira completeness**: `design.md` must include at least Jira Context / Root Cause / Options / Risk / Verification Notes; proposal / delta-spec field details are in [reference.md](reference.md)「Stage 3 Artifact Field Checklist」
 
 ## Stage 4: Explore & review solutions

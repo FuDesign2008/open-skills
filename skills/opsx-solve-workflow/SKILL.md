@@ -1,6 +1,6 @@
 ---
 name: opsx-solve-workflow
-version: "1.28.0"
+version: "1.29.0"
 user-invocable: true
 description: "Eight-stage PDCA problem-solving workflow that persists analysis, proposal, design review, plan, execution, and verification into OpenSpec artifacts (openspec/changes/<name>/, archived into openspec/specs/) instead of leaving them only in chat context. Use for feature work, bug fixes, refactors, and complex engineering tasks that need long-term behavioral-contract traceability, team review, or auditability. Do NOT use for a quick one-off edit with no traceability need — use solve-workflow instead. Triggers：「opsx解决」「OpenSpec解决」「规范化解决」「创建OpenSpec变更」「创建opsx变更」「用OpenSpec分析」「用OpenSpec修复」「opsx自动解决」「OpenSpec自动解决」「opsx-solve」「opsx-solve-workflow」；「ai-proxy 模式」「AI 代理模式」「切换 ai-proxy」 / opsx solve, OpenSpec solve workflow, create an OpenSpec change, ai-proxy mode, switch to ai-proxy."
 dependencies:
@@ -114,10 +114,11 @@ This skill requires a fully initialized OpenSpec workspace; there is no degraded
 
 ### Prep steps after passing the gate
 
-1. Decide whether to use an existing change or create a new one, and prepare only a candidate name:
-   - If the user names a change, prefer using it.
-   - Otherwise generate a kebab-case candidate name for the new work, and confirm it with the user in manual mode.
-2. Prepare the creation method, but do not create the directory before the stage-1 user confirmation: create the change via the `openspec-new-change` skill (read its SKILL.md, then follow its instructions).
+1. Decide whether to use an existing change or create a new one, and **settle** the change name (naming is not a pause gate):
+   - If the user names a change, use that name.
+   - Otherwise generate a kebab-case name for the new work.
+   - Announce the settled name once, then continue into Stage 1. Do not present a naming menu (use / rename / skip opsx) and do not wait solely for name confirmation in manual or auto mode.
+2. Prepare the creation method, but do not create the directory before Stage 1 problem-understanding confirmation in manual mode: create the change via the `openspec-new-change` skill (read its SKILL.md, then follow its instructions). Invalid names or an existing directory follow that skill's guardrails (ask for a valid name, or suggest continuing the existing change).
 
 ### Path selection
 
@@ -169,13 +170,13 @@ Under an exception: **read only the file and lines the user directly referenced*
 
 Output format for manual mode: see [reference.md](reference.md)「Stage 1 Clarify the Problem」.
 
-Do not create a change or modify any file before user confirmation. After confirmation:
+Do not create a change or modify any file before Stage 1 problem-understanding confirmation. After confirmation:
 
-1. Create the change directory via the `openspec-new-change` skill (read its SKILL.md, then follow its instructions).
+1. Create the change directory via the `openspec-new-change` skill (read its SKILL.md, then follow its instructions) using the Stage 0 settled name.
 2. Record this round's path choice (full / incremental / lean).
 3. Then proceed to stage-2 technical analysis.
 
-Auto mode may skip the confirmation, but must still generate the candidate name first, then create the change immediately and continue.
+Auto mode may skip the Stage 1 confirmation, but must still settle the name first, then create the change immediately and continue.
 
 ## Stage 2: Analyze the problem
 
@@ -379,7 +380,7 @@ If archiving isn't appropriate, keep the change active and state the blockers an
 
 | Mistake | Consequence | Fix |
 |------|------|------|
-| Creating the change before manual-mode confirmation | Breaks the stage-1 gate, may create the wrong directory | Stage 0 only prepares a candidate name; create it only after confirmation |
+| Creating the change before Stage 1 problem-understanding confirmation | Breaks the stage-1 gate, may create the wrong directory | Stage 0 settles and announces the name; create the directory only after Stage 1 confirmation (manual) |
 | Creating the proposal right after root-cause analysis (solution not yet chosen) | Why/What are disconnected, the artifact needs a rewrite | Create the proposal only after stage 3 picks a solution, in one pass via `openspec-continue-change` |
 | Treating an old/short name as passing the gate (e.g. `openspec-propose`, `openspec-apply`) | Hand-written against a stale schema, or its SKILL.md can't be found | Accept only the exact four names: `openspec-new-change` / `openspec-continue-change` / `openspec-apply-change` / `openspec-archive-change` (`verify` is optional) |
 | `MODIFIED` writing only a fragment | The archived requirement loses its original content | Copy the full requirement block, then edit |
