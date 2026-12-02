@@ -186,6 +186,7 @@ Hosts and `jira-status-writeback` fill the placeholders from the field map. Drop
 ```
 h3. AI Auto-Fix Report
 
+* *Fix Version*: {fix_version}
 * *Fix Branch*: {branch}
 * *Commit*: {commit}
 * *PR/MR URL*: [{pr_label}|{pr_url}]

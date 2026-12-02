@@ -2,7 +2,9 @@
 
 ## Purpose
 TBD - created by archiving change integrate-learn-and-improve-jira-hosts. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: OPSX Jira fix workflow SHALL strong-depend on learn-and-improve
 
 `opsx-jira-fix-workflow` MUST list `learn-and-improve` in frontmatter `dependencies`. At startup prerequisite check, a missing `learn-and-improve` MUST abort the workflow (no silent degrade).
@@ -67,7 +69,7 @@ After archive and branch closeout (and Jira writeback when merge ran), `opsx-jir
 
 ### Requirement: OPSX Jira fix workflow SHALL strong-depend on jira-wiki-markup for comments
 
-`opsx-jira-fix-workflow` MUST list `jira-wiki-markup` in frontmatter `dependencies`. At startup prerequisite check, a missing `jira-wiki-markup` MUST abort (no silent degrade). Comments this host writes or maps into `jira-status-writeback` (including the stage 8.4 field list rendered as a comment body) MUST be composed after loading `jira-wiki-markup`. Direct comments (existence mismatch after user confirmation, and any other `jira_add_comment` from this host) MUST use the same skill. Host `reference.md` MUST NOT keep Markdown-shaped comment examples for Jira bodies.
+`opsx-jira-fix-workflow` MUST list `jira-wiki-markup` in frontmatter `dependencies`. At startup prerequisite check, a missing `jira-wiki-markup` MUST abort (no silent degrade). Comments this host writes or maps into `jira-status-writeback` (including the stage 8.4 field list rendered as a comment body, with Fix Version line content supplied by writeback resolution) MUST be composed after loading `jira-wiki-markup`. Direct comments (existence mismatch after user confirmation, and any other `jira_add_comment` from this host) MUST use the same skill. Host `reference.md` MUST NOT keep Markdown-shaped comment examples for Jira bodies.
 
 #### Scenario: Missing jira-wiki-markup aborts opsx-jira-fix startup
 
@@ -113,3 +115,17 @@ When no contract is present, the host MUST continue without role dispatch.
 
 - **WHEN** a solution is selected, a role contract exists, and no architect gate input matches
 - **THEN** `leader` does not auto-dispatch `architect` for that gate
+
+### Requirement: Stage 8.4 writeback field map SHALL include Target branch
+
+`opsx-jira-fix-workflow` stage 8.4 MUST load `jira-status-writeback` after merge and pass **Target branch** equal to the merged MR/PR base plus the existing 8.4 host fields. Fix Version SOP stays in `jira-status-writeback`; the host MUST NOT inline Fix Version gate or two-step-only API prose.
+
+#### Scenario: Stage 8.4 passes MR base as Target branch
+
+- **WHEN** step 8.4 runs after merge on an opsx Jira fix
+- **THEN** the host supplies Target branch from the MR/PR base and loads `jira-status-writeback` for the full SOP
+
+#### Scenario: Thin 8.4 body
+
+- **WHEN** an agent reads stage 8.4 writeback in `opsx-jira-fix-workflow`
+- **THEN** it finds the field map table including Target branch and a one-line pointer to `jira-status-writeback`, not a frozen two-call-only procedure
