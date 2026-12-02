@@ -57,10 +57,12 @@ test("jira hosts and writeback depend on the lifecycle skill", () => {
 
 test("writeback discovers fixed transitions before deciding", () => {
   const body = read("skills/jira-status-writeback/SKILL.md");
-  const discover = body.indexOf("jira_get_transitions");
+  // Platform-neutral discovery intent (not a hard-coded MCP tool name).
+  const discover = body.indexOf("lists available issue transitions");
   const decide = body.indexOf("decidePostMerge");
   assert.ok(discover !== -1 && decide !== -1 && discover < decide);
-  assert.equal(body.includes("Do not pass the raw API result"), true);
+  assert.equal(body.includes("Pass boolean `true` to `applyTransitionResult`"), true);
+  assert.equal(body.includes("Pass `false` for every other result"), true);
 });
 
 test("opsx reads assignee before the before-analysis decision", () => {

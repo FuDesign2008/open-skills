@@ -1,6 +1,6 @@
 ---
 name: jira-fix-workflow
-version: "3.43.0"
+version: "3.44.0"
 user-invocable: true
 description: "End-to-end Jira bug-fix workflow (stages 0-10), driven by a single Jira link, from intake through PR/MR merge and Jira writeback. Manual mode (default) pauses for confirmation between stages; auto/force modes run end-to-end; ai-proxy overlay (thin freeze then occupy) is available independently. Triggers — 「修复这个 bug [URL]」「帮我修复 [URL]」「jira-fix [URL]」「自动修复 [URL]」「强制修复 [URL]」「继续修复」「从上次继续」；「ai-proxy 模式」「AI 代理模式」「切换 ai-proxy」 / fix this bug, jira-fix, auto fix, force fix, resume fix, ai-proxy mode, switch to ai-proxy. Do NOT use for batch fixes across multiple issues — use jira-fix-queue instead (it enqueues into goal-driven-queue; confirm, then run the queue)."
 dependencies:
@@ -281,7 +281,7 @@ Once merge is selected:
 
 1. `feature-branch-closeout` loads `merge-discipline` (Part A→B→R→C→D; checklist in that skill's reference.md)
 2. Merge (`gh pr merge --merge` / `glab mr merge`) → delete the remote fix branch → sync the default branch → delete the local branch
-3. Load `jira-status-writeback` (field map: branch, commit, PR URL, root cause, solution, files, report, verification scenarios). An incomplete「已修复」transition leaves the merge in place and leaves the lifecycle incomplete. Direct Jira comments load `jira-wiki-markup` before `jira_add_comment`.
+3. Load `jira-status-writeback`. Resolve **Target branch** from the merged PR/MR base the same way `merge-discipline` Part C does (`gh pr view --json baseRefName` or the GitLab equivalent) and pass it in the field map together with fix branch, commit, PR URL, root cause, solution, files, report, and verification scenarios. Follow writeback's SOP and its outcome report — bare `lifecycleComplete` from lifecycle does not close stage 10; Fix Version and writeback-complete live in `jira-status-writeback`. An incomplete「已修复」transition or unresolved Fix Version leaves the merge in place and leaves post-merge writeback incomplete.
 
 Write `08-merge.md`; state `current_phase: "completed"`.
 

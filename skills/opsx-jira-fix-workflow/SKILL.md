@@ -1,6 +1,6 @@
 ---
 name: opsx-jira-fix-workflow
-version: "1.29.0"
+version: "1.30.0"
 user-invocable: true
 description: "OpenSpec-flavored end-to-end Jira bug-fix workflow that persists root cause, behavior change, fix plan, verification, and archive into OpenSpec artifacts (openspec/changes/<name>/, archived into openspec/specs/) instead of leaving them only in chat context or Jira comments. Use when a Jira issue needs long-term behavioral-contract traceability, team review, or auditability. Do NOT use for a quick fix needing no traceability — use jira-fix-workflow instead. Triggers：「opsx-jira-fix」「OpenSpec Jira 修复」「规范化修复 Jira」「opsx修复Jira」「Jira OpenSpec 修复」「opsx自动修复Jira」「用OpenSpec修复Jira」「opsx-jira-fix-workflow」；「ai-proxy 模式」「AI 代理模式」「切换 ai-proxy」 / opsx jira fix, OpenSpec Jira fix workflow, ai-proxy mode, switch to ai-proxy."
 dependencies:
@@ -418,10 +418,11 @@ Once archiving, delivery, and the diff check are complete, load `feature-branch-
 
 ### 8.4 Jira writeback (after the merge completes)
 
-Once the PR/MR has merged and the code is on the main branch, write back the Jira status to reflect that the fix has landed. Load the strong dependency `jira-status-writeback` and follow its SOP for the lifecycle decision, the status transition, and the fix comment (`jira-wiki-markup` composes the Wiki `body`). An incomplete「已修复」transition leaves the merge in place and leaves the lifecycle incomplete. This workflow supplies the following field map:
+Once the PR/MR has merged into its target branch, write back the Jira status to reflect that the fix has landed. Load the strong dependency `jira-status-writeback` and follow its SOP (Fix Version gate, field write, lifecycle transition, repair comment — detail owned there; `jira-wiki-markup` composes the Wiki `body`). Resolve **Target branch** from the merged PR/MR base per `merge-discipline` Part C and pass it in the field map. Use writeback's outcome report to close 8.4 — not bare `lifecycleComplete`. An incomplete「已修复」transition or unresolved Fix Version leaves the merge in place and leaves post-merge writeback incomplete. This workflow supplies the following field map:
 
 | `jira-status-writeback` field | Value |
 |------|------|
+| Target branch | MR/PR **base** ref after merge (from merge-discipline resolution) |
 | Fix branch / Commit / PR/MR URL | Fix branch name / merged tip SHA / PR/MR link |
 | Root cause | Stage 2 root-cause summary |
 | Fix summary | Fix approach |
@@ -455,7 +456,7 @@ Use the `opsx-jira-fix-queue` skill (thin shell: parses the Jira list and enqueu
 |------|------|------|
 | Creating an extra local runtime directory | A second record system outside OpenSpec | Record everything in OpenSpec artifacts, the PR/MR, and Jira comments |
 | Writing only to OpenSpec, never back to Jira | Jira process breaks, QA can't follow up | Load `jira-status-writeback` after the stage-8.4 merge to complete the writeback |
-| Restating `jira-status-writeback`'s two-step API detail or status-authority logic in stage 8.4 | Drifts from `jira-status-writeback`, loses the comment or mis-closes the issue | Stage 8.4 passes only the field map; SOP detail is owned by `jira-status-writeback` |
+| Restating `jira-status-writeback`'s Fix Version gate, API sequence, or status-authority logic in stage 8.4 | Drifts from `jira-status-writeback`, loses Fix Version or the comment, or mis-closes the issue | Stage 8.4 passes Target branch plus the semantic field map only; SOP detail is owned by `jira-status-writeback` |
 | Taking the OPSX path for a quick fix | Flow becomes too heavy | Use `jira-fix-workflow` when no traceability sediment is needed |
 | Executing a batch mechanically off a list | Duplicate fixes, dropped dependencies, or conflicting behavior | Identify issue relationships before/after execution; record them in Related Issues / Risk / Dependencies |
 | Creating the proposal right after stage-2 analysis | Why/What are disconnected, the artifact needs a rewrite | Write the proposal in one pass once stage 4 picks a solution |
