@@ -1,8 +1,8 @@
 ---
 name: brainstorm-workflow
-version: "1.0.0"
+version: "1.0.1"
 user-invocable: true
-description: "Design-to-plan host: thin wrap of Superpowers brainstorming, then hard handoff to solve-workflow Make a Plan. Use for new features and fuzzy design before coding. Triggers — 「头脑风暴」「设计头脑风暴」「brainstorm」「brainstorm workflow」「先设计再计划」「头脑风暴工作流」. Do NOT use for bug root-cause PDCA (solve-workflow / opsx-solve-workflow) or when you only need a one-line edit."
+description: "Design-to-plan host: thin wrap of Superpowers brainstorming, then hard handoff to solve-workflow Make a Plan. Use for new features and fuzzy design before coding. Prefer companion: brainstorming (Superpowers); already wired via dependencies. Triggers — 「头脑风暴」「设计头脑风暴」「brainstorm」「brainstorm workflow」「先设计再计划」「头脑风暴工作流」. Do NOT use for bug root-cause PDCA (solve-workflow / opsx-solve-workflow) or when you only need a one-line edit."
 dependencies:
   - brainstorming
   - solve-workflow
@@ -15,6 +15,10 @@ dependencies:
 > **Not** a stricter `solve-workflow`. Bug root-cause / evidence-driven diagnosis → use `solve-workflow` or `opsx-solve-workflow`.
 >
 > **Output templates**: [reference.md](reference.md).
+
+## Companion
+
+Superpowers `brainstorming` is already wired (frontmatter dependency): design dialogue runs there. This host owns prerequisite checks, path prompt, terminal override, and hard handoff to `solve-workflow`「制定计划」. See `docs/COMPANION_SKILLS.md`.
 
 ## Positioning
 

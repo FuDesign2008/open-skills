@@ -1,13 +1,17 @@
 ---
 name: clarifying-question-discipline
-version: "1.3.1"
+version: "1.3.2"
 user-invocable: false
-description: "Hard discipline for clarifying with the user: one question per turn until shared understanding; walk the decision tree by dependencies; recommend an answer; look up facts, ask only decisions; explore context before asking; do not act until the user confirms clarity (or skips). Referenced by PDCA and perf hosts via frontmatter dependencies. Triggers — 「一次一问」「多轮问清」「澄清提问纪律」「推荐答案提问」「决策树追问」 / clarifying question discipline, decision-tree grilling."
+description: "Hard discipline for clarifying with the user: one question per turn until shared understanding; walk the decision tree by dependencies; recommend an answer; look up facts, ask only decisions; explore context before asking; do not act until the user confirms clarity (or skips). Prefer companion: brainstorming (Superpowers) one-question habit when installed. Referenced by PDCA and perf hosts via frontmatter dependencies. Triggers — 「一次一问」「多轮问清」「澄清提问纪律」「推荐答案提问」「决策树追问」 / clarifying question discipline, decision-tree grilling."
 ---
 
 # Clarifying Question Discipline
 
 > Internal shared skill. Hosts declare it in frontmatter `dependencies` and abort at startup if missing — no silent fallback.
+
+## Companion
+
+Prefer Superpowers `brainstorming` when installed for one-question-per-section design dialogue. This skill remains the in-repo hard discipline for one question per turn, decision-tree order, recommended answers, and shared-understanding gate across PDCA and perf hosts. See `docs/COMPANION_SKILLS.md`.
 
 Interview the user **relentlessly** about open decisions until you reach a **shared understanding**. Walk each branch of the **decision tree**, resolving dependencies one-by-one so earlier answers reshape later questions. Asking multiple questions at once is bewildering.
 

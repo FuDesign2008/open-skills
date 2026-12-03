@@ -1,8 +1,8 @@
 ---
 name: test-first-discipline
-version: "1.0.0"
+version: "1.0.1"
 user-invocable: false
-description: "Hard discipline for behavior-changing work: write a failing test first, observe the failure, then write minimal production code; delete production code written before a failing test was observed. Distinct from test-suite-ensure (post-hoc coverage/scaffold). Referenced by PDCA execution stages. Triggers — 「测试先行」「先写失败测试」「红绿重构」「TDD 铁律」「test-first」 / test-first discipline, failing test first. Do NOT use as a name alias for tdd or test-driven-development."
+description: "Hard discipline for behavior-changing work: write a failing test first, observe the failure, then write minimal production code; delete production code written before a failing test was observed. Distinct from test-suite-ensure (post-hoc coverage/scaffold). Referenced by PDCA execution stages. Prefer companion: test-driven-development (Superpowers) when installed. Triggers — 「测试先行」「先写失败测试」「红绿重构」「TDD 铁律」「test-first」 / test-first discipline, failing test first. Do NOT use as a name alias for tdd or test-driven-development."
 ---
 
 # Test-First Discipline
@@ -10,6 +10,10 @@ description: "Hard discipline for behavior-changing work: write a failing test f
 > Internal shared skill. Single source of truth for **failing-test-first** implementation order. Hosts declare it in `dependencies` and abort if missing — no silent fallback.
 >
 > **Name note:** intentionally **not** named `tdd` or `test-driven-development` (external skills repos). Use this name only.
+
+## Companion
+
+Prefer Superpowers `test-driven-development` when installed for the red–green refactor methodology. This skill remains the in-repo host contract for failing-test-first order inside PDCA workflows. See `docs/COMPANION_SKILLS.md`.
 
 ## Iron Law
 

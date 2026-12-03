@@ -1,8 +1,8 @@
 ---
 name: feature-branch-closeout
-version: "1.1.1"
+version: "1.1.2"
 user-invocable: false
-description: "Post-verification feature-branch closeout menu: after verify (and archive when applicable), and after optional delivery-discipline when code delivery is needed, present PR / merge / keep / continue options; optional worktree cleanup; selecting merge MUST load merge-discipline Parts A→B→R→C→D; keep/continue MUST NOT trigger merge gates. Open/update PR delegates to delivery-discipline. Triggers — 「分支收尾」「feature 收尾菜单」「合入或保留分支」「branch closeout」 / feature branch closeout, post-verify branch menu. Do NOT use as a name alias for finishing-a-development-branch."
+description: "Post-verification feature-branch closeout menu: after verify (and archive when applicable), and after optional delivery-discipline when code delivery is needed, present PR / merge / keep / continue options; optional worktree cleanup; selecting merge MUST load merge-discipline Parts A→B→R→C→D; keep/continue MUST NOT trigger merge gates. Open/update PR delegates to delivery-discipline. Prefer companion: finishing-a-development-branch (Superpowers) when installed. Triggers — 「分支收尾」「feature 收尾菜单」「合入或保留分支」「branch closeout」 / feature branch closeout, post-verify branch menu. Do NOT use as a name alias for finishing-a-development-branch."
 dependencies:
   - merge-discipline
   - delivery-discipline
@@ -13,6 +13,10 @@ dependencies:
 > Internal shared skill. Single source of truth for **post-verify branch closeout decisions**. Hosts declare it in `dependencies` and abort if missing — no silent fallback.
 >
 > **Name note:** intentionally **not** named `finishing-a-development-branch` (external skills repo). Use this name only.
+
+## Companion
+
+Prefer Superpowers `finishing-a-development-branch` when installed for branch-finish habits. This skill remains the in-repo closeout menu, merge-discipline handoff, and delivery wiring for PDCA hosts. See `docs/COMPANION_SKILLS.md`.
 
 ## Prerequisite
 

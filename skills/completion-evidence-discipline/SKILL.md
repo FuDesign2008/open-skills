@@ -1,8 +1,8 @@
 ---
 name: completion-evidence-discipline
-version: "1.1.0"
+version: "1.1.1"
 user-invocable: false
-description: "Hard discipline for verification and completion claims: do NOT claim tests passed, a fix works, or a task is complete without fresh evidence from commands or checks run in the CURRENT turn; label unavailable checks as pending with the exact action required. Referenced by PDCA verification stages via staged-review-flow and host workflows. Triggers — 「完成须有证据」「验证证据纪律」「宣称完成前验证」「completion evidence」 / completion evidence discipline, fresh verification evidence. An opened-UI pass claim cites a non-empty image saved this turn. Do NOT use as a standalone product workflow."
+description: "Hard discipline for verification and completion claims: do NOT claim tests passed, a fix works, or a task is complete without fresh evidence from commands or checks run in the CURRENT turn; label unavailable checks as pending with the exact action required. Referenced by PDCA verification stages via staged-review-flow and host workflows. Prefer companion: verification-before-completion (Superpowers) when installed. Triggers — 「完成须有证据」「验证证据纪律」「宣称完成前验证」「completion evidence」 / completion evidence discipline, fresh verification evidence. An opened-UI pass claim cites a non-empty image saved this turn. Do NOT use as a standalone product workflow."
 ---
 
 # Completion Evidence Discipline
@@ -10,6 +10,10 @@ description: "Hard discipline for verification and completion claims: do NOT cla
 > Internal shared skill. Single source of truth for **fresh-evidence gates** on completion and verification claims. Hosts declare it in `dependencies` (directly or via `staged-review-flow`) and abort if missing — no silent fallback.
 >
 > **Name note:** this skill is intentionally **not** named `verification-before-completion` (reserved by an external skills repo). Use this name only.
+
+## Companion
+
+Prefer Superpowers `verification-before-completion` when installed for completion-claim evidence habits. This skill remains the in-repo gate for fresh-evidence discipline and opened-UI inspection rules in PDCA hosts. See `docs/COMPANION_SKILLS.md`.
 
 ## Iron Law
 

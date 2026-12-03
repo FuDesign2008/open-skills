@@ -5,7 +5,12 @@ import { join } from 'node:path'
 import test from 'node:test'
 import {
   DEFAULT_AGENTS,
+  MATTPOCOCK_SKILLS,
+  MATTPOCOCK_SOURCE,
   NO_GLOBAL_AGENTS,
+  SUPERPOWERS_SKILLS,
+  SUPERPOWERS_SOURCE,
+  buildCompanionCliArgs,
   filterAgentsForGlobalInstall,
   formatLaunchLine,
   hasCloneFailure,
@@ -98,6 +103,44 @@ test('parseArgs defaults roles true; --no-roles opts out', () => {
   assert.equal(parseArgs([]).roles, true)
   assert.equal(parseArgs(['--no-roles']).roles, false)
   assert.equal(parseArgs(['--no-roles', '--no-prune']).roles, false)
+})
+
+test('parseArgs companion flags default false; combinable', () => {
+  const base = parseArgs([])
+  assert.equal(base.withSuperpowers, false)
+  assert.equal(base.withMattpocock, false)
+
+  assert.equal(parseArgs(['--with-superpowers']).withSuperpowers, true)
+  assert.equal(parseArgs(['--with-superpowers']).withMattpocock, false)
+  assert.equal(parseArgs(['--with-mattpocock']).withMattpocock, true)
+  const both = parseArgs(['--with-superpowers', '--with-mattpocock'])
+  assert.equal(both.withSuperpowers, true)
+  assert.equal(both.withMattpocock, true)
+})
+
+test('companion allowlists match documented counts and Superpowers exclusion', () => {
+  assert.equal(SUPERPOWERS_SKILLS.length, 14)
+  assert.equal(MATTPOCOCK_SKILLS.length, 27)
+  assert.ok(!SUPERPOWERS_SKILLS.includes('using-superpowers'))
+  assert.equal(SUPERPOWERS_SOURCE, 'https://github.com/obra/superpowers.git')
+  assert.equal(MATTPOCOCK_SOURCE, 'mattpocock/skills')
+})
+
+test('buildCompanionCliArgs emits repeated --skill per name', () => {
+  const agents = ['claude-code', 'cursor']
+  const args = buildCompanionCliArgs(SUPERPOWERS_SOURCE, ['alpha', 'beta'], agents)
+  assert.deepEqual(args.slice(0, 6), [
+    'skills',
+    'add',
+    SUPERPOWERS_SOURCE,
+    '-g',
+    '--yes',
+    '--skill',
+  ])
+  assert.equal(args[6], 'alpha')
+  assert.equal(args[7], '--skill')
+  assert.equal(args[8], 'beta')
+  assert.deepEqual(args.slice(args.indexOf('--agent') + 1), agents)
 })
 
 test('resolveNpxLaunch prefers bundled npm on win32', () => {

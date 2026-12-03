@@ -4,6 +4,7 @@
 |------|--------|------|
 | [../README.md](../README.md) | 所有人 | 项目简介；**npx 通用安装**；排错见 INSTALL |
 | [INSTALL.md](INSTALL.md) | 要复制命令、查范围、排错的用户 | **通用安装**（npx）详解、常见问题 |
+| [COMPANION_SKILLS.md](COMPANION_SKILLS.md) | 安装伴生包 / 对照 Prefer | Superpowers + mattpocock 伴生策略、允许列表、Prefer 表（不含 gstack） |
 | [generated/skills-index.md](generated/skills-index.md) | 所有人 | 全部 skill 的版本、可唤起性、描述（触发条件）；由脚本生成，页首有维护提示 |
 | [competitive-research-behavior-first-case.md](competitive-research-behavior-first-case.md) | 贡献者 / Skill 作者 | 两起编辑器缺陷的竞品调研复盘：行为层、来源档和光标落点已进入 `competitive-research`；单步按键操作手册不进技能 |
 | [figma-pixel-fidelity-mask-incident.md](figma-pixel-fidelity-mask-incident.md) | 贡献者 / Skill 作者 | Figma 像素保真被 CSS mask 破坏的事件复盘与早期单 skill 草案 |
