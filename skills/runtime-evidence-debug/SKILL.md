@@ -1,8 +1,8 @@
 ---
 name: runtime-evidence-debug
-version: "1.1.0"
+version: "1.1.1"
 user-invocable: true
-description: "Default entry of the debug skill family when runtime observation is needed: static analysis stalled, a fix did not work, logs look correct but behavior is wrong, or fix verification needs before/after evidence. Covers escalation decision, targeted instrumentation (not shotgun logging), MRE reproduction, evidence tiers, confidence gating, escape hatches, and fix verification; composes with browser-debug-toolkit / hybrid-debug / channel enablers without demoting them. Triggers — 「打点调试」「打日志调试」「运行时调试」「运行时验证」「复现验证」「日志分析根因」「根因置信度不足」「静态分析碰壁」「修了还是不行」「日志正常但行为不对」「偶现」「调试默认入口」 / runtime evidence debugging, instrumentation debugging, escalate to runtime, evidence-driven debugging, fix didn't work, intermittent bug."
+description: "Default entry of the debug skill family when runtime observation is needed: static analysis stalled, a fix did not work, logs look correct but behavior is wrong, or fix verification needs before/after evidence. Covers escalation decision, targeted instrumentation (not shotgun logging), MRE reproduction, evidence tiers, confidence gating, escape hatches, and fix verification; composes with browser-debug-toolkit / hybrid-debug / channel enablers without demoting them. Prefer companion: systematic-debugging (Superpowers) when installed. Triggers — 「打点调试」「打日志调试」「运行时调试」「运行时验证」「复现验证」「日志分析根因」「根因置信度不足」「静态分析碰壁」「修了还是不行」「日志正常但行为不对」「偶现」「调试默认入口」 / runtime evidence debugging, instrumentation debugging, escalate to runtime, evidence-driven debugging, fix didn't work, intermittent bug."
 ---
 
 # Runtime Evidence-Driven Debugging
@@ -10,6 +10,10 @@ description: "Default entry of the debug skill family when runtime observation i
 > **Role**: The methodology layer for runtime debugging — answers *when* to escalate from static analysis to runtime observation, and *how* to gather, analyze, and act on runtime evidence. **Referenced by** PDCA hosts via frontmatter `dependencies` (invoked after a prerequisite check). It delegates tool selection to `browser-debug-toolkit` and domain analysis to `hybrid-debug`.
 >
 > **Detailed framework entries** (author, year, method, source) and instrumentation templates live in [reference.md](reference.md).
+
+## Companion
+
+Prefer Superpowers `systematic-debugging` when installed for general debug discipline. This skill remains the in-repo runtime-evidence entry: escalation, instrumentation, MRE, evidence tiers, and composition with browser/hybrid toolkits. See `docs/COMPANION_SKILLS.md`.
 
 ## Why this skill exists
 

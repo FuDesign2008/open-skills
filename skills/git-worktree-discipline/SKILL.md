@@ -1,8 +1,8 @@
 ---
 name: git-worktree-discipline
-version: "1.1.0"
+version: "1.1.1"
 user-invocable: false
-description: "Pre-write (docs or code) git/native worktree isolation with worktree-gate (always|never|ask; unset≡ask): detect reuse (incl. submodule guard), recommend suitability, create (native then ignored .worktrees/), setup+baseline, or decline/lean with 留痕; cleanup via feature-branch-closeout. Triggers — 「git worktree」「工作区隔离」「隔离工作区」「执行前隔离」「worktree 门控」 / git worktree discipline. Do NOT use as Superpowers using-git-worktrees alias or for closeout destroy."
+description: "Pre-write (docs or code) git/native worktree isolation with worktree-gate (always|never|ask; unset≡ask): detect reuse (incl. submodule guard), recommend suitability, create (native then ignored .worktrees/), setup+baseline, or decline/lean with 留痕; cleanup via feature-branch-closeout. Prefer companion: using-git-worktrees (Superpowers) when installed. Triggers — 「git worktree」「工作区隔离」「隔离工作区」「执行前隔离」「worktree 门控」 / git worktree discipline. Do NOT use as Superpowers using-git-worktrees alias or for closeout destroy."
 ---
 
 # Git Worktree Discipline
@@ -10,6 +10,10 @@ description: "Pre-write (docs or code) git/native worktree isolation with worktr
 > Internal shared skill. Optional **create/detect** isolation before the first non-trivial write (docs or code). Hosts declare it in `dependencies` and abort if missing.
 >
 > **Name note:** intentionally **not** named `using-git-worktrees`. Use `git-worktree-discipline` only. Operational create/detect/setup details live in `reference.md` (inspired by common worktree practice; no external skill dependency).
+
+## Companion
+
+Prefer Superpowers `using-git-worktrees` when installed for general worktree practice. This skill remains the in-repo `worktree-gate` contract, detect/reuse, native-vs-git create, setup baseline, and host integration. See `docs/COMPANION_SKILLS.md`.
 
 ## When to run
 

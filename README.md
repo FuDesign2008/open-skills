@@ -55,7 +55,7 @@ Update:
 npx skills update
 ```
 
-Details, parameters, and troubleshooting: **[Installation Guide](docs/INSTALL.md)**. This repo does not ship slash commands, hooks, or marketplace plugins.
+Details, parameters, and troubleshooting: **[Installation Guide](docs/INSTALL.md)**. Optional companion bundles (Superpowers, Matt Pocock skills via `npx skills`, no vendoring): **[Companion Skills](docs/COMPANION_SKILLS.md)**. This repo does not ship slash commands, hooks, or marketplace plugins.
 
 
 ## Contributing

@@ -17,6 +17,8 @@
  *   node scripts/install-skills.mjs --skill solve-workflow
  *   node scripts/install-skills.mjs --source .
  *   node scripts/install-skills.mjs --no-prune   (skip pruning on a full install)
+ *   node scripts/install-skills.mjs --with-superpowers
+ *   node scripts/install-skills.mjs --with-mattpocock
  *   OPEN_SKILLS_AGENTS="claude-code cursor" node scripts/install-skills.mjs
  */
 
@@ -32,6 +34,61 @@ export const NO_GLOBAL_AGENTS = Object.freeze(['promptscript', 'eve'])
 
 /** Default agents aligned with this repo's supported platforms. */
 export const DEFAULT_AGENTS = Object.freeze(['claude-code', 'cursor', 'opencode'])
+
+/** Superpowers companion source (public GitHub; not vendored in this repo). */
+export const SUPERPOWERS_SOURCE = 'https://github.com/obra/superpowers.git'
+
+/** Matt Pocock companion source. */
+export const MATTPOCOCK_SOURCE = 'mattpocock/skills'
+
+/** Superpowers allowlist (excludes meta skill `using-superpowers`). See docs/COMPANION_SKILLS.md */
+export const SUPERPOWERS_SKILLS = Object.freeze([
+  'brainstorming',
+  'diagnosing-superpowers',
+  'dispatching-parallel-agents',
+  'executing-plans',
+  'finishing-a-development-branch',
+  'receiving-code-review',
+  'requesting-code-review',
+  'subagent-driven-development',
+  'systematic-debugging',
+  'test-driven-development',
+  'using-git-worktrees',
+  'verification-before-completion',
+  'writing-plans',
+  'writing-skills',
+])
+
+/** Matt Pocock allowlist (engineering + productivity). See docs/COMPANION_SKILLS.md */
+export const MATTPOCOCK_SKILLS = Object.freeze([
+  'ask-matt',
+  'code-review',
+  'codebase-design',
+  'diagnosing-bugs',
+  'domain-modeling',
+  'grill-with-docs',
+  'implement',
+  'implement-spec',
+  'improve-codebase-architecture',
+  'pr',
+  'prototype',
+  'research',
+  'retro',
+  'setup-matt-pocock-skills',
+  'tdd',
+  'to-spec',
+  'to-tickets',
+  'triage',
+  'wayfinder',
+  'wizard',
+  'grill-me',
+  'grilling',
+  'handoff',
+  'teach',
+  'to-questionnaire',
+  'wait-what',
+  'writing-for-agents',
+])
 
 const PROMPTSCRIPT_FAIL_RE =
   /PromptScript:\s*PromptScript does not support global skill installation/i
@@ -172,6 +229,8 @@ export function parseArgs(argv, env = process.env) {
   let skill = '*'
   let prune = true
   let roles = true
+  let withSuperpowers = false
+  let withMattpocock = false
   const rest = []
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
@@ -183,6 +242,10 @@ export function parseArgs(argv, env = process.env) {
       prune = false
     } else if (a === '--no-roles') {
       roles = false
+    } else if (a === '--with-superpowers') {
+      withSuperpowers = true
+    } else if (a === '--with-mattpocock') {
+      withMattpocock = true
     } else if (a === '--help' || a === '-h') {
       return { help: true }
     } else {
@@ -196,7 +259,39 @@ export function parseArgs(argv, env = process.env) {
   const agents = filterAgentsForGlobalInstall(
     fromEnv.length > 0 ? fromEnv : [...DEFAULT_AGENTS],
   )
-  return { help: false, source, skill, prune, roles, agents, rest }
+  return {
+    help: false,
+    source,
+    skill,
+    prune,
+    roles,
+    withSuperpowers,
+    withMattpocock,
+    agents,
+    rest,
+  }
+}
+
+/**
+ * Build skills CLI argv for a companion bundle (multiple --skill entries).
+ * Companion installs must not touch open-skills manifest or prune state.
+ * @param {string} source
+ * @param {readonly string[]} skillNames
+ * @param {string[]} agents
+ * @param {string[]} [extraArgs]
+ */
+export function buildCompanionCliArgs(source, skillNames, agents, extraArgs = []) {
+  return [
+    'skills',
+    'add',
+    source,
+    '-g',
+    '--yes',
+    ...skillNames.flatMap((name) => ['--skill', name]),
+    '--agent',
+    ...agents,
+    ...extraArgs,
+  ]
 }
 
 /**
@@ -261,6 +356,12 @@ export function npxLaunchFailureHint(plan, platform = process.platform) {
 
 function printHelp() {
   console.log(`Usage: node scripts/install-skills.mjs [--source <repo-or-path>] [--skill <name|*>] [--no-prune] [--no-roles]
+       [--with-superpowers] [--with-mattpocock]
+
+Optional companion bundles (after a successful open-skills install; allowlists in docs/COMPANION_SKILLS.md):
+  --with-superpowers   Install ${SUPERPOWERS_SKILLS.length} Superpowers skills from ${SUPERPOWERS_SOURCE}
+  --with-mattpocock    Install ${MATTPOCOCK_SKILLS.length} Matt Pocock skills from ${MATTPOCOCK_SOURCE}
+  Companion installs do not update .open-skills-manifest.json or prune foreign skills.
 
 Env:
   OPEN_SKILLS_AGENTS   Space/comma-separated agent ids (default: claude-code cursor opencode)
@@ -291,6 +392,68 @@ Prune (full install only, i.e. --skill '*'):
 `)
 }
 
+/**
+ * Run the skills CLI once; prints output. Does not touch manifest or prune.
+ * @param {{ command: string, args: string[] }} launchPlan from resolveNpxLaunch() (without cli args)
+ * @param {string[]} cliArgs
+ * @returns {{ result: import('node:child_process').SpawnSyncReturns<string>, output: string }}
+ */
+function runSkillsCli(launchPlan, cliArgs) {
+  const launch = npxInvocation(launchPlan, cliArgs)
+  console.log(formatLaunchLine(launch))
+  const result = spawnSync(launch.command, launch.args, {
+    encoding: 'utf8',
+    shell: false,
+    env: process.env,
+  })
+  const output = `${result.stdout || ''}${result.stderr || ''}`
+  if (output) process.stdout.write(output)
+  return { result, output, launch }
+}
+
+/**
+ * @param {string} label human-readable bundle name for errors
+ * @param {string} output combined stdout/stderr
+ * @param {import('node:child_process').SpawnSyncReturns<string>} result
+ * @param {{ via: string }} launch
+ * @returns {number | null} exit code when failed; null when OK
+ */
+function companionInstallExitCode(label, output, result, launch) {
+  if (hasCloneFailure(output)) {
+    console.error(
+      `\n✗ ${label} companion install: clone/install failure detected in output.\n` +
+        '  open-skills install already succeeded; companion bundle was not installed.\n' +
+        '  Fix network/source or install manually (see docs/COMPANION_SKILLS.md).',
+    )
+    return 1
+  }
+  if (hasPromptScriptGlobalFail(output)) {
+    console.error(
+      `\n✗ ${label} companion install: PromptScript global-install failure in output.\n` +
+        '  open-skills install already succeeded.\n' +
+        '  See https://github.com/vercel-labs/skills/issues/1352',
+    )
+    return 1
+  }
+  if (result.status !== 0 && result.status !== null) {
+    console.error(
+      `\n✗ ${label} companion install failed (exit ${result.status}).\n` +
+        '  open-skills install already succeeded.',
+    )
+    return result.status
+  }
+  if (result.error) {
+    console.error(
+      `\n✗ ${label} companion install failed: ${result.error}\n` +
+        '  open-skills install already succeeded.',
+    )
+    const hint = npxLaunchFailureHint(launch)
+    if (hint) console.error(hint)
+    return 1
+  }
+  return null
+}
+
 function main(argv = process.argv.slice(2)) {
   const parsed = parseArgs(argv)
   if (parsed.help) {
@@ -315,16 +478,8 @@ function main(argv = process.argv.slice(2)) {
     ...parsed.rest,
   ]
 
-  const launch = npxInvocation(resolveNpxLaunch(), cliArgs)
-  console.log(formatLaunchLine(launch))
-  const result = spawnSync(launch.command, launch.args, {
-    encoding: 'utf8',
-    shell: false,
-    env: process.env,
-  })
-
-  const output = `${result.stdout || ''}${result.stderr || ''}`
-  if (output) process.stdout.write(output)
+  const npxPlan = resolveNpxLaunch()
+  const { result, output, launch } = runSkillsCli(npxPlan, cliArgs)
 
   if (hasCloneFailure(output)) {
     console.error(
@@ -408,6 +563,40 @@ function main(argv = process.argv.slice(2)) {
     }
   } else {
     console.log('✓ roles sync skipped (--no-roles)')
+  }
+
+  const companions = []
+  if (parsed.withSuperpowers) {
+    companions.push({
+      label: 'Superpowers',
+      cliArgs: buildCompanionCliArgs(
+        SUPERPOWERS_SOURCE,
+        SUPERPOWERS_SKILLS,
+        parsed.agents,
+        parsed.rest,
+      ),
+    })
+  }
+  if (parsed.withMattpocock) {
+    companions.push({
+      label: 'Matt Pocock',
+      cliArgs: buildCompanionCliArgs(MATTPOCOCK_SOURCE, MATTPOCOCK_SKILLS, parsed.agents, parsed.rest),
+    })
+  }
+
+  for (const bundle of companions) {
+    console.log(`\n→ companion bundle: ${bundle.label}`)
+    const companionRun = runSkillsCli(npxPlan, bundle.cliArgs)
+    const failCode = companionInstallExitCode(
+      bundle.label,
+      companionRun.output,
+      companionRun.result,
+      companionRun.launch,
+    )
+    if (failCode !== null) {
+      process.exit(failCode)
+    }
+    console.log(`✓ ${bundle.label} companion install finished`)
   }
 
   console.log('✓ Global install finished without PromptScript failure noise.')

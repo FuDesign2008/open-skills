@@ -1,8 +1,8 @@
 ---
 name: runtime-verification-discipline
-version: "1.2.0"
+version: "1.2.1"
 user-invocable: false
-description: "Hard discipline for runtime verification in PDCA workflows: the AI executes verification itself in an environment — real preferred over simulated, subject to determinism + safety — never defaulting to a human checklist. Attempt-first, resolve a pluggable provider (project script/skill → shared capability skill), and hand to a human only at a true hard boundary with a stated reason. Use at any workflow verify/check stage (bug fix or feature) to decide WHERE verification runs, WHO runs it, WHETHER it suffices. Referenced by PDCA hosts via frontmatter dependencies. Triggers — 「环境验证」「真实环境验证」「真机验证」「真机测试」「模拟环境验证」「AI 验证」「验证分层」「验证充分性」 / runtime verification, environment verification, real vs simulated. When a check opens a UI, cite a saved non-empty screenshot; non-UI checks do not. Do NOT alias completion-evidence-discipline (evidence freshness) or runtime-evidence-debug (debug instrumentation)."
+description: "Hard discipline for runtime verification in PDCA workflows: the AI executes verification itself in an environment — real preferred over simulated, subject to determinism + safety — never defaulting to a human checklist. Attempt-first, resolve a pluggable provider (project script/skill → shared capability skill), and hand to a human only at a true hard boundary with a stated reason. Use at verify/check stages to decide WHERE/WHO/WHETHER verification runs. Prefer companion: verification-before-completion (Superpowers) when installed. Referenced by PDCA hosts via frontmatter dependencies. Triggers — 「环境验证」「真实环境验证」「真机验证」「真机测试」「模拟环境验证」「AI 验证」「验证分层」「验证充分性」 / runtime verification, environment verification, real vs simulated. UI checks cite a saved non-empty screenshot; non-UI do not. Do NOT alias completion-evidence-discipline or runtime-evidence-debug."
 ---
 
 # Runtime Verification Discipline
@@ -10,6 +10,10 @@ description: "Hard discipline for runtime verification in PDCA workflows: the AI
 > Internal shared skill. Single source of truth for **how verification gets executed** in PDCA workflows: the AI runs verification itself, in the right environment, and only hands to a human at a genuine hard boundary. Hosts declare it in `dependencies` and abort if missing — no silent fallback.
 >
 > This is the **rule layer**. It decides *where* verification runs, *who* runs it, and *whether it is sufficient*. It does **not** contain environment-driving recipes (channel selection, CDP calls) — those live in capability skills such as `browser-debug-toolkit`. Concrete examples and per-host integration snippets are in [reference.md](reference.md).
+
+## Companion
+
+Prefer Superpowers `verification-before-completion` when installed for verification-before-claim habits. This skill remains the in-repo rule layer for environment tier, AI attempt-first execution, provider resolution, and hard-boundary handoff in PDCA workflows. See `docs/COMPANION_SKILLS.md`.
 
 ## Why this skill exists
 

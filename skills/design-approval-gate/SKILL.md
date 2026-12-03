@@ -1,8 +1,8 @@
 ---
 name: design-approval-gate
-version: "1.0.0"
+version: "1.0.1"
 user-invocable: false
-description: "Hard gate before production implementation: do not write behavior/production code until the chosen solution/design is approved; named escapes for auto mode, Jira auto/force, and lean hotfix require short 留痕. Referenced by PDCA hosts before execution stages. Triggers — 「设计批准门禁」「方案批准后才能写码」「实现前批准」「design approval gate」 / design approval gate, pre-impl approval. Do NOT use as a name alias for brainstorming."
+description: "Hard gate before production implementation: do not write behavior/production code until the chosen solution/design is approved; named escapes for auto mode, Jira auto/force, and lean hotfix require short 留痕. Prefer companion: brainstorming (Superpowers) sectional approval habit when installed. Referenced by PDCA hosts before execution stages. Triggers — 「设计批准门禁」「方案批准后才能写码」「实现前批准」「design approval gate」 / design approval gate, pre-impl approval. Do NOT use as a name alias for brainstorming."
 ---
 
 # Design Approval Gate
@@ -10,6 +10,10 @@ description: "Hard gate before production implementation: do not write behavior/
 > Internal shared skill. Single source of truth for **pre-implementation approval**. Hosts declare it in `dependencies` and abort if missing — no silent fallback.
 >
 > **Name note:** intentionally **not** named `brainstorming` (external skills repo). Use this name only.
+
+## Companion
+
+Prefer Superpowers `brainstorming` when installed for sectional design approval dialogue. This skill remains the in-repo iron law, named escapes with 留痕, and pre-execution gate for PDCA hosts. See `docs/COMPANION_SKILLS.md`.
 
 ## Iron Law
 

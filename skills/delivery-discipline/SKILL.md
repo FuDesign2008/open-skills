@@ -1,8 +1,8 @@
 ---
 name: delivery-discipline
-version: "1.0.0"
+version: "1.0.1"
 user-invocable: true
-description: "Optional code-delivery discipline: decide whether this run needs commit + PR/MR, then commit/push via git-commit and create or update the PR/MR. Use after verification (and OpenSpec archive when the host requires it) and before feature-branch-closeout. Do NOT use for protected-branch merge (merge-discipline) or release→main shipping (git-release-finish). Triggers — 「提交并开PR」「提交并开MR」「代码交付」「开PR」「开MR」「delivery-discipline」 / deliver code, commit and open PR, open merge request."
+description: "Optional code-delivery discipline: decide whether this run needs commit + PR/MR, then commit/push via git-commit and create or update the PR/MR. Use after verification (and OpenSpec archive when the host requires it) and before feature-branch-closeout. Prefer companion: finishing-a-development-branch (Superpowers) when installed. Do NOT use for protected-branch merge (merge-discipline) or release→main shipping (git-release-finish). Triggers — 「提交并开PR」「提交并开MR」「代码交付」「开PR」「开MR」「delivery-discipline」 / deliver code, commit and open PR, open merge request."
 dependencies:
   - git-commit
 ---
@@ -12,6 +12,10 @@ dependencies:
 > Shared skill — single source of truth for **optional** post-verify code delivery: **need-delivery gate → commit/push → open or update PR/MR**. Hosts declare it in `dependencies` and abort if missing — no silent fallback.
 >
 > **Layering**: `git-commit` (commit/push) → **this skill** (delivery orchestration) → `feature-branch-closeout` (menu) → `merge-discipline` (merge gates). Do not fold merge or release shipping into this skill.
+
+## Companion
+
+Prefer Superpowers `finishing-a-development-branch` when installed for branch-finish habits. This skill remains the in-repo need-delivery gate, commit/push orchestration via `git-commit`, and PR/MR open/update contract for hosts. See `docs/COMPANION_SKILLS.md`.
 
 ## Prerequisite skill check
 
