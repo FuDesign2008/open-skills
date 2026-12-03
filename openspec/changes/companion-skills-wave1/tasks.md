@@ -6,14 +6,14 @@
 
 ## 2. Install helper (parallel agent)
 
-- [ ] 2.1 Implement `scripts/install-skills.mjs` `--with-superpowers` (14-skill allowlist, source `https://github.com/obra/superpowers.git`)
-- [ ] 2.2 Implement `--with-mattpocock` (27-skill allowlist, source `mattpocock/skills`)
-- [ ] 2.3 Document flags in `docs/COMPANION_SKILLS.md` and `docs/INSTALL.md` after implementation lands
+- [x] 2.1 Implement `scripts/install-skills.mjs` `--with-superpowers` (14-skill allowlist, source `https://github.com/obra/superpowers.git`)
+- [x] 2.2 Implement `--with-mattpocock` (27-skill allowlist, source `mattpocock/skills`)
+- [x] 2.3 Document flags in `docs/COMPANION_SKILLS.md` and `docs/INSTALL.md` after implementation lands
 
 ## 3. Prefer annotations (parallel agent)
 
-- [ ] 3.1 Add Prefer frontmatter/comments per `COMPANION_SKILLS.md` on mapped in-repo skills (Strong + Complementary rows)
-- [ ] 3.2 Exclude `pr-code-review` from Prefer-away edits
+- [x] 3.1 Add Prefer frontmatter/comments per `COMPANION_SKILLS.md` on mapped in-repo skills (Strong + Complementary rows)
+- [x] 3.2 Exclude `pr-code-review` from Prefer-away edits
 
 ## 4. Validation
 

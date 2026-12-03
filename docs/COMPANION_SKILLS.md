@@ -1,8 +1,11 @@
 # Companion Skills（伴生技能）
 
+> **核验日期**：2026-12-03  
+> **来源（一手）**：本地 clone [`obra/superpowers`](https://github.com/obra/superpowers) `README.md`（各 harness 以 **plugin / marketplace** 为主安装面；SessionStart / hooks 随插件，非纯 `SKILL.md` 拷贝）；本地 clone [`mattpocock/skills`](https://github.com/mattpocock/skills) `README.md`（plugin 与 `npx skills` 双轨；`npx` 发现全仓 40 个 skill，须具名 `--skill` 才能避开 misc / in-progress）；本机实证 `npx skills@latest add https://github.com/obra/superpowers.git -l` → 15 skills，`npx skills@latest add mattpocock/skills -l` → 40 skills。
+
 本页说明 **open-skills** 与外部伴生技能生态的 **混合策略**：用 `npx skills` 安装伴生包，**不 vendoring** 到本仓库 `skills/`；本仓保留工作流主机与纪律 skill，并在重叠处给出 **Prefer**（默认优先伴生侧，Superpowers 优先）指引。
 
-**Wave 1 范围**：策略文档、Prefer 标注契约、安装脚本可选开关（`--with-superpowers` / `--with-mattpocock`）。**不**删除本仓 skill、**不**改动 `solve-workflow` / `opsx-*` / `jira-fix-*` / `goal-driven-*` 的 host 依赖图（`brainstorm-workflow` 维持既有对外部 `brainstorming` 的薄封装）。
+**Wave 1 范围**：策略文档、Prefer 标注、安装脚本可选开关（`--with-superpowers` / `--with-mattpocock`）。**不**删除本仓 skill、**不**改动 `solve-workflow` / `opsx-*` / `jira-fix-*` / `goal-driven-*` 的 host 依赖图（`brainstorm-workflow` 维持既有对外部 `brainstorming` 的薄封装）。
 
 **明确排除**：**gstack** 及本页未列出的第三方伴生目录，不在本期伴生计划内。
 
@@ -43,11 +46,66 @@ node scripts/install-skills.mjs --with-superpowers --with-mattpocock
 
 ### 手动：`npx skills`（须具名 `--skill`，勿用 `*`）
 
-手动安装时按下方允许列表逐个传入 `--skill <name>`（可重复）。整仓 `*` 会把 Matt 的 misc / in-progress 一并拉入。安装后在各自 agent 全局 skills 目录核对落盘。
+整仓 `*` / 无过滤的交互全选会把 Matt 的 misc / in-progress 一并拉入。以下示例与本仓脚本允许列表对齐（可按需加 `-g`、`--agent <id>`、`--yes`）。
+
+**Superpowers（14；排除 `using-superpowers`）**：
+
+```bash
+npx skills add https://github.com/obra/superpowers.git -g --yes \
+  --skill brainstorming \
+  --skill diagnosing-superpowers \
+  --skill dispatching-parallel-agents \
+  --skill executing-plans \
+  --skill finishing-a-development-branch \
+  --skill receiving-code-review \
+  --skill requesting-code-review \
+  --skill subagent-driven-development \
+  --skill systematic-debugging \
+  --skill test-driven-development \
+  --skill using-git-worktrees \
+  --skill verification-before-completion \
+  --skill writing-plans \
+  --skill writing-skills
+```
+
+**Matt Pocock（27；engineering + productivity）**：
+
+```bash
+npx skills add mattpocock/skills -g --yes \
+  --skill ask-matt \
+  --skill code-review \
+  --skill codebase-design \
+  --skill diagnosing-bugs \
+  --skill domain-modeling \
+  --skill grill-with-docs \
+  --skill implement \
+  --skill implement-spec \
+  --skill improve-codebase-architecture \
+  --skill pr \
+  --skill prototype \
+  --skill research \
+  --skill retro \
+  --skill setup-matt-pocock-skills \
+  --skill tdd \
+  --skill to-spec \
+  --skill to-tickets \
+  --skill triage \
+  --skill wayfinder \
+  --skill wizard \
+  --skill grill-me \
+  --skill grilling \
+  --skill handoff \
+  --skill teach \
+  --skill to-questionnaire \
+  --skill wait-what \
+  --skill writing-for-agents
+```
+
+安装后在各自 agent 全局 skills 目录核对落盘。
 
 ### Marketplace / 插件（可选）
 
-`npx skills` 是跨平台默认路径。部分生态（例如 Superpowers 的 IDE 插件）提供 **Hooks** 等 `npx skills` 不具备的能力；若你需要 Hooks，可选用对应 Marketplace 插件，但 **不** 作为本仓库的必装面。本仓仍只分发 `SKILL.md`（见 [INSTALL.md](INSTALL.md)）。
+`npx skills` 是本仓跨平台默认路径。据 Superpowers 上游 `README.md`（核验日见文首），各 harness 的**官方主路径是 plugin / marketplace**；该路径可带上 SessionStart 与 hooks 等随插件分发的能力，而仅用 `npx skills` 安装 `SKILL.md` **不会**自动获得同一套插件引导。若你需要这些能力，可选用对应 Marketplace 插件，但 **不** 作为本仓库的必装面。本仓仍只分发 `SKILL.md`（见 [INSTALL.md](INSTALL.md)）。
 
 ---
 
@@ -105,7 +163,7 @@ node scripts/install-skills.mjs --with-superpowers --with-mattpocock
 |------|------|
 | `pr-code-review` | 合并前审查权威仍在本仓；伴生 `code-review` / `requesting-code-review` 仅作补充 |
 
-Wave 1 起，映射 skill 的 `SKILL.md` 将逐步增加 **Prefer** 标注（与上表一致）；具体以各 skill 正文为准。
+映射 skill 的 `SKILL.md` 已按上表增加 Prefer 标注（见各 skill 正文 `## Companion`）；以 skill 正文与本表为准。
 
 ---
 

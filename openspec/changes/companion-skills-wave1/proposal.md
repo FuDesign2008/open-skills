@@ -4,10 +4,11 @@ Open-skills ships opinionated workflow and discipline skills, while widely used 
 
 ## What Changes
 
-- Add `docs/COMPANION_SKILLS.md`: companion purpose, npx allowlists (14 Superpowers + 27 Matt Pocock), Prefer table (Superpowers-first), soft name-collision notes, marketplace optional note, Wave 1 scope (host deps unchanged; gstack out of scope).
+- Add `docs/COMPANION_SKILLS.md`: companion purpose, npx allowlists (14 Superpowers + 27 Matt Pocock), Prefer table (Superpowers-first), soft name-collision notes, marketplace optional note (with verification date/sources), Wave 1 scope (host deps unchanged; gstack out of scope), and manual `npx skills add` equivalents per source.
 - Link from `README.md` install section and `docs/INSTALL.md`.
 - OpenSpec: new capabilities `companion-skills` (policy, Prefer rules, no vendor, wave boundaries) and `install-skills` (documented `--with-superpowers` / `--with-mattpocock` flags for `scripts/install-skills.mjs`).
-- Wave 1 follow-ons (tracked in `tasks.md`, not all in this docs-only slice): Prefer frontmatter annotations on mapped in-repo skills; install-script flags implementation.
+- Implement install-script companion flags with fixed allowlists matching the doc.
+- Add Prefer companion annotations on mapped in-repo skills (`## Companion` + description Prefer phrases); keep `pr-code-review` authoritative (not Prefer-away).
 
 ## Capabilities
 
@@ -22,6 +23,6 @@ Open-skills ships opinionated workflow and discipline skills, while widely used 
 ## Impact
 
 - New: `docs/COMPANION_SKILLS.md`, `openspec/changes/companion-skills-wave1/**`
-- Update: `README.md`, `docs/INSTALL.md` (short links only)
-- Out of scope Wave 1: `skills/*/SKILL.md` Prefer edits, `scripts/install-skills.mjs` implementation, skill deletion, host dependency graph changes
+- Update: `README.md`, `docs/INSTALL.md`, `docs/README.md` (links); `scripts/install-skills.mjs` + tests; Prefer annotations on mapped `skills/*/SKILL.md`; `docs/generated/skills-index.md`
+- Out of scope Wave 1: skill deletion, PDCA host `dependencies` graph changes, gstack, default install of `using-superpowers`
 - External runtime: companion skills installed from public GitHub sources via `npx skills`, not copied into `skills/`
