@@ -1,7 +1,7 @@
 # companion-skills Specification
 
 ## Purpose
-TBD - created by archiving change companion-skills-wave1. Update Purpose after archive.
+Hybrid companion policy for open-skills: install curated Superpowers and Matt Pocock skills via `npx skills` (no vendoring), document Prefer/Wired mappings when in-repo skills overlap companions, and keep PDCA host graphs on stable in-repo skill ids.
 
 ## Requirements
 
@@ -39,17 +39,22 @@ Documentation and install allowlists MUST include exactly these Matt Pocock skil
 
 ### Requirement: Prefer annotations SHALL follow Superpowers-first mapping
 
-`docs/COMPANION_SKILLS.md` MUST publish a Prefer table with tiers **Strong**, **Wired**, and **Complementary**. Strong mappings MUST include: `test-first-discipline` → `test-driven-development`; `completion-evidence-discipline` → `verification-before-completion`; `feature-branch-closeout` → `finishing-a-development-branch`. Wired MUST include: `brainstorm-workflow` → `brainstorming`. Complementary mappings MUST include: `git-worktree-discipline` → `using-git-worktrees`; `analysis-core`, `runtime-evidence-debug`, `hybrid-debug`, `browser-debug-toolkit` → `systematic-debugging`; `runtime-verification-discipline` → `verification-before-completion`; `delivery-discipline` → `finishing-a-development-branch`; `solve-workflow` plan/execute phases → `writing-plans`, `executing-plans`, `subagent-driven-development`; `clarifying-question-discipline` → `brainstorming` one-question habit; `design-approval-gate` → `brainstorming` sectional approval. In-repo `pr-code-review` MUST NOT be marked Prefer-away; it remains authoritative for merge review in this repository.
+`docs/COMPANION_SKILLS.md` MUST publish a Prefer table with tiers **Strong**, **Wired**, and **Complementary**. **Wired** MUST include: `brainstorm-workflow` → `brainstorming`; **`test-first-discipline` → `test-driven-development`** (hard dependency / thin host). Strong mappings MUST include: `completion-evidence-discipline` → `verification-before-completion`; `feature-branch-closeout` → `finishing-a-development-branch` (Prefer-only until separately wrapped). Complementary mappings MUST include: `git-worktree-discipline` → `using-git-worktrees`; `analysis-core`, `runtime-evidence-debug`, `hybrid-debug`, `browser-debug-toolkit` → `systematic-debugging`; `runtime-verification-discipline` → `verification-before-completion`; `delivery-discipline` → `finishing-a-development-branch`; `solve-workflow` plan/execute phases → `writing-plans`, `executing-plans`, `subagent-driven-development`; `clarifying-question-discipline` → `brainstorming` one-question habit; `design-approval-gate` → `brainstorming` sectional approval. In-repo `pr-code-review` MUST NOT be marked Prefer-away; it remains authoritative for merge review in this repository.
 
 #### Scenario: pr-code-review stays authoritative
 
 - **WHEN** the Prefer table is read for code review during merge
 - **THEN** `pr-code-review` is not listed as superseded by companion `code-review` or `requesting-code-review`
 
+#### Scenario: test-first is Wired not Prefer-only
+
+- **WHEN** a reader checks the Prefer table for TDD
+- **THEN** `test-first-discipline` appears under Wired (hard-dependent on `test-driven-development`), not as Prefer-only Strong
+
 #### Scenario: Strong Prefer rows are documented
 
-- **WHEN** an agent needs default TDD or verification habits with companions installed
-- **THEN** `COMPANION_SKILLS.md` directs Prefer to `test-driven-development` and `verification-before-completion` over the mapped discipline skills when both are available
+- **WHEN** an agent needs default verification or branch-closeout habits with companions installed but those skills are not yet thin-wrapped
+- **THEN** `COMPANION_SKILLS.md` directs Prefer to `verification-before-completion` and `finishing-a-development-branch` over the mapped discipline skills when both are available
 
 ### Requirement: Soft name collisions SHALL be documented without hard bans
 
