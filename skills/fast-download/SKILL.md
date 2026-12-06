@@ -29,8 +29,9 @@ Agent-driven accelerated downloads for large HTTP(S) / FTP artifacts and BitTorr
 | macOS | `brew install aria2` |
 | Linux (Debian/Ubuntu) | `sudo apt install aria2` |
 | Linux (Fedora/RHEL) | `sudo dnf install aria2` |
+| Windows | `winget install -e --id aria2.aria2` (or `scoop install aria2` / `choco install aria2`) |
 
-Check with `command -v aria2c`. On failure, show the row for the detected platform and stop.
+macOS, Linux, and Windows are first-class. Check PATH with `command -v aria2c` (Unix) or `Get-Command aria2c` (Windows PowerShell). On failure, show the row for the detected platform (plus Windows fallbacks in [reference.md](reference.md#install)) and stop. After a Windows install, open a **new** terminal before re-checking PATH.
 
 Install table and extra flags live in [reference.md](reference.md#install).
 
@@ -40,7 +41,7 @@ Run these steps in order. Command templates and the decision tree are in [refere
 
 ### Step 1 — Prerequisite check
 
-Confirm `aria2c` is on PATH. If not, print install commands and stop (unless advice-only mode: still print install + the template, do not claim success).
+Confirm `aria2c` is on PATH (Unix: `command -v aria2c`; Windows PowerShell: `Get-Command aria2c`). If not, print install commands for the detected OS and stop (unless advice-only mode: still print install + the template, do not claim success).
 
 ### Step 2 — Clarify output path
 
@@ -84,7 +85,7 @@ Use `-x1 -s1` when Step 4 found no Range. Lower to `-x4 -s4` on 429 or short-liv
 aria2c -c --bt-metadata-only=false -d "<outdir>" "<magnet-uri>"
 ```
 
-For a `.torrent` file, pass the path to the torrent instead of a magnet. Metalink is documented briefly in reference; prefer HTTP when both exist.
+On **Windows PowerShell**, keep the same argv shape and always double-quote the full magnet (so `&` is not split) and any `-d`/`-o` path with spaces. For a `.torrent` file, pass the path to the torrent instead of a magnet. Metalink is documented briefly in reference; prefer HTTP when both exist.
 
 Supply auth via a restricted aria2 config (`--conf-path`) or equivalent per Iron Rule 3 — never expand secrets into the visible argv. Pass `--checksum=TYPE=DIGEST` when the user provides a digest.
 

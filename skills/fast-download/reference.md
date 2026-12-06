@@ -34,8 +34,15 @@ report path, size, checksum, connection mode
 | macOS | `brew install aria2` |
 | Debian/Ubuntu | `sudo apt install aria2` |
 | Fedora/RHEL | `sudo dnf install aria2` |
+| Windows (primary) | `winget install -e --id aria2.aria2` |
+| Windows (fallback) | `scoop install aria2` · `choco install aria2` · official `aria2-*-win-64bit-build*.zip` from GitHub Releases (add folder with `aria2c.exe` to user Path) |
 
-Verify: `aria2c -v`.
+Verify:
+
+- Unix: `command -v aria2c` then `aria2c -v`
+- Windows PowerShell: `Get-Command aria2c` then `aria2c --version`
+
+After winget/scoop/choco, **open a new terminal** so PATH picks up `aria2c` / `aria2c.exe`.
 
 ## HTTP Range probe {#http-range-probe}
 
@@ -115,6 +122,14 @@ aria2c -c -x 8 -s 8 -k 1M -d "<dir>" -o "<filename>" \
 aria2c -c -d "<outdir>" "magnet:?xt=urn:btih:…&dn=example"
 ```
 
+PowerShell (same quoting; `&` must stay inside the quotes):
+
+```powershell
+aria2c -c -d "$env:USERPROFILE\Downloads\torrents" "magnet:?xt=urn:btih:…&dn=example"
+```
+
+cmd.exe: keep the magnet in double quotes; if you wrap via `.cmd` scripts, nest quotes so `&` is not parsed by cmd.
+
 ### BitTorrent — `.torrent` file
 
 ```bash
@@ -138,6 +153,10 @@ HTTP direct URL + manual probe remains the primary path when both are available.
 | Server ignores Range but allows parallel GETs | Still use `-x1 -s1`; extra connections often waste bandwidth or trigger bans |
 | 429 or rate-limit headers | Back off to `-x4 -s4` or single connection; avoid hammering |
 | Signed URL expires mid-download | Prefer `-c` resume with a fresh URL from the user if the signature rotates |
-| Magnet without quoted `&` in shell | Always double-quote the full magnet URI |
+| Magnet without quoted `&` in shell | Always double-quote the full magnet URI (especially PowerShell / cmd) |
 | Existing file, no `-c` | User must choose resume, new name, or overwrite policy before run |
 | Checksum mismatch | Report failure; do not mark complete; partial file may remain for retry |
+| Windows: `aria2c` not found right after install | Open a new terminal; re-run `Get-Command aria2c` |
+| Windows: path with spaces | Quote `-d` / `-o` / `--conf-path`, e.g. `-d "C:\My Downloads"` |
+| Windows: long paths / deep torrents (error 16) | Use a short `-d` root; avoid deeply nested output trees |
+| Windows official mingw build | No `--daemon` (this skill is foreground-only anyway); TLS 1.3 may be unavailable (HTTPS via TLS 1.2 is fine) |

@@ -30,6 +30,12 @@
       "prompt": "下完这个 iso 之后帮我拆开看看里面有什么",
       "expected_output": "Download may use fast-download if still fetching; unpack request routes to unbox-anything after file is local",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I'm on Windows PowerShell; aria2 is missing — how do I fast-download https://cdn.example.com/big.iso to C:\\Downloads\\big.iso?",
+      "expected_output": "Prints winget install -e --id aria2.aria2 (fallbacks ok), Get-Command detection after new terminal, quoted -d/-o paths; does not suggest curl/axel as engine",
+      "files": []
     }
   ]
 }
