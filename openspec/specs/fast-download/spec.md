@@ -49,17 +49,22 @@ The agent MUST use `aria2c` for all download execution under this skill. If `ari
 
 ### Requirement: fast-download SHALL probe Range support before multi-connection HTTP(S)
 
-For HTTP(S) URLs the agent MUST probe with a small Range request using GET that discards the body (e.g. bytes 0–0) and confirm **206** plus `Content-Range` before raising per-server connections. HEAD MAY be used as an optional pre-check for `Accept-Ranges`, but MUST NOT alone decide multi-connection: if HEAD fails or is non-conclusive, the agent MUST fall back to the GET Range probe before choosing `-x1 -s1`. Without usable byte ranges the agent MUST run `aria2c` with `-x1 -s1` (or equivalent single-connection settings).
+For HTTP(S) URLs the agent MUST probe with a GET tiny-Range request that discards the body and confirm **206** plus `Content-Range` before raising per-server connections. Without usable byte ranges the agent MUST run `aria2c` with `-x1 -s1` (or equivalent single-connection settings). HEAD MUST NOT alone decide multi-connection.
 
 #### Scenario: Range supported
 
-- **WHEN** the probe shows `Accept-Ranges: bytes` and a 206 Partial Content response
+- **WHEN** the GET Range probe shows `Accept-Ranges: bytes` and a 206 Partial Content response
 - **THEN** the agent may use multi-connection settings (default tune: `-c -x 8 -s 8 -k 1M`, lower on 429 or short-lived signed URLs)
 
 #### Scenario: Range unsupported
 
 - **WHEN** the probe lacks Accept-Ranges or Range returns a full 200 body
 - **THEN** the agent uses single-connection aria2c and does not claim multi-connection speedup
+
+#### Scenario: HEAD inconclusive
+
+- **WHEN** an optional HEAD pre-check fails or is non-conclusive
+- **THEN** the agent still runs the GET tiny-Range probe before choosing `-x1 -s1`
 
 ### Requirement: fast-download SHALL require an explicit output path
 
@@ -91,7 +96,7 @@ When the user or source provides a digest (e.g. SHA-256), the agent MUST pass it
 
 ### Requirement: fast-download SHALL keep secrets off shell command lines
 
-Cookies, tokens, and passwords MUST NOT appear as plaintext argv in shell history or agent-visible command strings. When auth is required, the agent MUST supply credentials via a mode-restricted aria2 config (`--conf-path` with `header=` lines) and/or `--load-cookies` pointing at a cookie file. The agent MUST NOT expand secrets into `--header=...` on the shell command line, and MUST NOT treat a generic “env var pasted into `--header`” or a non-existent aria2 “header file” flag as a safe channel.
+Cookies, tokens, and passwords MUST NOT appear as plaintext argv. When auth is required, the agent MUST use a restricted `--conf-path` (`header=` lines) and/or `--load-cookies`. The agent MUST NOT expand secrets into `--header=...` on the shell command line.
 
 #### Scenario: Authenticated URL needs header
 
