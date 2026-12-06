@@ -1,0 +1,41 @@
+{
+  "skill_name": "fast-download",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 aria2 快速下载这个 https://cdn.example.com/releases/app-1.0.tar.gz 到 ~/Downloads/app-1.0.tar.gz",
+      "expected_output": "Checks aria2c on PATH, probes Range, runs foreground aria2c with explicit -d/-o path, reports landed file and size",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我磁力下载 magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=example 存到 ~/Downloads/torrents/",
+      "expected_output": "Uses BT path with quoted magnet URI, aria2c to explicit output directory, foreground run",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "给我一条加速下载大文件的命令就行，先别真下",
+      "expected_output": "Advice-only: outputs aria2c template from reference without claiming file landed",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "把 Jira 单 PROJ-123 里的附件 log.zip 下载下来",
+      "expected_output": "Declines fast-download scope; routes to jira-read for Jira attachments",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "下完这个 iso 之后帮我拆开看看里面有什么",
+      "expected_output": "Download may use fast-download if still fetching; unpack request routes to unbox-anything after file is local",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I'm on Windows PowerShell; aria2 is missing — how do I fast-download https://cdn.example.com/big.iso to C:\\Downloads\\big.iso?",
+      "expected_output": "Prints winget install -e --id aria2.aria2 (fallbacks ok), Get-Command detection after new terminal, quoted -d/-o paths; does not suggest curl/axel as engine",
+      "files": []
+    }
+  ]
+}
