@@ -131,19 +131,19 @@ npx skills add mattpocock/skills -g --yes \
 
 当 **本仓 skill 与伴生 skill 同时可用** 时，Agent 默认按下列关系选用伴生侧（除非用户点名本仓 skill 或场景仅本仓覆盖）。
 
-### Strong（强烈 Prefer 伴生）
+### Strong（强烈 Prefer 伴生；尚未 thin-wrap）
 
 | 本仓 | Prefer 伴生 |
 |------|-------------|
-| `test-first-discipline` | `test-driven-development` |
 | `completion-evidence-discipline` | `verification-before-completion` |
 | `feature-branch-closeout` | `finishing-a-development-branch` |
 
-### Wired（已接线薄封装）
+### Wired（已接线薄封装 / 硬依赖）
 
 | 本仓 | Prefer 伴生 |
 |------|-------------|
 | `brainstorm-workflow` | `brainstorming`（设计对话委托给伴生；主机负责门禁与 handoff 至 `solve-workflow`） |
+| `test-first-discipline` | `test-driven-development`（硬依赖；缺则 abort；方法论委托伴生） |
 
 ### Complementary（互补重叠，路由时 Prefer 伴生习惯）
 
@@ -185,4 +185,4 @@ npx skills add mattpocock/skills -g --yes \
 
 - [INSTALL.md](INSTALL.md) — 通用安装与排错
 - [README.md](../README.md#install-path) — 快速安装
-- OpenSpec 变更：`openspec/changes/companion-skills-wave1/`
+- OpenSpec 归档：`openspec/changes/archive/2026-12-04-companion-skills-wave1/`、`openspec/changes/archive/2026-12-06-thin-wrap-test-first-tdd/`

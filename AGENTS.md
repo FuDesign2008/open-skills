@@ -67,6 +67,7 @@ open-skills/
 | 新增/修改 Skill | `skills/<name>/SKILL.md` | 格式和分类见下方「代码规范」章节 |
 | CI/版本管理 | `.github/workflows/release.yml` | **禁止手动改版本号**；版本源为根 `package.json` |
 | 安装文档 | `docs/INSTALL.md` | **通用安装**（npx）口径见 `README.md` § 安装；总览见 `docs/README.md` |
+| 伴生技能策略 | `docs/COMPANION_SKILLS.md` | Superpowers / mattpocock 允许列表、Prefer/Wired 表、`--with-superpowers` / `--with-mattpocock`；不含 gstack |
 | Skill 完整列表 | `docs/generated/skills-index.md` | **自动生成**，勿手改；改 skill 后由 pre-commit hook 自动更新（需先 `npm install`），或手动 `node scripts/gen-skill-docs.mjs` |
 | OpenSpec 规范治理 | `openspec/` | `changes/` 变更提案（归档于 `changes/archive/`）、`specs/` 主行为契约；用 `/opsx-solve-workflow` 沉淀 skill 变更（铁律 5） |
 
@@ -117,7 +118,7 @@ open-skills/
 | clarifying-question-discipline | 工作流纪律 | 无 |
 | completion-evidence-discipline | 工作流纪律 | 无 |
 | domain-language-discipline | 工作流纪律 | 无 |
-| test-first-discipline | 工作流纪律 | 无 |
+| test-first-discipline | 工作流纪律 | test-driven-development（外置 Superpowers） |
 | runtime-verification-discipline | 工作流纪律 | 无 |
 | design-approval-gate | 工作流纪律 | 无 |
 | feature-branch-closeout | 工作流纪律 | merge-discipline、delivery-discipline |
