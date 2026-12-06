@@ -46,19 +46,28 @@ After winget/scoop/choco, **open a new terminal** so PATH picks up `aria2c` / `a
 
 ## HTTP Range probe {#http-range-probe}
 
-Replace placeholders with the real URL; use the same headers needed for auth (via file), not inline secrets.
+Primary probe is **GET** with a tiny Range (discard body). HEAD is optional only; if HEAD fails or is inconclusive, still run GET before choosing single-connection. Do not put auth secrets on the curl argv — use the same restricted conf/`--load-cookies` path as aria2 when the URL needs auth.
+
+**Unix:**
 
 ```bash
-# Status and Accept-Ranges
+# Optional pre-check
 curl -sI "https://cdn.example.com/large.iso"
 
-# Small range slice — expect 206 and Content-Range
-curl -sI -H "Range: bytes=0-0" "https://cdn.example.com/large.iso"
+# Required: GET tiny Range — expect 206 + Content-Range in headers
+curl -s -D - -o /dev/null -H "Range: bytes=0-0" "https://cdn.example.com/large.iso"
+```
+
+**Windows PowerShell** (use `curl.exe`, not the `curl` alias):
+
+```powershell
+curl.exe -sI "https://cdn.example.com/large.iso"
+curl.exe -s -D - -o NUL -H "Range: bytes=0-0" "https://cdn.example.com/large.iso"
 ```
 
 | Probe result | aria2 connection flags |
 |--------------|-------------------------|
-| `Accept-Ranges: bytes` and Range returns 206 | Default `-x 8 -s 8 -k 1M`; use `-x 4 -s 4` after 429 or short-lived signed query URLs |
+| `Accept-Ranges: bytes` and GET Range returns 206 | Default `-x 8 -s 8 -k 1M`; use `-x 4 -s 4` after 429 or short-lived signed query URLs |
 | No Accept-Ranges, or Range returns 200 full body | `-x 1 -s 1` |
 
 ## Command templates
@@ -106,7 +115,7 @@ aria2c --conf-path="/tmp/aria2-job.conf" -c -x 8 -s 8 -k 1M \
   -d "<dir>" -o "<filename>" "<url>"
 ```
 
-Delete the conf file after the run. Do not expand tokens into `--header=...` on a command line that lands in shell history or agent logs.
+Cookie jar alternative: `--load-cookies="/path/to/cookies.txt"` (file mode restricted). Delete the conf/cookie file after the run. Do **not** expand tokens into `--header=...` on a command line that lands in shell history or agent logs.
 
 ### Multi-mirror (same output)
 

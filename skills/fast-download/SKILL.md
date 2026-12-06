@@ -15,7 +15,7 @@ Agent-driven accelerated downloads for large HTTP(S) / FTP artifacts and BitTorr
 
 1. **aria2c only.** All download execution under this skill uses `aria2c`. If it is missing, print install commands from the Prerequisites table and **stop**. Do not substitute wget2, axel, curl, mwget, or another downloader.
 2. **Explicit output path.** Before starting, know the full output file path (file for HTTP/FTP; directory or file name policy for BT as in reference). If the user did not give one, ask. If the path already exists, ask whether to resume into it, rename, or abort before writing.
-3. **Secrets off argv.** Cookies, bearer tokens, and passwords must not appear as plaintext in the shell command string. Use environment variables, an aria2 header file, or another mechanism that keeps secrets out of shell history.
+3. **Secrets off argv.** Cookies, bearer tokens, and passwords must not appear as plaintext in the shell command string. Use a mode-restricted aria2 `--conf-path` (with `header=` lines) and/or `--load-cookies`. Do not expand secrets into `--header=...` on the command line.
 4. **Foreground one-shot.** Run `aria2c` in the foreground until exit. Do not start the aria2 daemon or JSON-RPC for this skill.
 5. **Range before multi-connection (HTTP).** Probe `Accept-Ranges` and a small Range request before raising `-x`/`-s`. Without usable byte ranges, use `-x1 -s1` and do not claim multi-connection speedup.
 6. **Checksum when known.** When the user or source provides a supported digest (e.g. SHA-256), pass `--checksum=` or verify after download. Do not report success if verification fails.
@@ -62,12 +62,11 @@ Optional FTP follows the HTTP probe and aria2 rules unless the server clearly re
 
 ### Step 4 — Probe Range (HTTP only)
 
-Before choosing `-x`/`-s`, probe the URL:
+Before choosing `-x`/`-s`, probe with a **GET** tiny Range (discard body) and confirm **206** plus `Content-Range`. HEAD may pre-check `Accept-Ranges` but MUST NOT alone decide multi-connection — if HEAD fails or is inconclusive, fall back to GET Range before choosing `-x1 -s1`.
 
-1. `HEAD` or `GET` with headers — note status and `Accept-Ranges`.
-2. Request `Range: bytes=0-0` (or `bytes=0-1023`) and confirm **206** with a `Content-Range` body slice.
+On Windows PowerShell use **`curl.exe`** (not the `curl` → Invoke-WebRequest alias). Templates: [reference.md](reference.md#http-range-probe).
 
-If probe returns **429**, query-parameter signed URLs, or very short TTL signatures, plan for **`-x4 -s4`** instead of the default 8. If Range is missing or the server returns **200** for the Range request, use **single connection** (`-x1 -s1`). Full probe commands are in [reference.md](reference.md#http-range-probe).
+If probe returns **429**, query-parameter signed URLs, or very short TTL signatures, plan for **`-x4 -s4`** instead of the default 8. If Range is missing or the server returns **200** for the Range request, use **single connection** (`-x1 -s1`).
 
 ### Step 5 — Run aria2c
 
@@ -79,15 +78,9 @@ aria2c -c -x 8 -s 8 -k 1M -d "<dir>" -o "<filename>" "<url>"
 
 Use `-x1 -s1` when Step 4 found no Range. Lower to `-x4 -s4` on 429 or short-lived signed URLs. Multiple mirrors: one `-d`/`-o` target, multiple URL arguments (see reference).
 
-**BT (magnet — quote the URI):**
+**BT (magnet — quote the URI):** use the template in [reference.md](reference.md) (quote the full magnet). On **Windows PowerShell**, always double-quote the magnet and any `-d`/`-o` path with spaces. For a `.torrent` file, pass the torrent path instead. Metalink is documented briefly in reference; prefer HTTP when both exist.
 
-```bash
-aria2c -c --bt-metadata-only=false -d "<outdir>" "<magnet-uri>"
-```
-
-On **Windows PowerShell**, keep the same argv shape and always double-quote the full magnet (so `&` is not split) and any `-d`/`-o` path with spaces. For a `.torrent` file, pass the path to the torrent instead of a magnet. Metalink is documented briefly in reference; prefer HTTP when both exist.
-
-Supply auth via a restricted aria2 config (`--conf-path`) or equivalent per Iron Rule 3 — never expand secrets into the visible argv. Pass `--checksum=TYPE=DIGEST` when the user provides a digest.
+Supply auth via `--conf-path` / `--load-cookies` per Iron Rule 3. Pass `--checksum=TYPE=DIGEST` when the user provides a digest.
 
 Wait for foreground exit. On non-zero exit, report stderr summary and whether partial files remain for resume.
 
