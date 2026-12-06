@@ -135,7 +135,6 @@ npx skills add mattpocock/skills -g --yes \
 
 | 本仓 | Prefer 伴生 |
 |------|-------------|
-| `completion-evidence-discipline` | `verification-before-completion` |
 | `feature-branch-closeout` | `finishing-a-development-branch` |
 
 ### Wired（已接线薄封装 / 硬依赖）
@@ -144,6 +143,7 @@ npx skills add mattpocock/skills -g --yes \
 |------|-------------|
 | `brainstorm-workflow` | `brainstorming`（设计对话委托给伴生；主机负责门禁与 handoff 至 `solve-workflow`） |
 | `test-first-discipline` | `test-driven-development`（硬依赖；缺则 abort；方法论委托伴生） |
+| `completion-evidence-discipline` | `verification-before-completion`（硬依赖；缺则 abort；宣称完成前验证委托伴生） |
 
 ### Complementary（互补重叠，路由时 Prefer 伴生习惯）
 
