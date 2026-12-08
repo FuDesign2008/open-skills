@@ -122,7 +122,7 @@ open-skills/
 | test-first-discipline | 工作流纪律 | test-driven-development（外置 Superpowers） |
 | runtime-verification-discipline | 工作流纪律 | 无 |
 | design-approval-gate | 工作流纪律 | 无 |
-| feature-branch-closeout | 工作流纪律 | merge-discipline、delivery-discipline |
+| feature-branch-closeout | 工作流纪律 | merge-discipline、delivery-discipline、finishing-a-development-branch（外置伴生硬依赖） |
 | session-cleanup | 工具 | 无 |
 | delivery-discipline | 工作流纪律 | git-commit |
 | decision-fog-discipline | 工作流纪律 | 无 |
