@@ -117,7 +117,7 @@ open-skills/
 | system-browser-open-discipline | 工作流纪律 | 无（给人查看 `.md`/`.html` 时走系统浏览器；goal-driven 双宿主强依赖，亦可独立触发） |
 | workflow-mode-lifecycle | 工作流纪律 | 无 |
 | clarifying-question-discipline | 工作流纪律 | 无 |
-| completion-evidence-discipline | 工作流纪律 | 无 |
+| completion-evidence-discipline | 工作流纪律 | verification-before-completion（外置伴生硬依赖） |
 | domain-language-discipline | 工作流纪律 | 无 |
 | test-first-discipline | 工作流纪律 | test-driven-development（外置 Superpowers） |
 | runtime-verification-discipline | 工作流纪律 | 无 |
