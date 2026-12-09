@@ -1,6 +1,6 @@
 # Companion Skills（伴生技能）
 
-> **核验日期**：2026-12-03  
+> **核验日期**：2026-12-08  
 > **来源（一手）**：本地 clone [`obra/superpowers`](https://github.com/obra/superpowers) `README.md`（各 harness 以 **plugin / marketplace** 为主安装面；SessionStart / hooks 随插件，非纯 `SKILL.md` 拷贝）；本地 clone [`mattpocock/skills`](https://github.com/mattpocock/skills) `README.md`（plugin 与 `npx skills` 双轨；`npx` 发现全仓 40 个 skill，须具名 `--skill` 才能避开 misc / in-progress）；本机实证 `npx skills@latest add https://github.com/obra/superpowers.git -l` → 15 skills，`npx skills@latest add mattpocock/skills -l` → 40 skills。
 
 本页说明 **open-skills** 与外部伴生技能生态的 **混合策略**：用 `npx skills` 安装伴生包，**不 vendoring** 到本仓库 `skills/`；本仓保留工作流主机与纪律 skill，并在重叠处给出 **Prefer**（默认优先伴生侧，Superpowers 优先）指引。
@@ -133,9 +133,7 @@ npx skills add mattpocock/skills -g --yes \
 
 ### Strong（强烈 Prefer 伴生；尚未 thin-wrap）
 
-| 本仓 | Prefer 伴生 |
-|------|-------------|
-| `feature-branch-closeout` | `finishing-a-development-branch` |
+（当前无 Prefer-only Strong 行；最后一行 `feature-branch-closeout` 已 Wired。）
 
 ### Wired（已接线薄封装 / 硬依赖）
 
@@ -144,6 +142,7 @@ npx skills add mattpocock/skills -g --yes \
 | `brainstorm-workflow` | `brainstorming`（设计对话委托给伴生；主机负责门禁与 handoff 至 `solve-workflow`） |
 | `test-first-discipline` | `test-driven-development`（硬依赖；缺则 abort；方法论委托伴生） |
 | `completion-evidence-discipline` | `verification-before-completion`（硬依赖；缺则 abort；宣称完成前验证委托伴生） |
+| `feature-branch-closeout` | `finishing-a-development-branch`（硬依赖；缺则 abort；收尾习惯委托伴生；受保护分支合入仍走 `merge-discipline`） |
 
 ### Complementary（互补重叠，路由时 Prefer 伴生习惯）
 
@@ -185,4 +184,4 @@ npx skills add mattpocock/skills -g --yes \
 
 - [INSTALL.md](INSTALL.md) — 通用安装与排错
 - [README.md](../README.md#install-path) — 快速安装
-- OpenSpec 归档：`openspec/changes/archive/2026-12-04-companion-skills-wave1/`、`openspec/changes/archive/2026-12-06-thin-wrap-test-first-tdd/`
+- OpenSpec 归档：`openspec/changes/archive/2026-12-04-companion-skills-wave1/`、`openspec/changes/archive/2026-12-06-thin-wrap-test-first-tdd/`、`openspec/changes/archive/2026-12-07-thin-wrap-completion-evidence/`、`openspec/changes/archive/2026-12-08-thin-wrap-feature-branch-closeout/`
