@@ -9,7 +9,7 @@ description: "Browser runtime debugging toolkit — prioritize browser DevTools 
 
 ## Companion
 
-Prefer Superpowers `systematic-debugging` when installed for debug methodology. This skill remains the in-repo browser channel matrix, MCP availability checks, and scene-to-tool routing for UI/CSS/DOM runtime issues. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `systematic-debugging` when installed for debug methodology. Matt `diagnosing-bugs` is **secondary** Prefer for feedback-loop diagnosis when Superpowers is absent or the user names Matt. This skill remains the in-repo browser channel matrix, MCP availability checks, and scene-to-tool routing for UI/CSS/DOM runtime issues. See `docs/COMPANION_SKILLS.md`.
 
 ## Overview
 

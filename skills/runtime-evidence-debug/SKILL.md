@@ -13,7 +13,7 @@ description: "Default entry of the debug skill family when runtime observation i
 
 ## Companion
 
-Prefer Superpowers `systematic-debugging` when installed for general debug discipline. This skill remains the in-repo runtime-evidence entry: escalation, instrumentation, MRE, evidence tiers, and composition with browser/hybrid toolkits. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `systematic-debugging` when installed for general debug discipline. Matt `diagnosing-bugs` is **secondary** Prefer for feedback-loop diagnosis when Superpowers is absent or the user names Matt. This skill remains the in-repo runtime-evidence entry: escalation, instrumentation, MRE, evidence tiers, and composition with browser/hybrid toolkits. See `docs/COMPANION_SKILLS.md`.
 
 ## Why this skill exists
 

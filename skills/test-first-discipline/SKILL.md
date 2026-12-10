@@ -15,9 +15,9 @@ dependencies:
 
 ## Companion
 
-Superpowers `test-driven-development` is **Wired** (frontmatter hard dependency). See `docs/COMPANION_SKILLS.md`.
+Superpowers `test-driven-development` is **Wired** (frontmatter hard dependency). Matt `tdd` is **secondary** Prefer only (Superpowers-first when both are installed; seams/tests guidance). No Matt thin-wrap. See `docs/COMPANION_SKILLS.md`.
 
-**Must not vendor:** do not add `skills/test-driven-development/` to this repository.
+**Must not vendor:** do not add `skills/test-driven-development/` or `skills/tdd/` to this repository.
 
 ## Prerequisite skill check
 

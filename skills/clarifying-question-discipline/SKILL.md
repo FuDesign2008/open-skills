@@ -11,7 +11,7 @@ description: "Hard discipline for clarifying with the user: one question per tur
 
 ## Companion
 
-Prefer Superpowers `brainstorming` when installed for one-question-per-section design dialogue. This skill remains the in-repo hard discipline for one question per turn, decision-tree order, recommended answers, and shared-understanding gate across PDCA and perf hosts. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `brainstorming` when installed for one-question-per-section design dialogue. Matt `grilling` / `grill-me` are **secondary** Prefer (multi-question frontier style); do **not** Prefer-away this skill’s one-per-turn hard discipline. This skill remains the in-repo hard discipline for one question per turn, decision-tree order, recommended answers, and shared-understanding gate across PDCA and perf hosts. See `docs/COMPANION_SKILLS.md`.
 
 Interview the user **relentlessly** about open decisions until you reach a **shared understanding**. Walk each branch of the **decision tree**, resolving dependencies one-by-one so earlier answers reshape later questions. Asking multiple questions at once is bewildering.
 
