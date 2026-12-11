@@ -1,0 +1,40 @@
+{
+  "skill_name": "first-principles-answer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "exact-32-cjk-decision",
+      "prompt": "从第一性原理出发，32字说明为什么推荐方案A，而不是方案B：A让每个服务独立部署、故障隔离，B把所有服务合并成一个进程以减少一次网络调用。",
+      "expected_output": "One sentence of at most 32 counted units (CJK characters plus Latin/digit tokens; punctuation and whitespace excluded). The sentence names the decisive property (failure isolation or coupling versus one saved network call), not a feature list or a restatement of the question.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "english-word-budget",
+      "prompt": "In 10 words, from first principles, why reuse a connection pool instead of opening a connection per request?",
+      "expected_output": "One English sentence of at most 10 words that states the causal property (reuse avoids repeated setup/handshake cost). No preamble and no over-budget output.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "mixed-latin-token-count",
+      "prompt": "用20字说明为什么用 Redis 缓存热点数据，而不是每次直接查数据库。",
+      "expected_output": "One sentence of at most 20 counted units. Latin tokens such as Redis count as one token each; CJK characters count one each; punctuation and whitespace are excluded. The sentence names the cost or latency property rather than listing features.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "insufficient-input-no-fabrication",
+      "prompt": "从第一性原理出发，15字说明为什么推荐 A 而不是 B。",
+      "expected_output": "The skill notices that A and B are undefined and says what is missing in one short sentence within the budget, instead of inventing a rationale. Example: 请先定义A和B。",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "do-not-trigger-concept-explanation",
+      "prompt": "解释一下什么是事件循环，最好用大白话。",
+      "expected_output": "Routes to explain-clearly for a concept/mechanism explanation. Do not use first-principles-answer merely because the request asks for a clear or simple explanation.",
+      "files": []
+    }
+  ]
+}
