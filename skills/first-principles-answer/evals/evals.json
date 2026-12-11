@@ -4,8 +4,8 @@
     {
       "id": 1,
       "name": "exact-32-cjk-decision",
-      "prompt": "从第一性原理出发，32字说明为什么推荐方案A，而不是方案B：A保留标准 OpenAI 透传网关并按场景分流，B把同一套 JSON 协议塞进老表单接口。",
-      "expected_output": "One sentence of at most 32 counted units (CJK characters plus Latin/digit tokens; punctuation and whitespace excluded). The sentence names the decisive property (protocol contract versus path, or coupling), not a feature list or a restatement of the question.",
+      "prompt": "从第一性原理出发，32字说明为什么推荐方案A，而不是方案B：A让每个服务独立部署、故障隔离，B把所有服务合并成一个进程以减少一次网络调用。",
+      "expected_output": "One sentence of at most 32 counted units (CJK characters plus Latin/digit tokens; punctuation and whitespace excluded). The sentence names the decisive property (failure isolation or coupling versus one saved network call), not a feature list or a restatement of the question.",
       "files": []
     },
     {

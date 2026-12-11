@@ -25,15 +25,13 @@ Route elsewhere when the request is:
 2. **Find the essence.** Ask what property makes one option better: a contract, a coupling direction, a reversibility difference, an information asymmetry, a cost structure. Strip names, UI details, scheduling, and implementation labels. The essence is usually a relation ("A aligns with X; B violates X"), not a list.
 3. **Draft two or three candidates.** Each candidate should be one causal sentence with the form "X is essentially Y; A does Y; B does not" or "A preserves X; B trades X for Z". Pick the one that carries the decisive relation in the fewest units.
 4. **Compress to budget.** Drop adjectives, examples, hedges, and restated premises first. Keep the subject, the causal verb, and the contrast. When the budget is very small, keep only the contrast and let the context supply the rest.
-5. **Verify the count before delivery.** When a runtime is available, run the bundled counter beside this file (`node <skill-dir>/scripts/count-units.mjs "<sentence>"`) and compare its `units` value with N. Otherwise apply the counting rule below by hand. If the sentence exceeds N, remove units and re-count. Never deliver an over-budget sentence.
+5. **Verify the count before delivery.** When a runtime is available, run the bundled counter beside this file (`node <skill-dir>/scripts/count-units.mjs "<sentence>"`, or add `--words` for a word budget) and compare its `units` value with N. Otherwise apply the counting rule below by hand. If the sentence exceeds N, remove units and re-count. Never deliver an over-budget sentence.
 
 ## Counting rule
 
-- One CJK character counts as 1.
-- One contiguous run of Latin letters or digits counts as 1 token (`A`, `B`, `API`, `v2` each count as 1).
-- Punctuation and whitespace count as 0.
-- When the user asks for "words", count whitespace-separated words; a CJK character still counts as 1.
-- `<skill-dir>/scripts/count-units.mjs` implements this rule. The default output is the answer sentence alone. Add a second line `count=N` only when the user asks for proof of the count or the request is ambiguous about the unit.
+- **Character or 字 budget:** one CJK character counts as 1; one contiguous run of Latin letters or digits counts as 1 token (`A`, `B`, `API`, `v2` each count as 1); punctuation and whitespace count as 0.
+- **Word budget:** one whitespace-separated chunk containing a Latin/digit word counts as 1; each CJK character inside a chunk counts as 1; punctuation and whitespace count as 0.
+- `<skill-dir>/scripts/count-units.mjs` implements the character rule; `--words` implements the word rule. The default output is the answer sentence alone. Add a second line `count=N` only when the user asks for proof of the count or the request is ambiguous about the unit.
 
 ## Output contract
 
