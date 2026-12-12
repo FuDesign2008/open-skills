@@ -18,4 +18,4 @@
 ## 4. Validation
 
 - [x] 4.1 Run `openspec validate companion-skills-wave1 --strict`
-- [ ] 4.2 After 2.x lands: install smoke test with both flags on a clean agent skills dir
+- [x] 4.2 After 2.x lands: install smoke test with both flags on a clean agent skills dir — evidence: `docs/companion-install-smoke-4.2.md` (2026-12-10; exit 0; SP 14 + Matt 27)
