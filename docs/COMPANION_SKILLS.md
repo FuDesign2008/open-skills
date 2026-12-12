@@ -146,6 +146,8 @@ npx skills add mattpocock/skills -g --yes \
 
 ### Complementary（互补重叠，路由时 Prefer 伴生习惯）
 
+Complementary Prefer is **soft routing only**: it does **not** hard-depend on the companion (no frontmatter `dependencies` entry solely because of the Prefer row) and does **not** authorize a new thin-wrap. Strong MAY be empty while Complementary still dual-Prefers a companion that is also Wired under a different in-repo skill.
+
 | 本仓 | Prefer 伴生 |
 |------|-------------|
 | `git-worktree-discipline` | `using-git-worktrees` |
@@ -156,27 +158,50 @@ npx skills add mattpocock/skills -g --yes \
 | `clarifying-question-discipline` | `brainstorming` 的单问习惯 |
 | `design-approval-gate` | `brainstorming` 的分段批准习惯 |
 
+### Dual Prefer ownership
+
+同一伴生可同时出现在 Wired 与 Complementary，但归属不同本仓 skill（Strong 可为空）。下列归属表不是 Prefer 路由表：左列是伴生名，不是本仓 skill。
+
+| Companion | Wired owner | Complementary owner | Split |
+|-----------|-------------|---------------------|-------|
+| `finishing-a-development-branch` | `feature-branch-closeout`（硬依赖 / thin host） | `delivery-discipline` | Closeout owns green-or-Pending gate、四选项菜单、merge→`merge-discipline` overrides；delivery owns need-delivery gate 与 PR/MR open/update |
+| `verification-before-completion` | `completion-evidence-discipline`（硬依赖 / thin host） | `runtime-verification-discipline` | Completion-evidence owns evidence-before-claims；runtime-verification owns WHERE/WHO/WHETHER environment execution and stays **orthogonal**（Complementary，不加硬依赖） |
+
+### Matt secondary Prefer（次级；Superpowers 优先）
+
+When **both** Superpowers and Matt cover a domain, agents Prefer Superpowers (Strong / Wired / Complementary above) first. Matt is **secondary** soft routing: use when the user names the Matt skill, or the Superpowers companion is absent while Matt is installed. This section is **not** a Strong / Wired / Complementary Prefer table — `npm run lint:prefer-companion` SoT remains those three tiers. Matt hard thin-wraps are deferred; do **not** vendor Matt under `skills/`.
+
+| 本仓 | Matt 伴生 | 路由 |
+|------|-----------|------|
+| `test-first-discipline` | `tdd` | Superpowers `test-driven-development` stays **Wired**; Matt `tdd` is secondary (seams / tests guidance). No Matt thin-wrap. |
+| `clarifying-question-discipline` | `grilling`, `grill-me` | Superpowers `brainstorming` Complementary one-question habit first; Matt grilling is multi-question frontier style — secondary. Do **not** Prefer-away this skill’s one-per-turn hard discipline. |
+| `analysis-core`, `runtime-evidence-debug`, `hybrid-debug`, `browser-debug-toolkit` | `diagnosing-bugs` | Superpowers `systematic-debugging` Complementary first; Matt `diagnosing-bugs` secondary for feedback-loop diagnosis habits. |
+| `pr-code-review` | `code-review` | **Do not Prefer-away** — see 不 Prefer 掉. Matt dual-axis habits are already absorbed; Matt `code-review` remains optional supplement only. |
+
+Allowlist install stays **named `--skill` only** (no `*`); engineering + productivity lists above are unchanged.
+
 ### 不 Prefer 掉（本仓权威保留）
 
 | 本仓 | 说明 |
 |------|------|
-| `pr-code-review` | 合并前审查权威仍在本仓；伴生 `code-review` / `requesting-code-review` 仅作补充 |
+| `pr-code-review` | 合并前审查权威仍在本仓；**不得** Prefer-away 到 Matt `code-review` 或 Superpowers `requesting-code-review` / `receiving-code-review`（伴生仅作补充） |
 
-映射 skill 的 `SKILL.md` 已按上表增加 Prefer 标注（见各 skill 正文 `## Companion`）；以 skill 正文与本表为准。
+映射 skill 的 `SKILL.md` 已按上表增加 Prefer 标注（见各 skill 正文 `## Companion`）；以 skill 正文与本表为准。维护者改 Prefer 表或 Wired 依赖后运行 `npm run lint:prefer-companion`（CI 在相关路径变更时也会跑）。
 
 ---
 
 ## 软碰撞（仅路由提示，不重命名、不强制卸载）
 
-以下名称或职责相近，**共存** 时靠 Prefer 与用户意图分流，不在安装期硬拦截：
+以下名称或职责相近，**共存** 时靠 Prefer（含 Matt secondary Prefer）与用户意图分流，不在安装期硬拦截：
 
-- **代码审查**：本仓 `pr-code-review`、`code-design-review` vs 伴生 `code-review`、`requesting-code-review`、`receiving-code-review`
-- **TDD / 测试**：本仓 `test-first-discipline` vs Superpowers `test-driven-development` vs Matt `tdd`
-- **调试**：本仓四条调试纪律/工具箱 vs `systematic-debugging`
-- **澄清提问**：本仓 `clarifying-question-discipline` vs `brainstorming` 一问一节 vs Matt `grilling` / `grill-me`
-- **Git 收尾**：`feature-branch-closeout` / `delivery-discipline` vs `finishing-a-development-branch`
+- **代码审查**：本仓 `pr-code-review`（权威，不 Prefer-away）、`code-design-review` vs Matt `code-review`、Superpowers `requesting-code-review` / `receiving-code-review` — 见 Matt secondary Prefer 与 不 Prefer 掉
+- **TDD / 测试**：本仓 `test-first-discipline` vs Superpowers `test-driven-development`（Wired）vs Matt `tdd`（secondary）
+- **调试**：本仓四条调试纪律/工具箱 vs Superpowers `systematic-debugging`（Complementary）vs Matt `diagnosing-bugs`（secondary）
+- **澄清提问**：本仓 `clarifying-question-discipline` vs Superpowers `brainstorming` 一问一节 vs Matt `grilling` / `grill-me`（secondary；多问 frontier）
+- **Git 收尾**：`feature-branch-closeout`（Wired）/ `delivery-discipline`（Complementary）vs `finishing-a-development-branch` — 共存合法；菜单与合入 overrides 归 closeout，need-delivery 与开 PR/MR 归 delivery（见上表 Dual Prefer ownership）
+- **完成前验证**：`completion-evidence-discipline`（Wired）/ `runtime-verification-discipline`（Complementary）vs `verification-before-completion` — Complementary 不硬依赖；与 Wired 证据宿主正交
 
-用户可说「用本仓 solve 全流程」或「用 Superpowers 写计划」以覆盖默认 Prefer。
+用户可说「用本仓 solve 全流程」「用 Superpowers 写计划」或点名 Matt skill（如「用 grilling」）以覆盖默认 Prefer。
 
 ---
 
@@ -184,4 +209,4 @@ npx skills add mattpocock/skills -g --yes \
 
 - [INSTALL.md](INSTALL.md) — 通用安装与排错
 - [README.md](../README.md#install-path) — 快速安装
-- OpenSpec 归档：`openspec/changes/archive/2026-12-04-companion-skills-wave1/`、`openspec/changes/archive/2026-12-06-thin-wrap-test-first-tdd/`、`openspec/changes/archive/2026-12-07-thin-wrap-completion-evidence/`、`openspec/changes/archive/2026-12-08-thin-wrap-feature-branch-closeout/`
+- OpenSpec 归档：`openspec/changes/archive/2026-12-04-companion-skills-wave1/`、`openspec/changes/archive/2026-12-06-thin-wrap-test-first-tdd/`、`openspec/changes/archive/2026-12-07-thin-wrap-completion-evidence/`、`openspec/changes/archive/2026-12-08-thin-wrap-feature-branch-closeout/`、`openspec/changes/archive/2026-12-10-prefer-companion-lint/`、`openspec/changes/archive/2026-12-10-companion-complementary-boundaries/`、`openspec/changes/archive/2026-12-10-matt-prefer-annotations/`

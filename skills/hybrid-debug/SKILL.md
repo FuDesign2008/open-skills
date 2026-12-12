@@ -13,7 +13,7 @@ description: "Hybrid app (native shell + WebView/WKWebView/Electron + H5) full-s
 
 ## Companion
 
-Prefer Superpowers `systematic-debugging` when installed for systematic debug habits. This skill remains the in-repo four-layer hybrid model, domain knowledge, and PDCA analysis deep-dive. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `systematic-debugging` when installed for systematic debug habits. Matt `diagnosing-bugs` is **secondary** Prefer for feedback-loop diagnosis when Superpowers is absent or the user names Matt. This skill remains the in-repo four-layer hybrid model, domain knowledge, and PDCA analysis deep-dive. See `docs/COMPANION_SKILLS.md`.
 
 ## Why this skill exists
 

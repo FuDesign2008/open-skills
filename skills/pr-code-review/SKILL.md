@@ -11,6 +11,10 @@ description: "Dual-axis (Standards∥Spec) multi-perspective PR review with conf
 >
 > Install: `npx skills add FuDesign2008/open-skills -g --skill pr-code-review --yes`
 
+## Companion
+
+**Do not Prefer-away** this skill to Matt `code-review` or Superpowers `requesting-code-review` / `receiving-code-review`. Merge-time PR review authority stays in-repo; companions are optional supplements only. See `docs/COMPANION_SKILLS.md` (不 Prefer 掉 + Matt secondary Prefer).
+
 ## When this applies
 
 - User asks to review an open PR/MR, or `merge-discipline` Part R requires pre-merge review.

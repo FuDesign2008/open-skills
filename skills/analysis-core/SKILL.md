@@ -19,7 +19,7 @@ dependencies:
 
 ## Companion
 
-Prefer Superpowers `systematic-debugging` when installed for debugging methodology habits. This skill remains the in-repo analysis-stage orchestration: temp-change gate, red loop, step skeleton, gate output block, and `{next-stage}` contracts for PDCA hosts. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `systematic-debugging` when installed for debugging methodology habits. Matt `diagnosing-bugs` is **secondary** Prefer for feedback-loop diagnosis when Superpowers is absent or the user names Matt. This skill remains the in-repo analysis-stage orchestration: temp-change gate, red loop, step skeleton, gate output block, and `{next-stage}` contracts for PDCA hosts. See `docs/COMPANION_SKILLS.md`.
 
 ## Placeholder contracts
 

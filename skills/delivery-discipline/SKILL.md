@@ -15,7 +15,7 @@ dependencies:
 
 ## Companion
 
-Prefer Superpowers `finishing-a-development-branch` when installed for branch-finish habits. This skill remains the in-repo need-delivery gate, commit/push orchestration via `git-commit`, and PR/MR open/update contract for hosts. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `finishing-a-development-branch` when installed for branch-finish habits (**Complementary** — soft Prefer only; do **not** add that companion to this skill's frontmatter `dependencies`). This skill remains the in-repo **need-delivery gate**, commit/push orchestration via `git-commit`, and **PR/MR open/update** contract. Wired thin host for the same companion is `feature-branch-closeout` (menu / merge overrides). See Dual Prefer ownership in `docs/COMPANION_SKILLS.md`.
 
 ## Prerequisite skill check
 
