@@ -13,7 +13,7 @@ description: "Hard discipline for runtime verification in PDCA workflows: the AI
 
 ## Companion
 
-Prefer Superpowers `verification-before-completion` when installed for verification-before-claim habits. This skill remains the in-repo rule layer for environment tier, AI attempt-first execution, provider resolution, and hard-boundary handoff in PDCA workflows. See `docs/COMPANION_SKILLS.md`.
+Prefer Superpowers `verification-before-completion` when installed for verification-before-claim habits (**Complementary** — soft Prefer only; do **not** add that companion to this skill's frontmatter `dependencies`). This skill remains the in-repo rule layer for environment tier, AI attempt-first execution, provider resolution, and hard-boundary handoff (WHERE/WHO/WHETHER). It stays **orthogonal** to Wired `completion-evidence-discipline` (the evidence-before-claims thin host for the same companion). See Dual Prefer ownership in `docs/COMPANION_SKILLS.md`.
 
 ## Why this skill exists
 
