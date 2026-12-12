@@ -162,7 +162,7 @@ npx skills add mattpocock/skills -g --yes \
 |------|------|
 | `pr-code-review` | 合并前审查权威仍在本仓；伴生 `code-review` / `requesting-code-review` 仅作补充 |
 
-映射 skill 的 `SKILL.md` 已按上表增加 Prefer 标注（见各 skill 正文 `## Companion`）；以 skill 正文与本表为准。
+映射 skill 的 `SKILL.md` 已按上表增加 Prefer 标注（见各 skill 正文 `## Companion`）；以 skill 正文与本表为准。维护者改 Prefer 表或 Wired 依赖后运行 `npm run lint:prefer-companion`（CI 在相关路径变更时也会跑）。
 
 ---
 
