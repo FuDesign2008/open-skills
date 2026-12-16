@@ -1,10 +1,10 @@
 ---
 name: git-release-finish
-version: "2.2.0"
+version: "2.3.0"
 user-invocable: true
 dependencies:
   - report-output-discipline
-description: "Use when releasing a Git repository version — tagging, merging release branches into main, resolving conflicts, or syncing changes between release branches. Handles ambiguous tag naming (v-prefix vs plain), unknown main branch (master/main/develop), ff-only merge method (forces cherry-pick strategy), protected-branch rules, cross-release hash-sensitive sync, and MR/PR extra-file cleanup. Single or multi-repo. Triggers — 「发版」「打tag」「发布版本」「版本发布」「release流程」「git-release」「multi-repo release」「release同步到另一个release」 / release a version, tag and merge, finish release branch."
+description: "Use when releasing a Git repository version — tagging, merging release branches into main, resolving conflicts, or syncing changes between release branches. Validates release branch, tag, and package version as canonical SemVer and consistent with each other, honors repository-local release conventions, handles ambiguous tag naming (v-prefix vs plain), unknown main branch (master/main/develop), ff-only merge method (forces cherry-pick strategy), protected-branch rules, cross-release hash-sensitive sync, and MR/PR extra-file cleanup. Single or multi-repo. Triggers — 「发版」「打tag」「发布版本」「版本发布」「release流程」「git-release」「multi-repo release」「release同步到另一个release」「版本语义校验」 / release a version, tag and merge, finish release branch."
 ---
 
 # Git Release Finish
@@ -50,7 +50,7 @@ Do not silently fall back.
 
 > The flow runs end-to-end. Every phase is mandatory regardless of repo count or how "simple" the release looks. "Looks simple this time" is the most common cause of skipping the pre-flight check and shipping residue into main.
 
-**Pre-conditions**: platform CLI is installed and authenticated (verify auth before starting); each repo's remote is reachable; the version number (e.g. `8.2.60`) is confirmed with the user.
+**Pre-conditions**: platform CLI is installed and authenticated (verify auth before starting); each repo's remote is reachable; the version number (e.g. `8.2.60`) is confirmed with the user and is a canonical SemVer string; repository-local release conventions have been read (Phase 1.5).
 
 ## Phase map
 
@@ -58,6 +58,7 @@ Do not silently fall back.
 |------|------|---------|
 | **0** | **Pre-flight health check (residual marker scan)** | `git grep` + `git log -S` |
 | 1 | Analyze tag naming convention | `git tag` |
+| **1.5** | **Version semantics & consistency gate** | SemVer rules + Repo conventions |
 | 2 | Create and push tag (remote-first) | `git fetch` / `git tag` / `git push` / remote API |
 | 3 | Identify main development branch | `git remote show` + `git log` |
 | **3.5** | **Environment fingerprint (merge_method, protection, ff detection)** | platform API + `git merge-base --is-ancestor` |
@@ -70,7 +71,7 @@ Do not silently fall back.
 | 9 | Merge MR/PR | platform CLI |
 | 10 | Output report | — |
 
-**Phase 0, 3.5, and 8 are unconditional** — they run on every path. Phase 0 is the pre-flight insurer, 3.5 is the merge-constraint gate, 8 is the final pre-merge gate. None of them depend on whether Phase 5 detected conflicts.
+**Phase 0, 1.5, 3.5, and 8 are unconditional** — they run on every path. Phase 0 is the pre-flight insurer, 1.5 is the version-semantics gate, 3.5 is the merge-constraint gate, 8 is the final pre-merge gate. None of them depend on whether Phase 5 detected conflicts.
 
 ### Execution paths
 
@@ -83,6 +84,8 @@ Do not silently fall back.
 | Phase 3.5 detects ff mode + non-fast-forward | **0**→1→2→3→**3.5(cherry-pick)**→**8**→**9**→10 (skip 4 default MR / 5 / 5.5 / 6 / 7; ff cherry-pick creates a `sync-release` MR — see `references/ff-cherry-pick.md`) |
 
 > Phase 3.5 is a mandatory waypoint on every path. Its verdict decides whether the rest of the flow uses the default merge/rebase branch (paths 1–4) or the ff cherry-pick branch (path 5).
+>
+> Phase 1.5 is also mandatory and runs between Phase 1 and Phase 2 on every path below (omitted from the shorthand paths for brevity).
 
 ---
 
@@ -161,7 +164,31 @@ git tag --sort=-version:refname | head -30
 | repo-A | release/X.Y.Z | `X.Y.Z` | `8.2.52` |
 | repo-B | release/X.Y.Z | `vX.Y.Z` | `v8.2.40` |
 
-Align with the user on tag names before Phase 2.
+Align with the user on tag names before Phase 1.5.
+
+---
+
+## Phase 1.5: Version semantics & consistency gate (unconditional)
+
+Run per repo before creating any tag. Stop on any failure; report the exact values and the closest canonical suggestion, and continue only after the user confirms or fixes them. Do not silently rewrite versions or manifests.
+
+### 1.5.1 Release branch version must be canonical SemVer
+
+Resolve the release branch for this release (explicit input or current tracking branch). Extract its version token — for `release/<version>` naming, the segment after `release/`. It must be canonical SemVer: numeric identifiers must not have leading zeros. `release/8.3.01` is invalid; its canonical form is `release/8.3.1`. Strict SemVer parsers (package manifests, updaters, release tooling) reject leading-zero versions, so tagging them ships a broken release.
+
+### 1.5.2 Tag version must be canonical and consistent with the release branch
+
+Extract the version from the chosen tag name (strip any repo-convention prefix such as `v` or `product-`). It must be canonical SemVer and equal the release branch version. Leading zeros or a branch/tag mismatch: stop, show both values, and wait for the user.
+
+### 1.5.3 Package manifest consistency (when present)
+
+If the repo root contains a `package.json` with a `version` field, require `package.json.version` to be canonical SemVer and equal to the release version. On mismatch, stop and report the exact values; do not auto-edit the file and do not silently pass. Continue only after the user confirms the fix or explicitly accepts a justified difference. Repos without a root `package.json` (or without a `version` field) skip this step.
+
+### 1.5.4 Repository-local conventions override generic defaults
+
+Before tagging, read the target repo's own release instructions in its root (`AGENTS.md`, `CLAUDE.md`, release/contributing docs, or a project-specific release skill declared by the environment). Follow stricter repository rules for version files, pointer files, synchronized related repos, or branch protection. Repository-local rules override this skill's generic defaults.
+
+**Output**: per-repo table of release version, tag version, manifest version (or `N/A`), and gate verdict.
 
 ---
 
@@ -503,6 +530,9 @@ The report contains:
 | Mistake | Consequence | Fix |
 |------|------|------|
 | Skipping Phase 0 because "it looks clean" | Historical residue from failed AI auto-resolution rides the merge into main | Run Phase 0 unconditionally on every repo |
+| Tagging a leading-zero version or a release branch like `release/8.3.01` | Strict SemVer parsers return null; package manifests and updaters break | Reject in Phase 1.5; propose canonical `8.3.1`/`release/8.3.1`; wait for user confirmation |
+| Tagging when `package.json` version differs from the release version | The released tag and packaged version disagree | Phase 1.5.3 stops on mismatch; fix the manifest or get explicit user confirmation |
+| Ignoring repository-local release conventions | Misses version-file bumps, pointer files, related-repo sync, or protection steps | Read root `AGENTS.md` / `CLAUDE.md` / release docs in Phase 1.5.4 and follow stricter repo rules |
 | Tagging the local HEAD without verifying remote | Local is behind; tag lands on a stale commit | Always fetch and tag `$REMOTE_SHA`, never local HEAD |
 | Creating MR before Phase 3.5 fingerprint | Hits 406 at Phase 9 in ff-mode repos; costly rollback | Phase 3.5 is mandatory on every path |
 | Trusting `can_be_merged=true` as "merge will succeed" | ff-mode repos return 406 anyway | Cross-check Phase 3.5 verdict; first-matching-row wins in Phase 5.5 |

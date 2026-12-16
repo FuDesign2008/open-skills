@@ -1,8 +1,8 @@
 ---
 name: git-release-start
-version: "1.0.0"
+version: "1.1.0"
 user-invocable: true
-description: "Use when a version iteration starts and a release branch must be created — handles inconsistent branch-naming conventions across repos, multi-repo synchronized creation, and ensuring local tracking correctly points to origin/release/X.Y.Z rather than the base branch. Works with GitLab, GitHub, and other Git hosting platforms; single-repo or multi-repo. Triggers — 「创建release分支」「开release分支」「开分支」「迭代分支」 / create release branch."
+description: "Use when a version iteration starts and a release branch must be created — validates the version and branch name as canonical SemVer (rejects leading-zero forms such as 8.3.01), honors repository-local release conventions (version bump, pointer files, related repos), handles inconsistent branch-naming conventions across repos, multi-repo synchronized creation, and ensures local tracking points to origin/release/X.Y.Z rather than the base branch. Works with GitLab, GitHub, and other Git hosting platforms; single-repo or multi-repo. Triggers — 「创建release分支」「开release分支」「开分支」「迭代分支」「版本语义」「release 分支命名」 / create release branch, semver branch name."
 ---
 
 # Git Release Start
@@ -42,8 +42,9 @@ At the start of a version iteration, create a release branch from the main devel
 ## Pre-conditions
 
 - The corresponding platform CLI is installed and authenticated
-- The version number is confirmed (e.g. `8.2.70`)
+- The version number is confirmed (e.g. `8.2.70`) and is a canonical SemVer string (see Phase 0.1)
 - The base branch is confirmed (e.g. `master` or `main`)
+- Repository-local release conventions have been read (see Phase 0.2)
 
 ---
 
@@ -51,6 +52,7 @@ At the start of a version iteration, create a release branch from the main devel
 
 | Phase | Operation | Key tools |
 |------|------|---------|
+| 0 | Check SemVer version syntax and repository-local conventions | SemVer rules + repo docs |
 | 1 | Confirm version number and base branch | — |
 | 2 | Analyze each repo's release-branch naming convention | `git branch -r` |
 | 3 | Create the release branch on remote | `<GIT_CLI>` api |
@@ -59,6 +61,33 @@ At the start of a version iteration, create a release branch from the main devel
 | 5 | Update environment file | `echo` / text write |
 | 6 | Verify | `git branch` + `cat` |
 | 7 | Output report | — |
+
+---
+
+## Phase 0: SemVer gate and repository-local conventions
+
+Run both checks before creating or naming anything.
+
+### 0.1 Version syntax must be canonical SemVer
+
+The target version must be a canonical SemVer string (`MAJOR.MINOR.PATCH`): numeric identifiers must not have leading zeros. `8.3.01` is **not** valid SemVer; its canonical form is `8.3.1`. Strict parsers (package manifests, updaters, release tooling) return null or throw on leading-zero versions, so a branch created around one silently breaks downstream consumers even when Git accepts the branch name.
+
+When the requested version is non-canonical:
+1. Stop before creating any branch.
+2. Report the exact invalid value and the closest canonical suggestion (e.g. `8.3.01` → `8.3.1`).
+3. Continue only after the user confirms the canonical version. Do not silently rewrite the user's version.
+
+### 0.2 Read repository-local release conventions
+
+Before creating branches, read the target repository's own release instructions in its root (`AGENTS.md`, `CLAUDE.md`, release/contributing docs, or a project-specific release skill declared by the environment). A repository may require stricter rules than the generic flow, such as:
+
+- the release branch name must equal the package version (`release/X.Y.Z` ↔ `X.Y.Z`);
+- bumping a version field in the repo manifest when the branch is created;
+- recording the branch name in a pointer/environment file;
+- creating synchronized branches in related repositories;
+- exact branch-protection rules for new `release/*` branches.
+
+Repository-local rules override this skill's generic defaults. If the repository declares no extra rules, continue with the generic flow.
 
 ---
 
@@ -73,6 +102,7 @@ If the user's message already states the version number, use it directly without
 - The previous version number (used in Phase 2 to compare historical branch naming, e.g. `8.2.60`)
 
 Checks:
+- Whether the new version is canonical SemVer (Phase 0.1) — reject leading-zero values such as `8.3.01` and suggest the canonical form
 - Whether the new version's tag already exists: `git ls-remote origin refs/tags/<TAG_PATTERN>`
 - Whether the new version's release branch already exists: `git ls-remote origin refs/heads/release/<VERSION>`
 - If it already exists, abort with an error and ask whether to reuse it or rename
@@ -124,6 +154,8 @@ git branch -r | grep "origin/release"
 |------|---------------|---------|
 | repo-A | `release/8.2.70` | `release/8.2.60` |
 | repo-B | `release/8.2.70-perf` | `release/8.2.60-perf` |
+
+**SemVer gate on the final branch name**: extract the version token from the branch name chosen in this phase and require it to be canonical SemVer (no leading zeros in numeric identifiers). If the historical pattern would produce a leading-zero name such as `release/8.3.01`, reject it, report the invalid segment, and propose the canonical name (e.g. `release/8.3.1`); continue only after the user confirms.
 
 **Align with the user on the branch name before executing Phase 3.**
 
@@ -205,6 +237,8 @@ git commit -m "chore: update release-branch to <RELEASE_BRANCH>"
 
 **Note**: if the repo doesn't use a `release-branch` file (no historical commits for it), skip this step.
 
+If repository-local conventions (Phase 0.2) require additional steps when a release branch is created — bumping a manifest version field, updating related repositories, or adding exact protection rules — perform them here before Phase 6 verification.
+
 ```bash
 # Check whether this file has existing history
 git log --oneline -- release-branch | head -3
@@ -242,6 +276,7 @@ Generate a confirmation table:
 
 | Scenario | Handling |
 |------|---------|
+| Version or branch version segment is non-canonical SemVer (e.g. `8.3.01`) | Stop; show the invalid value and canonical suggestion; continue only after user confirmation |
 | Tag already exists | Abort with an error; may indicate a duplicate release |
 | Release branch already exists (remote) | Ask whether to reuse it (checkout directly) or rename |
 | Base branch doesn't exist | Abort with an error, ask for the correct base ref |
@@ -260,6 +295,8 @@ Generate a confirmation table:
 | Create the branch locally first, then push to remote | Create the branch on remote first, then fetch to local | Same as above |
 | Skip Phase 5's check/update of `release-branch` | Confirm and update it | CI may read the wrong release-branch value |
 | Assume all repos use the same naming | Check historical branch names per repo | Some repos' branch names carry special suffixes (e.g. `-perf`) and get missed |
+| Create `release/8.3.01` or accept version `8.3.01` | Reject leading-zero versions; use canonical `release/8.3.1` | Strict SemVer parsers reject it; manifests and updaters break |
+| Ignore repository-local release conventions | Read root `AGENTS.md` / `CLAUDE.md` / release docs and follow stricter repo rules (Phase 0.2) | Misses version bump, pointer files, related repos, or protection rules |
 | Consider the task done without verifying tracking | Verify each item in Phase 6 | Wrong tracking only surfaces later, during merge/push |
 
 ---
