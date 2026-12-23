@@ -16,4 +16,4 @@ Compared with `mattpocock/skills` (`writing-for-agents` + `SKILL-MECHANICS.md`),
 - Affected skills: `skills/git-conflict-resolve/`, `skills/solve-workflow/`
 - Affected scripts: `scripts/install-skills.mjs`, `scripts/gen-skill-docs.mjs`
 - Generated docs: `docs/generated/skills-index.md`
-- PR 2 (separate follow-up) will introduce `skills-router` and batch `disable-model-invocation: true` governance.
+- PR 2 (separate follow-up) will introduce `open-skills-router` and batch `disable-model-invocation: true` governance.

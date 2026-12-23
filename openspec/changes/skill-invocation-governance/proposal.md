@@ -5,7 +5,7 @@
 2. The newly added `grill-me-html` skill had a 716-char description, duplicated routing/outline text in `SKILL.md`, serif-only fallback fonts for Chinese pages, and relied purely on LLM discipline to keep output HTML static.
 
 ## What Changes
-1. Add lightweight model-invoked router `skills/skills-router/SKILL.md` so natural-language requests can still discover explicit-only skills without loading 40 full descriptions on every turn.
+1. Add lightweight model-invoked router `skills/open-skills-router/SKILL.md` so natural-language requests can still discover explicit-only skills without loading 40 full descriptions on every turn.
 2. Set `disable-model-invocation: true` on 40 explicit/specialized/low-frequency `user-invocable: true` skills while keeping 19 internal `user-invocable: false` disciplines callable by parent workflows and 17 high-frequency core/ambient skills model-invoked.
 3. Optimize `skills/grill-me-html`:
    - Slim `SKILL.md` (56 → 40 lines) and `description` (716 → 354 chars, -50.6%) while preserving all contract phrases.

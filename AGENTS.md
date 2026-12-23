@@ -34,11 +34,11 @@
 | 类型 | `user-invocable` | `disable-model-invocation` | 典型例子 |
 |------|------------------|----------------------------|----------|
 | **高频核心入口与横切门禁** | `true` | 不设（模型自动触发） | `solve-workflow`、`runtime-evidence-debug`、`git-commit`、`git-conflict-resolve`、`merge-discipline`、`delivery-discipline`、`node-version-discipline`、`pr-code-review`、`explain-clearly` |
-| **轻量路由入口** | `true` | 不设（模型自动触发） | `skills-router`（将自然语言意图路由到显式专向 skill，避免全量 description 常驻系统提示词） |
-| **重型 / 专向 / 低频工作流与工具** | `true` | `true`（仅用户显式唤起） | `opsx-solve-workflow`、`jira-fix-workflow`、`jira-fix-queue`、`goal-driven-*`、`perf-optimize-workflow`、`git-release-*`、`grill-me-html`、`figma-pixel-*`、`astrill-control`（须同步登记到 `skills-router`） |
+| **轻量路由入口** | `true` | 不设（模型自动触发） | `open-skills-router`（将自然语言意图路由到显式专向 skill，避免全量 description 常驻系统提示词） |
+| **重型 / 专向 / 低频工作流与工具** | `true` | `true`（仅用户显式唤起） | `opsx-solve-workflow`、`jira-fix-workflow`、`jira-fix-queue`、`goal-driven-*`、`perf-optimize-workflow`、`git-release-*`、`grill-me-html`、`figma-pixel-*`、`astrill-control`（须同步登记到 `open-skills-router`） |
 | **共享纪律 / 内部方法论** | `false`（经 `dependencies` 加载） | 不设（保持可被宿主加载） | `*-discipline`、`analysis-core`、`staged-review-flow`、`design-approval-gate`、`feature-branch-closeout` |
 
-新增 skill 时按上表选型；`user-invocable: false` 的 skill 必须被其他 skill 引用，否则视为死 skill；**禁止同时设置 `user-invocable: false` 与 `disable-model-invocation: true`**；新增 `disable-model-invocation: true` 的 skill 时必须同步登记到 `skills/skills-router/SKILL.md`（由 `scripts/skill-invocation-governance.test.mjs` 契约保障）。本仓库不分发斜杠命令文件；用户靠 skill 名与触发词唤起。贡献者本仓 OpenSpec 入口在 `.claude/commands/opsx/`。
+新增 skill 时按上表选型；`user-invocable: false` 的 skill 必须被其他 skill 引用，否则视为死 skill；**禁止同时设置 `user-invocable: false` 与 `disable-model-invocation: true`**；新增 `disable-model-invocation: true` 的 skill 时必须同步登记到 `skills/open-skills-router/SKILL.md`（由 `scripts/skill-invocation-governance.test.mjs` 契约保障）。本仓库不分发斜杠命令文件；用户靠 skill 名与触发词唤起。贡献者本仓 OpenSpec 入口在 `.claude/commands/opsx/`。
 
 ---
 
@@ -78,7 +78,7 @@ open-skills/
 
 | Skill | 类别 | 依赖 |
 |-------|------|------|
-| skills-router | 路由入口 | 无（索引全部 `disable-model-invocation: true` 显式调用 skill） |
+| open-skills-router | 路由入口 | 无（索引全部 `disable-model-invocation: true` 显式调用 skill） |
 | solve-workflow | 工作流 | solution-review、code-design-review、hybrid-debug、runtime-evidence-debug、browser-debug-toolkit、learn-and-improve、workflow-mode-lifecycle、clarifying-question-discipline、known-issue-research、competitive-research、analysis-core、test-suite-ensure、node-version-discipline、staged-review-flow、completion-evidence-discipline、domain-language-discipline、test-first-discipline、design-approval-gate、delivery-discipline、feature-branch-closeout、decision-fog-discipline、git-worktree-discipline、figma-pixel-implement、figma-pixel-verify、runtime-verification-discipline、ai-proxy-discipline、observability-advisory-discipline |
 | opsx-solve-workflow | 工作流 | solution-review、code-design-review、hybrid-debug、runtime-evidence-debug、browser-debug-toolkit、learn-and-improve、node-version-discipline、workflow-mode-lifecycle、clarifying-question-discipline、known-issue-research、competitive-research、analysis-core、test-suite-ensure、merge-discipline、staged-review-flow、opsx-workspace-gate、completion-evidence-discipline、domain-language-discipline、test-first-discipline、design-approval-gate、delivery-discipline、feature-branch-closeout、decision-fog-discipline、git-worktree-discipline、figma-pixel-implement、figma-pixel-verify、runtime-verification-discipline、ai-proxy-discipline、observability-advisory-discipline |
 | perf-optimize-workflow | 工作流 | clarifying-question-discipline、known-issue-research（证据纪律为文内节；迭代循环为运行时环境强依赖） |

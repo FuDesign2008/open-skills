@@ -45,13 +45,13 @@ test("no skill sets both user-invocable: false and disable-model-invocation: tru
   assert.deepEqual(conflicts, []);
 });
 
-test("skills-router exists, is model-invoked, concise, and covers every disable-model-invocation skill", () => {
+test("open-skills-router exists, is model-invoked, concise, and covers every disable-model-invocation skill", () => {
   const skills = listSkills();
-  const router = skills.find((s) => s.name === "skills-router");
-  assert.ok(router, "skills/skills-router/SKILL.md must exist");
+  const router = skills.find((s) => s.name === "open-skills-router");
+  assert.ok(router, "skills/open-skills-router/SKILL.md must exist");
   assert.equal(router.userInvocableFalse, false);
   assert.equal(router.disableModelInvocation, false);
-  assert.ok(router.lines <= 120, `expected skills-router <= 120 lines, got ${router.lines}`);
+  assert.ok(router.lines <= 120, `expected open-skills-router <= 120 lines, got ${router.lines}`);
 
   const explicitSkills = skills
     .filter((s) => s.disableModelInvocation)
@@ -67,7 +67,7 @@ test("skills-router exists, is model-invoked, concise, and covers every disable-
   assert.deepEqual(
     missing,
     [],
-    `skills-router must list every disable-model-invocation skill; missing: ${missing.join(", ")}`
+    `open-skills-router must list every disable-model-invocation skill; missing: ${missing.join(", ")}`
   );
 });
 
@@ -82,12 +82,12 @@ test("always-loaded model-invoked description budget stays under 25000 chars", (
   );
 });
 
-test("skills-index reflects skills-router and explicit-only (否) invocation column", () => {
+test("skills-index reflects open-skills-router and explicit-only (否) invocation column", () => {
   const indexContent = fs.readFileSync(
     path.join(repoRoot, "docs", "generated", "skills-index.md"),
     "utf8"
   );
-  assert.match(indexContent, /\| \*\*skills-router\*\* \|[^|]*\| 是 \| 是 \|/);
+  assert.match(indexContent, /\| \*\*open-skills-router\*\* \|[^|]*\| 是 \| 是 \|/);
   assert.match(indexContent, /\| \*\*opsx-solve-workflow\*\* \|[^|]*\| 是 \| 否 \|/);
   assert.match(indexContent, /\| \*\*grill-me-html\*\* \|[^|]*\| 是 \| 否 \|/);
 });

@@ -1,11 +1,11 @@
 ---
-name: skills-router
+name: open-skills-router
 version: "1.0.0"
 user-invocable: true
 description: "Lightweight skill router for explicit-only open-skills workflows and tools. Use when the user asks for a specialized workflow, queue, release, pixel-verify, or utility skill (「有哪些 skill」「选哪个工作流」「帮我路由 skill」「怎么触发」) or describes a task matching a disable-model-invocation skill. Do NOT use when a core model-invoked skill (e.g. solve-workflow, git-commit, git-conflict-resolve) already matches directly."
 ---
 
-# Skills Router
+# Open Skills Router
 
 Map natural-language user requests to explicit-only (`disable-model-invocation: true`) skills in `open-skills`. Keeping specialized workflows and niche utilities out of every turn's always-loaded system prompt saves context budget while preserving discoverability through this router.
 
