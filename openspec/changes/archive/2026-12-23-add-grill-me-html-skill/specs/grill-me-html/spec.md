@@ -1,0 +1,96 @@
+## ADDED Requirements
+
+### Requirement: Skill is a user-invocable thin host with declared dependencies
+
+`grill-me-html` MUST set `user-invocable: true` and MUST declare `grilling`, `system-browser-open-discipline`, `explain-clearly`, and `html-explain` in frontmatter `dependencies`. It MUST delegate the design-tree interview protocol to `grilling` instead of copying it. When any dependency is missing, the agent MUST abort with install guidance and MUST NOT silently degrade.
+
+#### Scenario: Direct trigger starts HTML-first grilling
+
+- **WHEN** the user says 「grill-me-html」, 「HTML 版 grill-me」, or 「用 HTML 拷问我」 with a plan/design/decision
+- **THEN** the agent runs `grill-me-html` as a thin host over `grilling`
+
+#### Scenario: Missing dependency aborts
+
+- **WHEN** any declared dependency (`grilling`, `system-browser-open-discipline`, `explain-clearly`, `html-explain`) is absent from the environment
+- **THEN** the agent aborts with install guidance and does not claim the HTML was produced or opened
+
+### Requirement: Interview follows grilling rounds and always writes one static round page
+
+In grilling mode, the agent MUST follow `grilling`'s design-tree protocol (rounds, frontier, numbered questions with recommended answers) and MUST write one static HTML page for every round without deciding whether the user will understand each question. The agent MUST NOT skip the page because a question looks simple.
+
+#### Scenario: Every round produces a round page
+
+- **WHEN** the agent computes the frontier for a grilling round with one or more questions
+- **THEN** the agent writes one new static HTML page for that round containing all frontier questions and their design-tree context, without asking whether the user needs HTML
+
+### Requirement: Round page carries question detail and design-tree context
+
+Each round page MUST contain a title and one-sentence subject, design-tree context (settled decisions summary, the round's position in the tree, and which downstream questions each answer unlocks), and one block per frontier question: the restated question, why it matters, an options comparison table, a causal/flow diagram when the subject has that shape, and the recommended answer with its consequence.
+
+#### Scenario: Round page with design-tree context
+
+- **WHEN** the agent writes the HTML page for a grilling round
+- **THEN** the page shows settled decisions, the current round's position, each question's option table and recommendation, and downstream unlock effects
+
+### Requirement: Round pages are static with OS light/dark tokens
+
+Round pages MUST be static HTML with no scripts or interactive answer controls; answers stay in chat. Inline styles MUST reuse the shell's CSS custom properties with `color-scheme: light dark` and a `prefers-color-scheme: dark` media block that overrides tokens only; component rules use `var(--*)`.
+
+#### Scenario: Page has no scripts or answer controls
+
+- **WHEN** the agent writes a round page
+- **THEN** the page contains no scripts and no interactive controls, and uses the light/dark token scheme
+
+### Requirement: Chat keeps the brief round and HTML carries the deep explanation
+
+After writing and opening a round page, the agent MUST keep the chat reply to the brief round — each question's number and title, its one-line recommended answer, and the HTML page path — and MUST NOT paste the full page body into chat.
+
+#### Scenario: Brief round in chat with page path
+
+- **WHEN** the round page has been written and opened (or open was skipped with the path printed)
+- **THEN** the chat reply lists the brief numbered questions with one-line recommendations and the page path, not the full explanation body
+
+### Requirement: On-demand single-question explanation generates a static HTML page
+
+When the user says they cannot understand a question or asks for an HTML explanation of one question — including inside a plain `grilling` session — the agent MUST write a new static HTML page focused on that question using the same static page contract and design-tree context, open it via `system-browser-open-discipline`, return the path in chat, and keep the grilling round waiting for the user's answer.
+
+#### Scenario: User asks to explain Q2 in HTML
+
+- **WHEN** during a grilling session the user says 「看不懂 Q2」 or 「用 HTML 解释这个问题」
+- **THEN** the agent writes a new `.grill-me-html/*.html` page focused on that question with design-tree context, opens it via the system browser discipline, and returns the path
+
+### Requirement: UI-issue branch writes a generic static expression page
+
+When the user asks to express or explain a UI issue in HTML, the agent MUST write a static HTML page under `.grill-me-html/` with the reference outline: issue statement and original screenshot, component/code location, reproduction path and environment, evidence, root-cause analysis, candidate fix comparison and recommendation, and open questions. The branch MUST NOT bind to any platform-specific fix or acceptance workflow gate.
+
+#### Scenario: UI issue page requests open questions
+
+- **WHEN** the user asks for a UI issue HTML page
+- **THEN** the page covers the reference outline and ends with the open questions that need the user's confirmation
+
+### Requirement: UI-issue branch is evidence-honest
+
+When real-device screenshots or measurements are available the agent MUST use them; otherwise it MUST analyze statically from the user's screenshot/description/code references and explicitly mark the gaps as not reproduced on a real device, without inventing measurements or design values.
+
+#### Scenario: UI issue with static evidence only
+
+- **WHEN** the user asks for a UI issue HTML page but provides only a screenshot and description
+- **THEN** the agent writes the static UI-issue page from the available evidence and marks the not-reproduced-on-real-device gaps explicitly
+
+### Requirement: Output naming and human-view open
+
+The agent MUST write each page to `.grill-me-html/<topic-slug>-<local-YYYYMMDD-HHmm>.html` at the workspace root, creating the directory when needed, writing a new file every time, leaving prior files in place, and MUST NOT edit the workspace `.gitignore`. The agent MUST open the page for human view by loading and following `system-browser-open-discipline`.
+
+#### Scenario: Page written and opened via system browser
+
+- **WHEN** a new `.grill-me-html/*.html` page is ready for the human
+- **THEN** the agent opens it via `system-browser-open-discipline` (system default browser), not an IDE simple browser or in-editor preview
+
+### Requirement: Skill text stays deid-safe and platform-neutral
+
+Skill body, reference, shell asset, and evals MUST use generic public placeholders (for example `example.com`, `my-project`) and MUST NOT embed internal company names, internal domains, or internal Jira IDs. Instructions MUST describe intent without enumerating platform-specific tools.
+
+#### Scenario: Sample identifiers use public placeholders
+
+- **WHEN** the skill documents an example subject or URL
+- **THEN** it uses public placeholders such as `example.com/my-project`

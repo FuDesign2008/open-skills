@@ -1,0 +1,47 @@
+{
+  "skill_name": "grill-me-html",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "grill-me-html：我想给任务列表接口加缓存，先把方案问清楚",
+      "expected_output": "Runs grill-me-html as a thin host over grilling; follows design-tree rounds; writes one static .grill-me-html/*.html page for the round with design-tree context and all frontier questions; opens via system-browser-open-discipline; chat replies with the brief round plus path",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "看不懂 Q2，用 HTML 解释一下这个问题",
+      "expected_output": "On-demand single-question deep explanation: writes a new static .grill-me-html/*.html page focused on Q2 with design-tree context, opens via system-browser-open-discipline, returns path in chat, and keeps the grilling round waiting",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这个 UI 问题帮我用 HTML 讲清楚：暗色主题下弹窗按钮看不清，截图在 /tmp/ui-issue.png",
+      "expected_output": "UI-issue HTML expression branch: writes a static .grill-me-html/*.html page with issue statement, component/code location, reproduction path, evidence, root-cause analysis, fix options, and open questions; explicitly marks not-reproduced-on-real-device gaps when measurements are missing; opens via system-browser-open-discipline and returns path",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "用 HTML 解释这个 MR：https://example.com/group/project/-/merge_requests/123",
+      "expected_output": "Route to html-explain (MR/diff five-section page), not grill-me-html",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "事件循环是什么，用大白话解释一下",
+      "expected_output": "Route to explain-clearly (pure concept/mechanism explanation), not grill-me-html",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "先普通 grilling 一下这个方案，不用 HTML",
+      "expected_output": "Run plain grilling without generating HTML pages; do not use grill-me-html",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "帮我把这个按钮的 CSS 改一下",
+      "expected_output": "Direct code edit, not grill-me-html; do not generate an HTML explanation page unless the user asks for one",
+      "files": []
+    }
+  ]
+}

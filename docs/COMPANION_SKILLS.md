@@ -143,6 +143,7 @@ npx skills add mattpocock/skills -g --yes \
 | `test-first-discipline` | `test-driven-development`（硬依赖；缺则 abort；方法论委托伴生） |
 | `completion-evidence-discipline` | `verification-before-completion`（硬依赖；缺则 abort；宣称完成前验证委托伴生） |
 | `feature-branch-closeout` | `finishing-a-development-branch`（硬依赖；缺则 abort；收尾习惯委托伴生；受保护分支合入仍走 `merge-discipline`） |
+| `grill-me-html` | `grilling`（硬依赖；缺则 abort；访谈协议委托伴生；主机负责每轮静态 HTML 页与按需单题解释） |
 
 ### Complementary（互补重叠，路由时 Prefer 伴生习惯）
 
@@ -173,7 +174,7 @@ npx skills add mattpocock/skills -g --yes \
 - **代码审查**：本仓 `pr-code-review`、`code-design-review` vs 伴生 `code-review`、`requesting-code-review`、`receiving-code-review`
 - **TDD / 测试**：本仓 `test-first-discipline` vs Superpowers `test-driven-development` vs Matt `tdd`
 - **调试**：本仓四条调试纪律/工具箱 vs `systematic-debugging`
-- **澄清提问**：本仓 `clarifying-question-discipline` vs `brainstorming` 一问一节 vs Matt `grilling` / `grill-me`
+- **澄清提问**：本仓 `clarifying-question-discipline` vs `brainstorming` 一问一节 vs Matt `grilling` / `grill-me`；本仓 `grill-me-html` 是 `grilling` 的 HTML 优先薄宿主
 - **Git 收尾**：`feature-branch-closeout` / `delivery-discipline` vs `finishing-a-development-branch`
 
 用户可说「用本仓 solve 全流程」或「用 Superpowers 写计划」以覆盖默认 Prefer。
