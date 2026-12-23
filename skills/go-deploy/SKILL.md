@@ -2,6 +2,7 @@
 name: go-deploy
 version: "1.0.0"
 user-invocable: true
+disable-model-invocation: true
 description: Open the project's deployment platform link. Triggers when user says 「去部署」「部署平台」「准备部署」 (go deploy / deploy platform / prepare to deploy) — even without explicitly saying "open link", as long as the intent is to access a deployment console or release platform. The skill reads docs/deploy.md for deployment links; if absent, scans project docs to extract and generate config; if nothing found, prompts user to provide. Supports multiple deployment links per project.
 ---
 

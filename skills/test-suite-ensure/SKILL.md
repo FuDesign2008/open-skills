@@ -2,6 +2,7 @@
 name: test-suite-ensure
 version: "1.1.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Ensure the current project has a proper test suite — detect tech stack & framework, scaffold if needed, generate unit tests (required, logic code only), and optionally generate/run E2E tests. Triggers when user says \"test-suite-ensure\", 「补全测试」「生成测试」「确保测试」「补充单元测试」「添加单元测试」「检查测试覆盖」 (complete tests / generate tests / ensure tests / add unit tests / check test coverage). Also callable by solve-workflow and opsx-solve-workflow in their execution-stage test steps."
 ---
 

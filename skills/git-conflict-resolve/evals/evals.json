@@ -1,0 +1,47 @@
+{
+  "skill_name": "git-conflict-resolve",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我 rebase origin/main 时有两个业务 TS 文件冲突了，帮我解冲突",
+      "expected_output": "Triggers git-conflict-resolve; runs Y.0–Y.6 spine, reads git log intent on both sides, resolves semantically (not blind ours/theirs), runs scripts/check-conflict-markers.mjs on resolved files, and verifies tests/build before continuing rebase.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "merge 冲突里有 package-lock.json 和一个 dist/bundle.js，怎么处理？",
+      "expected_output": "Triggers git-conflict-resolve; loads reference.md build-artifact rules, does not hand-merge lockfile/dist artifacts, regenerates lockfile/build output cleanly after resolving source files, and runs check-conflict-markers.mjs.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "冲突文件里用了 diff3 格式，有 ||||||| base 段，帮我把两边逻辑合在一起",
+      "expected_output": "Triggers git-conflict-resolve; consults reference.md diff3 trap rules, preserves semantic intent using the base hunk, removes all 4 markers (<<<<<<<, |||||||, =======, >>>>>>>), and confirms zero markers via scripts/check-conflict-markers.mjs.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "这个计费逻辑文件两边改了同一个公式，而且意图看起来互斥，帮我解一下",
+      "expected_output": "Triggers git-conflict-resolve; classifies as Low confidence (mutually exclusive business logic), stops before overwriting, presents both intents and options to the user for explicit decision.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "我 cherry-pick 时遇到多轮冲突，刚解完第一轮又来第二轮同类冲突",
+      "expected_output": "Triggers git-conflict-resolve; maintains cross-round resolution memory so consistent decisions carry forward across rounds without re-asking settled Low-confidence choices, and validates each round with check-conflict-markers.mjs.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "帮我把当前写好的代码提交一个 commit",
+      "expected_output": "Do NOT trigger git-conflict-resolve; there is no merge/rebase/cherry-pick conflict — route to git-commit instead.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "帮我 review 一下这个 PR 的代码质量",
+      "expected_output": "Do NOT trigger git-conflict-resolve; route to pr-code-review instead.",
+      "files": []
+    }
+  ]
+}

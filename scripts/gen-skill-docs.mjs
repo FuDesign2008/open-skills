@@ -164,6 +164,8 @@ function main() {
           : meta["user-invocable"] === false
             ? "否"
             : "—",
+      modelInvocable:
+        meta["disable-model-invocation"] === true ? "否" : "是",
       description: meta.description ?? "—",
     });
 
@@ -196,8 +198,8 @@ function main() {
     "",
     `本仓库当前共 **${rows.length}** 个 skill。`,
     "",
-    "| Skill | 版本 | 用户可唤起 | 描述（含触发条件） |",
-    "| --- | --- | --- | --- |",
+    "| Skill | 版本 | 用户可唤起 | 模型自动触发 | 描述（含触发条件） |",
+    "| --- | --- | --- | --- | --- |",
   ];
 
   for (const r of rows) {
@@ -205,7 +207,7 @@ function main() {
       ? ` [📋 模式详情](./${modesDocLinks[r.name]})`
       : "";
     lines.push(
-      `| **${mdCell(r.name)}**${modesLink} | ${mdCell(r.version)} | ${mdCell(r.userInvocable)} | ${mdCell(r.description)} |`,
+      `| **${mdCell(r.name)}**${modesLink} | ${mdCell(r.version)} | ${mdCell(r.userInvocable)} | ${mdCell(r.modelInvocable)} | ${mdCell(r.description)} |`,
     );
   }
 

@@ -2,6 +2,7 @@
 name: fast-download
 version: "1.0.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Fast large-file downloads via aria2c for agents. Default: execute a foreground download with HTTP Range probe, resume, checksum when digest known, and explicit output path; BT path for magnet or .torrent. Advice-only when the user wants commands only or the environment cannot run installs. Triggers: 「快速下载」「下载大文件」「加速下载」「aria2 下载」「磁力下载」「下种子」 / fast download, download large file, download acceleration, aria2 download, magnet download, torrent download. Do NOT use for: Jira attachments (jira-read), unpack or extract of local archives (unbox-anything), HTML page research (effective-web-research), temporary download cleanup (session-cleanup)."
 ---
 

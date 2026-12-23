@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * 校验 skills 各子目录下 SKILL.md frontmatter 的 description 长度。
- * 硬上限 1024 字符（Agent Skills 规范，超限平台加载器会报警），软目标 950（留统计口径余量）。
- * 超硬上限退出码 1；超软目标仅警告。
+ * 校验 skills 各子目录下 SKILL.md frontmatter 的 description 长度与触发配置一致性。
+ * - 硬上限 1024 字符（Agent Skills 规范，超限退出码 1）
+ * - 软目标：模型自动触发（disable-model-invocation !== true）≤500 字符；显式调用（disable-model-invocation: true）≤950 字符
+ * - 硬规则：禁止同时声明 user-invocable: false 与 disable-model-invocation: true（不可达死 skill）
  * 运行：node scripts/lint-skill-description.mjs
  */
 
@@ -15,18 +16,19 @@ const root = path.join(__dirname, "..");
 const skillsDir = path.join(root, "skills");
 
 const HARD_LIMIT = 1024;
-const SOFT_TARGET = 950;
+const MODEL_INVOKED_SOFT_TARGET = 500;
+const EXPLICIT_ONLY_SOFT_TARGET = 950;
 
-// 提取 frontmatter 中的 description（兼容单行引号与多行折叠写法）
-function extractDescription(content, file) {
+function parseFrontmatter(content, file) {
   const m = content.match(/^---\n([\s\S]*?)\n---/);
   if (!m) throw new Error(`${file}: 缺少 YAML frontmatter`);
-  const lines = m[1].split("\n");
+  const fm = m[1];
+  const lines = fm.split("\n");
   const start = lines.findIndex((l) => l.startsWith("description:"));
   if (start === -1) throw new Error(`${file}: frontmatter 缺少 description 字段`);
   const parts = [lines[start].slice("description:".length)];
   for (let i = start + 1; i < lines.length; i++) {
-    if (/^[A-Za-z][\w-]*:/.test(lines[i])) break; // 下一个顶层字段
+    if (/^[A-Za-z][\w-]*:/.test(lines[i])) break;
     parts.push(lines[i]);
   }
   let desc = parts.map((l) => l.trim()).join(" ").trim();
@@ -36,7 +38,9 @@ function extractDescription(content, file) {
   ) {
     desc = desc.slice(1, -1);
   }
-  return desc;
+  const userInvocableFalse = /^user-invocable:\s*false\s*$/m.test(fm);
+  const disableModelInvocation = /^disable-model-invocation:\s*true\s*$/m.test(fm);
+  return { desc, userInvocableFalse, disableModelInvocation };
 }
 
 const entries = fs
@@ -48,37 +52,60 @@ const entries = fs
 
 let errors = 0;
 let warnings = 0;
+let modelInvokedCount = 0;
+let explicitOnlyCount = 0;
+let modelInvokedDescChars = 0;
 
 for (const file of entries) {
   const name = path.basename(path.dirname(file));
-  let desc;
+  let parsed;
   try {
-    desc = extractDescription(fs.readFileSync(file, "utf8"), file);
+    parsed = parseFrontmatter(fs.readFileSync(file, "utf8"), file);
   } catch (e) {
     console.error(`ERROR ${name}: ${e.message}`);
     errors++;
     continue;
   }
-  const len = [...desc].length; // 按 Unicode 码点计数，与 python len() 语义一致
+
+  const { desc, userInvocableFalse, disableModelInvocation } = parsed;
+  if (userInvocableFalse && disableModelInvocation) {
+    console.error(
+      `ERROR ${name}: 同时设置了 user-invocable: false 与 disable-model-invocation: true，导致 skill 不可达`
+    );
+    errors++;
+  }
+
+  const len = [...desc].length;
+  if (disableModelInvocation) {
+    explicitOnlyCount++;
+  } else {
+    modelInvokedCount++;
+    modelInvokedDescChars += len;
+  }
+
+  const softTarget = disableModelInvocation
+    ? EXPLICIT_ONLY_SOFT_TARGET
+    : MODEL_INVOKED_SOFT_TARGET;
+
   if (len > HARD_LIMIT) {
     console.error(
       `ERROR ${name}: description ${len} 字符，超过硬上限 ${HARD_LIMIT}`
     );
     errors++;
-  } else if (len > SOFT_TARGET) {
+  } else if (len > softTarget) {
     console.warn(
-      `WARN  ${name}: description ${len} 字符，超过软目标 ${SOFT_TARGET}（硬上限 ${HARD_LIMIT}）`
+      `WARN  ${name}: description ${len} 字符，超过软目标 ${softTarget}（硬上限 ${HARD_LIMIT}）`
     );
     warnings++;
   }
 }
 
 console.log(
-  `Checked ${entries.length} skills: ${errors} error(s), ${warnings} warning(s) (hard limit ${HARD_LIMIT}, soft target ${SOFT_TARGET})`
+  `Checked ${entries.length} skills (${modelInvokedCount} model-invoked, ${explicitOnlyCount} explicit-only; always-loaded description budget: ${modelInvokedDescChars} chars): ${errors} error(s), ${warnings} warning(s) (hard limit ${HARD_LIMIT}, soft targets: model-invoked ${MODEL_INVOKED_SOFT_TARGET} / explicit-only ${EXPLICIT_ONLY_SOFT_TARGET})`
 );
 if (errors > 0) {
   console.error(
-    "请压缩 description：只保留触发路由四要素（做什么 / 何时用 / 触发词 / 反向边界），细节归入正文或 reference.md。"
+    "请修复上述错误：压缩超限 description，且不要对 user-invocable: false 的 skill 设置 disable-model-invocation: true。"
   );
   process.exit(1);
 }

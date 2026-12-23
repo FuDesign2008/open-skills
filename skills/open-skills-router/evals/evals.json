@@ -1,0 +1,47 @@
+{
+  "skill_name": "open-skills-router",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "有哪些 skill 可以用来批量修 Jira bug？",
+      "expected_output": "Triggers open-skills-router; recommends jira-fix-queue (or opsx-jira-fix-queue if OpenSpec artifact persistence is needed) with a one-sentence rationale and asks the user to invoke /jira-fix-queue or /opsx-jira-fix-queue.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我要拉一个新版本的 release 分支，帮我看看选哪个工作流",
+      "expected_output": "Triggers open-skills-router; recommends git-release-start for starting a release iteration and creating a release/* branch, contrasting with git-release-finish only if needed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这个页面的视觉还原度要和 Figma 设计稿逐像素对齐验收，用哪个 skill？",
+      "expected_output": "Triggers open-skills-router; recommends figma-pixel-verify (and notes figma-pixel-implement if still implementing from Figma specs).",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我想让 agent 挂机跑几个小时自动把这几个重构目标做完，怎么触发？",
+      "expected_output": "Triggers open-skills-router; contrasts goal-driven-workflow (single long-run autonomous goal) vs goal-driven-queue (multi-item sequential queue) and recommends goal-driven-queue for multiple items.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "我要做一个复杂重构，不确定该用 solve-workflow 还是带 OpenSpec 归档的流程",
+      "expected_output": "Triggers open-skills-router; contrasts solve-workflow (chat-only PDCA) vs opsx-solve-workflow (persists openspec/changes/ artifacts for long-term traceability) on the single deciding criterion.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "帮我把当前改动提交一下 git commit",
+      "expected_output": "Do NOT trigger open-skills-router; core model-invoked git-commit handles this directly.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "这个 merge 冲突帮我解一下",
+      "expected_output": "Do NOT trigger open-skills-router; core model-invoked git-conflict-resolve handles this directly.",
+      "files": []
+    }
+  ]
+}

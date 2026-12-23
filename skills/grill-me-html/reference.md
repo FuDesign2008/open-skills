@@ -2,14 +2,14 @@
 
 ## Dependency install table
 
+In-repo dependencies (`system-browser-open-discipline`, `explain-clearly`, `html-explain`) are installed transitively by `node scripts/install-skills.mjs --skill grill-me-html`. `grilling` is an external companion skill and is not vendored in this repository.
+
 | Missing skill | Install |
 |---------------|---------|
-| `grilling` | Install the companion skill (Matt Pocock skills pack): `npx skills add mattpocock/skills --skill grilling` |
+| `grilling` | Install the companion skill (Matt Pocock skills pack): `npx skills add mattpocock/skills --skill grilling` (or `--with-mattpocock`) |
 | `system-browser-open-discipline` | `npx skills add FuDesign2008/open-skills -g --skill system-browser-open-discipline --yes` |
 | `explain-clearly` | `npx skills add FuDesign2008/open-skills -g --skill explain-clearly --yes` |
 | `html-explain` | `npx skills add FuDesign2008/open-skills -g --skill html-explain --yes` |
-
-`grilling` is an external companion skill and is not vendored in this repository.
 
 ## Round page outline
 
@@ -26,7 +26,11 @@ Write the page in the user's language. English headings below are examples.
    - **Unlocks** — downstream questions unlocked by each answer.
 4. **Round footer** — round timestamp / page path.
 
-Keep the page static: no scripts and no interactive answer controls.
+Keep the page static: no scripts and no interactive answer controls. Validate with:
+
+```bash
+node skills/grill-me-html/scripts/validate-html-page.mjs --mode round <path>
+```
 
 ## UI-issue page outline
 
@@ -37,6 +41,8 @@ Keep the page static: no scripts and no interactive answer controls.
 5. **Root-cause analysis** — include the calculation or proof where relevant.
 6. **Candidate fixes and recommendation** — option comparison table and recommendation.
 7. **Open questions** — what needs the user's confirmation.
+
+Validate with `node skills/grill-me-html/scripts/validate-html-page.mjs --mode ui <path>`.
 
 ## Worked example (public placeholder)
 
@@ -49,7 +55,7 @@ A round page could include:
 
 ## Color scheme and assets
 
-`assets/round-shell.html` sets `color-scheme: light dark` and defines `--bg`, `--fg`, `--muted`, `--surface`, `--border`, `--code-bg`. Light values are the defaults; `@media (prefers-color-scheme: dark)` overrides only those tokens. Component rules use `var(--*)`.
+`assets/round-shell.html` sets `color-scheme: light dark` and defines `--bg`, `--fg`, `--muted`, `--surface`, `--border`, `--code-bg`, `--accent`, `--accent-bg`. Light values are the defaults; `@media (prefers-color-scheme: dark)` overrides only those tokens. Component rules use `var(--*)`.
 
 ## Output naming
 

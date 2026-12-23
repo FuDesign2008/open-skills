@@ -2,6 +2,7 @@
 name: html-explain
 version: "1.1.0"
 user-invocable: true
+disable-model-invocation: true
 dependencies:
   - system-browser-open-discipline
 description: "Lightweight HTML explain for MR/PR/diff/local changes: gather evidence, write a five-section HTML page, open via system browser, return path only in chat. Use when the user wants an HTML explanation of a merge request, pull request, diff, or local change. Triggers — /html-explain, 「用 HTML 解释」「HTML 解释这个 MR」「解释这个合并请求」「看不懂这个改动」 / explain this MR in HTML, HTML explain this diff, explain this merge request. Do NOT use for pure concept/mechanism questions (explain-clearly), hands-on tutorials (teach), or design-doc rewriting (tech-review-doc)."
