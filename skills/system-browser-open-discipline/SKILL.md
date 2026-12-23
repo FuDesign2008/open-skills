@@ -22,7 +22,7 @@ description: "Hard discipline for human-view opens of .md/.html: open via the OS
 | Situation | Action |
 |-----------|--------|
 | User asks to open/view a `.md` or `.html` in the browser | Open via OS default → system browser |
-| Host interactive handback (e.g. `verification.html`, review/evidence HTML) | Same open channel |
+| Host interactive handback (e.g. `verification.md`, a queue or run report) | Same open channel |
 | Explicit "open this view" while a human is present | Same open channel |
 | Scheduled / unattended handback with no view request | Print paths only — do not auto-open |
 

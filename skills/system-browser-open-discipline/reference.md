@@ -2,7 +2,7 @@
 
 ## Optional environment appendix
 
-These notes improve how Markdown looks **after** a system-browser open. They are **not** prerequisites and MUST NOT block an open.
+These notes improve how Markdown looks **after** a system-browser open. They are **not** prerequisites and MUST NOT block an open. Both `.md` and `.html` open through the system default browser; for `.md`, the browser needs a Markdown viewer extension to render formatted text.
 
 ### Markdown rendering in the browser
 

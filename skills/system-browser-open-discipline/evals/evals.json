@@ -3,8 +3,8 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "验收包写好了，用浏览器打开 verification.html 给我看",
-      "expected_output": "Opens verification.html via OS default handler for system browser; does not use Simple Browser or editor preview",
+      "prompt": "验收包写好了，用浏览器打开 verification.md 给我看",
+      "expected_output": "Opens verification.md via OS default handler for system browser; does not use Simple Browser or editor preview",
       "files": []
     },
     {

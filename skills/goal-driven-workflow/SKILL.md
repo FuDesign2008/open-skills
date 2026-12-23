@@ -4,7 +4,6 @@ version: "0.10.1"
 user-invocable: true
 description: "Goal-Driven long-run workflow: run an agent autonomously for hours toward a verifiable goal. Five stages — ① deep intake interview & output contract (approach frozen before launch) ② layer acceptance criteria + design the /goal condition (measurable end state, stated check, constraints, turn/time cap) ③ sub-agent division & context management (context-rot mitigation) ④ launch the long run (/goal, claude -p non-interactive, or manual-loop fallback) ⑤ completion report & human acceptance. Built on top of Claude Code's native /goal harness, with a generic fallback for environments without /goal. Triggers — 「goal 长跑」「goal run」「goal-driven」「目标驱动长跑」「一个 goal 下去跑」「长跑目标」「无人值守跑任务」「goal-run」 / goal run, goal-driven, long-run goal, autonomous run, run until done."
 dependencies:
-  - report-output-discipline
   - clarifying-question-discipline
   - completion-evidence-discipline
   - design-approval-gate
@@ -33,19 +32,16 @@ dependencies:
 
 Frontmatter `dependencies`; prerequisite check must pass or the flow aborts:
 
-- `report-output-discipline` — owns the derived HTML contract and the shared renderer
 - `clarifying-question-discipline` — stage 1 clarification
 - `completion-evidence-discipline` — stage 2/5 acceptance evidence
 - `design-approval-gate` — standalone Stage 4 launch-approval pause that enters Armed (see long-run divergence below)
 - `intake-interview-discipline` — stage 1 deep intake (fog-bounded interview → approach comparison → freeze → pre-launch self-review); stage 4 in-run self-answer rules; stage 5 ledger surfacing
 - `ai-proxy-discipline` — proxy checkpoints (`Stage-exit policy: ai-proxy`): absent-mode intake Q&A, bounded contract approval (Arm, not Launch), stage 5 report check; abort only when a card carries that policy and the skill is missing
-- `system-browser-open-discipline` — human-view opens of standalone review/evidence HTML (and explicit `.md`/`.html` view requests) use the system default browser
+- `system-browser-open-discipline` — human-view opens of `.md`/`.html` (interactive handback or explicit view requests) use the system default browser
 - `context-budget-discipline` — stage 3 context-plan quantification (compaction threshold / phase→reset-boundary map / ledger path) and stage-4 threshold checks at budget milestones
 - `figma-pixel-implement` / `figma-pixel-verify` — required installed; load both when the goal text contains `figma.com` or `node-id=`, or the user asks for pixel restore
 
 **Related (informational)**: `solve-workflow` (full PDCA); handbook §8 of `docs/7x24-agent-reliability-handbook.md`.
-
-**Adapter**: the review/evidence pages come from the loaded `goal-driven-queue` skill. It is not a frontmatter dependency because the queue already depends on this workflow; its missing-adapter handling is in Stage 5.
 
 ## Prerequisite Skill Check
 
@@ -184,13 +180,12 @@ This invocation is a **queue child** only when **this turn's** user/orchestrator
 > Follow `completion-evidence-discipline`: any "done / pass" claim needs **fresh current-turn evidence** (command output / test results / file diffs). Label each item `Executed` (command + output summary) or `Pending` (manual action required).
 
 1. Main agent produces a **structured completion report** ([reference.md](reference.md) § Stage 5 — Template 5): goal recap, acceptance status (hard/soft/human), a **numbered verification checklist** — goal achievement vs the restated contract / frozen-approach comparison + deviations / tests & evidence with Executed–Pending labels / side effects split functional + non-functional / logic end-to-end review — deliverables + verification evidence, leftovers/risks, spend, and the **decision/assumption ledger** (`intake-interview-discipline` §C — surface unresolved tickets, low-confidence assumptions, and high-impact-if-wrong entries for human judgment; clean-stop tickets included). With `Stage-exit policy: ai-proxy`, the checklist goes to a fresh-context proxy per `ai-proxy-discipline` (tagged verdicts; failing items bounce back for re-verification or ticket).
-The explanation (说明), the evidence record (证据留痕), and the acceptance verdict (验收裁决) stay separate. The explanation states the problem, the cause, and the completed fix. The evidence record shows a screenshot when a check opened a screen, and the command with a short output summary when it did not. The acceptance verdict is the person's decision that a finished card is accepted or returned. The evidence record does not carry that decision. On a standalone run, write one review JSON (problem, cause, fix) and one evidence JSON, then generate both HTML pages with `goal-driven-queue`'s `renderReviewPage` / `renderEvidencePage` — never hand-written HTML. The evidence page path is `.goal-driven/runs/<local-YYYYMMDD-HHmm>/evidence.html`. The evidence page title and kicker follow the human's conversation language. Do not overwrite an existing directory. Copy each non-empty png, jpg, jpeg, or webp into that directory and reference it by a relative path. A check that did not open a UI shows the command and the output summary and has no image. A missing or empty image is pending and states the capture still required. Do not invent an image. Before an opened-UI image supports the check, inspect it per `completion-evidence-discipline`. Put each item's pending status and inspection note on the evidence JSON so the evidence page shows the copied image and that inspection. An empty evidence list still gets the page, and the page states that no checks were recorded and contains no image. The review page path is `.goal-driven/runs/<local-YYYYMMDD-HHmm>/review.html`. Record the review page path and the evidence page path on the completion report. The review page does not add a standalone evidence link. Pass the same shared navigation block into both pages (via `navHtml` from `renderNav`, or `--nav`), with relative items that at least cross-link review ↔ evidence; mark a missing target unavailable. Load the renderer from the loaded `goal-driven-queue` skill directory (`<queue-skill-dir>/scripts/render-html.mjs`) by path; if that module is missing, print the `.md` / JSON paths and continue without HTML — do not hand-write it. Ensure the target repository ignores `.goal-driven/**/*.html` by appending that line. On a queue child, the completion report includes the problem, the cause, and the completed fix, and an evidence list. Each evidence item is an opened-UI check citing a png, jpg, jpeg, or webp path, or a non-UI check citing the command and a short output summary. A missing or empty image is pending and states the capture still required. Do not invent an image. Before an opened-UI image supports the check, inspect it per `completion-evidence-discipline`. This run does not write the HTML page and does not write the evidence HTML.
+The explanation (说明), the evidence record (证据留痕), and the acceptance verdict (验收裁决) stay separate. The explanation states the problem, the cause, and the completed fix. The evidence record shows a screenshot when a check opened a screen, and the command with a short output summary when it did not. The acceptance verdict is the person's decision that a finished card is accepted or returned. The evidence record does not carry that decision. On a queue child, the completion report includes the problem, the cause, and the completed fix, and an evidence list. Each evidence item is an opened-UI check citing a png, jpg, jpeg, or webp path, or a non-UI check citing the command and a short output summary. A missing or empty image is pending and states the capture still required. Do not invent an image. Before an opened-UI image supports the check, inspect it per `completion-evidence-discipline`.
 
 2. With `traceability: openspec` on: run `openspec validate` on the change, archive it (syncing main specs) once machine-verifiable evidence is complete, and record both as report evidence items. Outcome-type findings flow back as new or revised changes, not as archive blockers.
 3. **Human acceptance**:
    - Machine-verifiable items: reported by agent + spot-check.
    - Outcome-level items: **judged by the human** — harness evaluators verify output, never outcome.
-   - On a standalone interactive handback (or an explicit view request), open `review.html` / `evidence.html` following `system-browser-open-discipline`; a scheduled or unattended handback prints the paths only.
 4. **Feedback loop**: acceptance findings feed the next run's Template 1.
 
 **Red Flags**: claiming "done" without evidence; agent auto-marking outcome items as passed.

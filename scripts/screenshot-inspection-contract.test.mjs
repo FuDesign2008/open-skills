@@ -37,7 +37,6 @@ test("runtime keeps a thin pointer and category-C boundary", () => {
 
 test("hosts thin-ref the authority skill instead of restating inspection", () => {
   const hosts = [
-    "skills/goal-driven-queue/SKILL.md",
     "skills/goal-driven-workflow/SKILL.md",
     "skills/jira-fix-workflow/SKILL.md",
     "skills/opsx-jira-fix-workflow/SKILL.md",
@@ -47,6 +46,12 @@ test("hosts thin-ref the authority skill instead of restating inspection", () =>
   for (const rel of hosts) {
     const skill = read(rel);
     assert.match(skill, thinPointer, rel);
+  }
+  for (const rel of [
+    ...hosts,
+    "skills/goal-driven-queue/SKILL.md",
+  ]) {
+    const skill = read(rel);
     assert.doesNotMatch(skill, /look at the saved image in this turn/, rel);
     assert.doesNotMatch(
       skill,
@@ -55,14 +60,11 @@ test("hosts thin-ref the authority skill instead of restating inspection", () =>
     );
   }
   const queue = read("skills/goal-driven-queue/SKILL.md");
-  assert.match(
-    queue,
-    /evidence page shows the copied image and that inspection/,
-  );
+  assert.doesNotMatch(queue, /evidence page shows the copied image and that inspection/);
   const goalRun = read("skills/goal-driven-workflow/SKILL.md");
   assert.equal(
     (goalRun.match(new RegExp(thinPointer.source, "g")) || []).length,
-    2,
-    "standalone and queue-child each keep one thin pointer",
+    1,
+    "the queue-child report keeps one thin pointer",
   );
 });

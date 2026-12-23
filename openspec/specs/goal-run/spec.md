@@ -351,69 +351,18 @@ On **standalone** invocations, that field MUST NOT skip stages 1–3 confirmatio
 - **WHEN** the proxy grants contract approval on a standalone invocation
 - **THEN** the run enters Armed and MUST NOT start Stage 4 execute until a present-human launch instruction
 
-### Requirement: goal-run SHALL write one review HTML when standalone
+### Requirement: goal-run queue child SHALL supply explanation facts and an evidence list
 
-When a standalone run reaches stage 5, goal-driven-workflow MUST write one review JSON stating the problem, the cause, and the completed fix, then generate the review HTML with `renderReviewPage` at `.goal-driven/runs/<local-YYYYMMDD-HHmm>/review.html`. It MUST NOT hand-write that HTML and MUST NOT follow explain-clearly to produce it. The review body MUST NOT add a standalone link to the evidence page. The dispatcher MUST pass the same shared navigation block into both the review page and the evidence page (via `navHtml` / `--nav`), with relative items that at least cross-link review ↔ evidence; a missing target is marked unavailable. The completion report MUST record that file's path.
-
-#### Scenario: Standalone stage 5 writes the page
-
-- **WHEN** a standalone long run reaches stage 5
-- **THEN** one review HTML page exists, both the review page and the evidence page carry the shared navigation block with a relative link to the other, the review body carries no standalone evidence link, and the completion report gives the review page path
-
-### Requirement: goal-run queue child SHALL supply explanation facts and an evidence list and not write HTML
-
-When this invocation is a queue child, the completion report MUST include the problem, the cause, the completed fix, and an evidence list. Each evidence item MUST be either an opened-UI check citing a png, jpg, jpeg, or webp path, or a non-UI check citing the command and a short output summary. A missing or empty image MUST be listed as pending with the capture still required, and the report MUST NOT invent an image. Before an opened-UI image supports the check, the agent MUST look at the saved image in this turn. A blank frame, a solid black frame, or an image with no readable interface MUST stay pending and MUST state that the capture is still required. A readable interface that is not the screen this check was supposed to open MUST stay pending and MUST state the expected screen and what the image shows. If the image was not inspected, the item MUST stay pending and MUST state that the image was not inspected. The file MUST be kept. None of those results are the expected capture. The queue child MUST NOT write the review HTML and MUST NOT write the evidence HTML.
+When this invocation is a queue child, the completion report MUST include the problem, the cause, the completed fix, and an evidence list. Each evidence item MUST be either an opened-UI check citing a png, jpg, jpeg, or webp path, or a non-UI check citing the command and a short output summary. A missing or empty image MUST be listed as pending with the capture still required, and the report MUST NOT invent an image. Before an opened-UI image supports the check, the agent MUST look at the saved image in this turn. A blank frame, a solid black frame, or an image with no readable interface MUST stay pending and MUST state that the capture is still required. A readable interface that is not the screen this check was supposed to open MUST stay pending and MUST state the expected screen and what the image shows. If the image was not inspected, the item MUST stay pending and MUST state that the image was not inspected. The file MUST be kept. None of those results are the expected capture.
 
 #### Scenario: Queue child reports the three facts
 
 - **WHEN** goal-driven-workflow finishes as a queue child
-- **THEN** the completion report includes the problem, the cause, the completed fix, and the evidence list, and this run does not write the review HTML or the evidence HTML
-
-### Requirement: goal-run SHALL write one evidence HTML when standalone
-
-When a standalone run reaches stage 5, goal-driven-workflow MUST write one evidence JSON input and generate the evidence HTML with `renderEvidencePage` at `.goal-driven/runs/<local-YYYYMMDD-HHmm>/evidence.html`. It MUST NOT hand-write that HTML. The evidence page MUST receive the same shared navigation block as the review page (review ↔ evidence relative links). The page title and kicker MUST follow the human's conversation language. The directory name MUST be that timestamp, and a later run MUST NOT overwrite an existing directory.
-
-The page MUST show each opened-UI check as the image copied into that same directory, referenced by a relative path. The page MUST show each non-UI check as the command and a short output summary and MUST NOT include an image for it. A missing or empty image MUST appear as pending with the capture still required, and the page MUST NOT invent an image. Before an opened-UI image supports the check, the agent MUST look at the saved image in this turn. A blank frame, a solid black frame, or an image with no readable interface MUST stay pending and MUST state that the capture is still required. A readable interface that is not the screen this check was supposed to open MUST stay pending and MUST state the expected screen and what the image shows. If the image was not inspected, the item MUST stay pending and MUST state that the image was not inspected. The file MUST be kept and shown. None of those results are the expected capture. An empty evidence list MUST still produce the page, stating that no checks were recorded, with no image.
-
-The completion report MUST record that file's path.
-
-#### Scenario: Standalone stage 5 writes the evidence page
-
-- **WHEN** a standalone long run reaches stage 5
-- **THEN** one evidence HTML page exists under `.goal-driven/runs/<local-YYYYMMDD-HHmm>/` and the completion report gives its path
-
-#### Scenario: A later standalone run does not overwrite
-
-- **WHEN** another standalone run writes an evidence page
-- **THEN** the earlier evidence directory remains
-
-#### Scenario: A non-UI check has no image
-
-- **WHEN** a standalone check did not open a UI
-- **THEN** the evidence page shows the command and the output summary and does not include an image for that check
-
-#### Scenario: A missing image stays pending
-
-- **WHEN** a standalone opened-UI check cites a file that is missing or empty
-- **THEN** the evidence page marks that item pending, states the capture still required, and does not contain an invented image
-
-### Requirement: Standalone human-view of review or evidence HTML SHALL follow system-browser-open-discipline
-
-When a standalone run has written `review.html` / `evidence.html` and the agent opens either path for a present human to view (interactive handback or an explicit view request), the open MUST follow `system-browser-open-discipline`. Printing paths only on a scheduled or unattended handback remains allowed. Queue-child runs that do not write HTML are out of scope for this open rule.
-
-#### Scenario: Standalone interactive handback opens review or evidence in the system browser
-
-- **WHEN** a standalone stage-5 handback is interactive and the agent opens the review or evidence HTML for the human
-- **THEN** the open follows `system-browser-open-discipline`
-
-#### Scenario: Explicit view request on standalone pages
-
-- **WHEN** the human asks to open the standalone review or evidence HTML
-- **THEN** the agent opens that path following `system-browser-open-discipline`
+- **THEN** the completion report includes the problem, the cause, the completed fix, and the evidence list
 
 ### Requirement: goal-driven-workflow SHALL strong-depend on system-browser-open-discipline
 
-`goal-driven-workflow` MUST declare `system-browser-open-discipline` in frontmatter `dependencies`, verify it at the prerequisite skill check (abort with install guidance when missing), and thin-reference it at human-view open steps for generated HTML. The host MUST NOT paste the discipline's Iron Law into the workflow body.
+`goal-driven-workflow` MUST declare `system-browser-open-discipline` in frontmatter `dependencies`, verify it at the prerequisite skill check (abort with install guidance when missing), and thin-reference it at human-view open steps for Markdown and HTML. The host MUST NOT paste the discipline's Iron Law into the workflow body.
 
 #### Scenario: Missing dependency aborts workflow startup
 
