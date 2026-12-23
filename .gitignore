@@ -161,6 +161,8 @@ local-notes/
 # Skill evolution workspaces (training artifacts)
 *-evolution/
 **/evolution/
+# Keep the evolution-review ledger trackable (must sit after **/evolution/).
+!docs/reports/evolution/
 
 # Skill-creator eval workspaces (iteration artifacts + baseline snapshots)
 skills/*-workspace/
@@ -180,12 +182,5 @@ skills/_eval-en-batch1-tools/_viewer-stage/
 __pycache__/
 **/__pycache__/
 
-# Generated report HTML views (derived from Markdown sources; never committed).
-# Only HTML is ignored: queue task cards and other Markdown records stay git-trackable.
-.goal-driven/**/*.html
+# Local HTML explain pages (explain-clearly output)
 .explain-clearly/*.html
-
-# Report outputs: Markdown sources are committed; derived HTML is not.
-# The negation must sit after the existing **/evolution/ rule and before the HTML rule.
-!docs/reports/evolution/
-docs/reports/**/*.html

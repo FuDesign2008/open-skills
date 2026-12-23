@@ -247,12 +247,12 @@ The system SHALL enforce three independent queue-level caps: a maximum number of
 
 ### Requirement: 进度文档与验收包
 
-The system SHALL maintain a persistent progress document (path `.goal-driven/queues/<queue-id>/runs/<batch-id>/progress.md`, minimum fields: task, mode, status, result summary, branch name, **MR URL**, notes) whose **sole writer is the dispatcher** — a child run reports back and MUST NOT write it, and completions arriving together are recorded sequentially so no entry is lost. The first progress-document entry SHALL record `Trigger: interactive | scheduled` from the actual run trigger. Every run SHALL end with an acceptance package in that same `runs/<batch-id>/` directory: the batch progress document and its generated `progress.html` view, the triage record and its generated HTML view, each executed task's engine completion report copied into the package together with its generated HTML view, the **dedicated verification document `verification.md` and its generated `verification.html` entry page** carrying one section per executed card plus its verdict line and that card's HTML view path, for each card that reached done that card's review HTML page, that card's evidence HTML page and the image files that page displays, and the branch list awaiting human review — with each branch's **conflicts pre-computed in a temporary scratch worktree** so the human reviews real conflicts rather than performing N unassisted merge decisions; the prediction MUST NOT push, force-push, or rewrite a branch that already carries an open MR, and only genuine conflicts plus each card's MR URL reach the human. The branch list SHALL record each card's MR URL or its recorded no-diff/failure reason. The package SHALL mark every executed card `Verification: awaiting` until a present human records a verdict, and the batch MUST NOT be presented as accepted while any executed card is still `awaiting`. Merge decisions remain exclusively human; the package labels claims per `completion-evidence-discipline` inherited from the engine reports.
+The system SHALL maintain a persistent progress document (path `.goal-driven/queues/<queue-id>/runs/<batch-id>/progress.md`, minimum fields: task, mode, status, result summary, branch name, **MR URL**, notes) whose **sole writer is the dispatcher** — a child run reports back and MUST NOT write it, and completions arriving together are recorded sequentially so no entry is lost. The first progress-document entry SHALL record `Trigger: interactive | scheduled` from the actual run trigger. Every run SHALL end with an acceptance package in that same `runs/<batch-id>/` directory: the batch progress document, the triage record, each executed task's engine completion report copied into the package (`runs/<batch-id>/reports/<card-slug>.md`), the **dedicated verification document `verification.md`** carrying one section per executed card plus its verdict line, and the branch list awaiting human review — with each branch's **conflicts pre-computed in a temporary scratch worktree** so the human reviews real conflicts rather than performing N unassisted merge decisions; the prediction MUST NOT push, force-push, or rewrite a branch that already carries an open MR, and only genuine conflicts plus each card's MR URL reach the human. The branch list SHALL record each card's MR URL or its recorded no-diff/failure reason. The package SHALL mark every executed card `Verification: awaiting` until a present human records a verdict, and the batch MUST NOT be presented as accepted while any executed card is still `awaiting`. Merge decisions remain exclusively human; the package labels claims per `completion-evidence-discipline` inherited from the engine reports.
 
 #### Scenario: 人回归验收
 
 - **WHEN** 用户在同一对话回来查看「昨晚跑了什么」
-- **THEN** 系统呈现该队列进度文档路径及其 `progress.html` 视图、triage 记录的 HTML 视图、独立核对文档 `verification.md` 路径及其 `verification.html` 入口页与最终摘要：每个任务的结果、证据来源、每张完成卡的 review HTML 路径与证据页路径、对应分支与 MR URL（或无 diff/失败原因）、待人工逐卡裁决的核对节，以及待人工判定的 outcome 型事项清单
+- **THEN** 系统呈现该队列进度文档路径、triage 记录路径、独立核对文档 `verification.md` 路径与最终摘要：每个任务的结果、证据来源、每张已执行任务的引擎完成报告路径、对应分支与 MR URL（或无 diff/失败原因）、待人工逐卡裁决的核对节，以及待人工判定的 outcome 型事项清单
 
 #### Scenario: 单写者记账不丢条目
 
@@ -274,15 +274,15 @@ The system SHALL maintain a persistent progress document (path `.goal-driven/que
 - **WHEN** 批次收尾组装验收包
 - **THEN** 验收包含独立核对文档，且每张已执行卡在获得真人裁决前保持 `Verification: awaiting`，批次不得被表述为已验收
 
-#### Scenario: 验收包记录 MR 与 HTML 入口
+#### Scenario: 验收包记录 MR 与报告副本
 
 - **WHEN** 批次收尾组装验收包
-- **THEN** 验收包含 `progress.html`、triage HTML 视图、`verification.html`、每份引擎报告的副本及其 HTML 视图、每张完成卡的 review HTML 与证据页，以及每张卡的 MR URL 或无 diff/失败原因
+- **THEN** 验收包含 progress.md、triage 记录、`verification.md`、每份引擎报告的副本，以及每张卡的 MR URL 或无 diff/失败原因
 
-#### Scenario: 核对节记录卡片 HTML 视图路径
+#### Scenario: 核对节记录卡片报告路径
 
 - **WHEN** 组装独立核对文档
-- **THEN** 每张已执行卡的核对节记录该卡 HTML 视图的路径
+- **THEN** 每张已执行卡的核对节记录该卡引擎完成报告的路径
 
 #### Scenario: 冲突预演不重写已开 MR 分支
 
@@ -522,7 +522,7 @@ The system SHALL consume queued cards through the slot dispatch defined by 并�
 After a batch run ends (caps hit or queue empty) and the acceptance package is assembled, `goal-driven-queue` SHALL run a **mandatory human per-card verification gate** before the batch may be treated as accepted.
 
 - Every **executed** card SHALL enter the verification state `awaiting` at package-assembly time, recorded in the card's Acceptance Summary (`Verification: awaiting | verified | returned — <reason>`) and in a `Verification` column of the progress document; `done` keeps its existing meaning of "engine completed".
-- The system SHALL produce a **dedicated, consolidated verification document** at `.goal-driven/queues/<queue-id>/runs/<batch-id>/verification.md`, written by the dispatcher (sole writer). One section per executed card SHALL gather, in one place: card slug, verbatim goal condition, engine, result tier, branch tip, report path, **that card's HTML view path**, **the card's MR URL or its no-diff/failure reason**, layered acceptance status (hard / soft / human), the engine report's numbered verification checklist, side effects (functional and non-functional), the card's decision/assumption ledger items awaiting judgment, that branch's conflict pre-run result, and, when that card reached done, the path of its review HTML page and the path of its evidence HTML page — followed by a verdict line (`verified` / `returned` + reason + who/when).
+- The system SHALL produce a **dedicated, consolidated verification document** at `.goal-driven/queues/<queue-id>/runs/<batch-id>/verification.md`, written by the dispatcher (sole writer). One section per executed card SHALL gather, in one place: card slug, verbatim goal condition, engine, result tier, branch tip, report path, **the card's MR URL or its no-diff/failure reason**, layered acceptance status (hard / soft / human), the engine report's numbered verification checklist, side effects (functional and non-functional), the card's decision/assumption ledger items awaiting judgment, and that branch's conflict pre-run result — followed by a verdict line (`verified` / `returned` + reason + who/when).
 - The batch SHALL NOT be presented as **accepted** (and its batch summary SHALL show `Verified: N / Awaiting: M / Returned: K`) until every executed card carries a human verdict.
 - The per-card verdict SHALL be **human-only**: with `Stage-exit policy: ai-proxy`, the proxy MAY still run the record-step report-checklist check, but MUST NOT fill, infer, or pre-fill a per-card acceptance verdict; a card whose verdict is absent stays `awaiting`.
 - A `returned` verdict SHALL route its findings back as new or revised cards (the existing acceptance-findings loop); it MUST NOT merge, revert, or silently drop the branch.
@@ -532,7 +532,7 @@ After a batch run ends (caps hit or queue empty) and the acceptance package is a
 #### Scenario: 批次收尾生成独立核对文档
 
 - **WHEN** 一次队列运行收尾（触顶或清空）并组装验收包
-- **THEN** 系统在 `runs/<batch-id>/` 生成独立的 `verification.md`，每张已执行卡一节、就地汇总其目标条件/引擎结果/分支报告/该卡 HTML 视图路径/该卡 MR URL 或无 diff/失败原因/分层验收/引擎核对清单/副作用/台账项/冲突预演与完成卡的 review HTML 路径及证据页路径，并留裁决行；所有已执行卡标 `Verification: awaiting`
+- **THEN** 系统在 `runs/<batch-id>/` 生成独立的 `verification.md`，每张已执行卡一节、就地汇总其目标条件/引擎结果/分支报告/该卡 MR URL 或无 diff/失败原因/分层验收/引擎核对清单/副作用/台账项/冲突预演，并留裁决行；所有已执行卡标 `Verification: awaiting`
 
 #### Scenario: 未逐卡裁决不得表述为已验收
 
@@ -558,202 +558,6 @@ After a batch run ends (caps hit or queue empty) and the acceptance package is a
 
 - **WHEN** 查看引入本能力之前完成的批次
 - **THEN** 不要求补做逐卡裁决，行为与引入前逐字一致
-
-### Requirement: goal-queue SHALL write one review HTML per completed card
-
-For every card that reaches done, under stage-exit policy manual, auto, or ai-proxy, the dispatcher MUST write one review JSON input stating the problem, the cause, and the completed fix, then generate the review HTML with `renderReviewPage` at `.goal-driven/queues/<queue-id>/runs/<batch-id>/review/<card>.html`. The dispatcher MUST NOT hand-write that HTML and MUST NOT follow explain-clearly to produce it. The page MUST NOT add a standalone link to the evidence page after the explanation. The dispatcher MUST pass the same shared navigation block into both the review page and the evidence page (via `navHtml` / `--nav`), with relative items that at least cross-link review ↔ evidence and reach the acceptance entry page; a missing target is marked unavailable. The acceptance entry page also reaches that evidence page. The acceptance package MUST record that file's path. A card that is not done MUST NOT get this page. An enqueue shell MUST NOT write it.
-
-#### Scenario: Five completed cards produce five files
-
-- **WHEN** five cards reach done in one batch
-- **THEN** the acceptance package records five review HTML paths, one per card
-
-#### Scenario: A card that did not finish has no file
-
-- **WHEN** a card ends failed, skipped, or parked
-- **THEN** the dispatcher does not write a review HTML for that card
-
-#### Scenario: Manual policy still writes the file
-
-- **WHEN** a card reaches done and its stage-exit policy is manual
-- **THEN** the dispatcher still writes that card's review HTML page, and the acceptance package records the review path
-
-#### Scenario: Review page links to the evidence page
-
-- **WHEN** a card reaches done, the review HTML and its evidence page both exist
-- **THEN** the shared navigation block on the review page links to the evidence page, and the review body carries no standalone evidence link
-
-### Requirement: goal-queue SHALL write one evidence HTML per completed card
-
-For every card that reaches done, under stage-exit policy manual, auto, or ai-proxy, the dispatcher MUST write one evidence JSON input and generate the evidence HTML with `renderEvidencePage` at `.goal-driven/queues/<queue-id>/runs/<batch-id>/evidence/<card>.html` during the same sole-writer record step that records that completion. The dispatcher MUST NOT hand-write that HTML. The `<card>` segment MUST be that card's slug and MUST contain no path separator. The page title and kicker MUST follow the human's conversation language (Chinese conversations use 证据留痕; English conversations use an English equivalent such as Evidence record).
-
-The child completion report MUST include an evidence list. Each item MUST be either an opened-UI check citing a png, jpg, jpeg, or webp path, or a non-UI check citing the command and a short output summary. The dispatcher MUST copy each cited image that exists and is non-empty into `evidence/<card>/` under that same batch directory. The page MUST reference those copies by a relative path. The page MUST NOT depend on the child worktree remaining.
-
-An opened-UI item whose file is missing or empty MUST appear as pending and MUST state the capture still required. The page MUST NOT invent an image for it. Before an opened-UI image supports the check, the agent MUST look at the saved image in this turn. A blank frame, a solid black frame, or an image with no readable interface MUST stay pending, MUST state that the capture is still required, and MUST NOT be treated as the expected capture. A readable interface that is not the screen this check was supposed to open MUST stay pending, MUST state the expected screen and what the image shows, and MUST NOT be treated as the expected capture. If the image was not inspected, the item MUST stay pending and MUST state that the image was not inspected. The file MUST be kept. The evidence page MUST show the copied image and that inspection. A non-UI item MUST show the command and the output summary and MUST NOT include an image. A done card whose evidence list is empty MUST still get the page, and that page MUST state that no checks were recorded and MUST NOT include an image.
-
-The card's `verification.md` section MUST record this page's path. A card that is not done MUST NOT get this page. An enqueue shell MUST NOT write it. A queue child MUST NOT write it.
-
-#### Scenario: Five completed cards produce five evidence pages
-
-- **WHEN** five cards reach done in one batch
-- **THEN** the acceptance package records five evidence HTML paths, one per card, and each page's images are copies under that batch's `evidence/` directory
-
-#### Scenario: A card that did not finish has no evidence page
-
-- **WHEN** a card ends failed, skipped, or parked
-- **THEN** the dispatcher does not write an evidence HTML page for that card
-
-#### Scenario: Manual policy still writes the evidence page
-
-- **WHEN** a card reaches done and its stage-exit policy is manual
-- **THEN** the dispatcher still writes that card's evidence HTML page and records its path
-
-#### Scenario: An opened UI shows the copied image
-
-- **WHEN** a done card's evidence list cites a non-empty png, jpg, jpeg, or webp
-- **THEN** the evidence page shows that image through a relative path to the copy in the acceptance package
-
-#### Scenario: A missing image stays pending
-
-- **WHEN** a done card's evidence list cites an opened UI and the file is missing or empty
-- **THEN** the evidence page marks that item pending, states the capture still required, and does not contain an invented image
-
-#### Scenario: A blank or black frame stays pending on the evidence page
-
-- **WHEN** a done card's copied image is a blank frame, a solid black frame, or has no readable interface
-- **THEN** the evidence page shows the copied image, marks the item pending, states that the capture is still required, and does not treat it as the expected capture
-
-#### Scenario: A different screen stays pending on the evidence page
-
-- **WHEN** a done card's copied image has a readable interface that is not the screen this check was supposed to open
-- **THEN** the evidence page shows the copied image, marks the item pending, states the expected screen and what the image shows, and does not treat it as the expected capture
-
-#### Scenario: An uninspected image stays pending on the evidence page
-
-- **WHEN** a done card's copied image was not inspected
-- **THEN** the evidence page marks the item pending and states that the image was not inspected
-
-#### Scenario: A non-UI check has no image
-
-- **WHEN** a done card's check did not open a UI
-- **THEN** the evidence page shows that check's command and output summary and does not include an image for it
-
-#### Scenario: A done card with no checks still has a page
-
-- **WHEN** a card reaches done and its evidence list is empty
-- **THEN** the dispatcher still writes the evidence page, the page states that no checks were recorded, and the page contains no image
-
-#### Scenario: The page path uses the card slug
-
-- **WHEN** the done card's slug is `sync-dns`
-- **THEN** the evidence page path ends with `evidence/sync-dns.html` and its copied images sit under `evidence/sync-dns/`
-
-### Requirement: Human-facing queue records SHALL have generated HTML views
-
-The queue SHALL keep every human-facing record's Markdown file as the canonical source and SHALL generate a self-contained HTML view beside it. The covered set SHALL be the task cards, the triage record, `progress.md`, `verification.md`, and each engine completion report packaged into the acceptance package. `config` and `approaches/*.md` SHALL remain Markdown-only. The existing review HTML and evidence HTML pages SHALL keep their current contract.
-
-The HTML views SHALL be generated at the Stage 1 approval handoff (task card and triage record) and at Stage 3 package assembly (all covered records), and SHALL be regenerated immediately before any open so a stale view is never opened. `verification.html` SHALL be the acceptance entry page and SHALL link to `progress.html`, the triage HTML view, each card's HTML view, each executed card's packaged engine report's HTML view, and, for each done card, that card's review page and evidence page. A target that does not exist SHALL be annotated as unavailable for any batch, including a current batch with failed, skipped, or zero done cards; the entry page SHALL NOT invent a file. Each executed card's packaged engine report SHALL use a deterministic filename (`reports/<card-slug>.md`) and its view `reports/<card-slug>.html`, with the original path named in the footer.
-
-The renderer's general behavior (escaping, link normalization and rewriting, inline-CSS self-containment, footer source path and generation time, determinism, and not modifying the `.md` source) SHALL follow the single authoritative contract in the `report-output-format` capability. That contract permits exactly one renderer-owned inline `<script>` for the single-image lightbox and no external script. This requirement does not restate those rules and SHALL NOT hold a second copy. Queue-specific behavior (the covered record set, view paths and filenames, generation timing, entry-page links, and the auto-open gate) SHALL remain owned here.
-
-When Node is unavailable, the dispatcher SHALL print the `.md` paths instead of writing HTML by hand. It SHALL NOT hand-write human-facing HTML as a fallback.
-
-The first progress-document entry SHALL record `Trigger: interactive | scheduled` from the actual run trigger. The dispatcher SHALL auto-open `verification.html` at the Stage 3 handback only when that recorded value is `interactive`. An explicit view request SHALL open the requested page regardless of the recorded trigger; the request itself is the presence input. A scheduled or unattended run SHALL NOT auto-open; it SHALL print the paths and MAY open a page only on an explicit request. The open action SHALL resolve the file under the queue directory and SHALL use an argument vector rather than a shell; tests SHALL inject the opener and SHALL NOT launch a browser. Every human-view open of a queue `.html` or `.md` (auto-open or explicit) SHALL load and follow `system-browser-open-discipline`; the host MUST thin-reference that skill and MUST NOT restate its Iron Law. Generated HTML SHALL NOT be committed: delivery SHALL stage only the card's allowed paths, and verification SHALL show the diff excludes `.goal-driven/`.
-
-#### Scenario: Every covered record gets an HTML sibling
-
-- **WHEN** the queue generates human-facing views for a batch
-- **THEN** each task card, the triage record, `progress.md`, `verification.md`, and each packaged engine report has a sibling `.html` view
-
-#### Scenario: Markdown remains canonical and byte-unchanged
-
-- **WHEN** a view is rendered
-- **THEN** the `.md` source is unchanged byte-for-byte and remains the record agents edit
-
-#### Scenario: Agent-only records stay Markdown-only
-
-- **WHEN** the queue generates HTML views
-- **THEN** `config` and `approaches/*.md` get no HTML view
-
-#### Scenario: Verification HTML is the entry page with resolving links
-
-- **WHEN** the acceptance package is assembled
-- **THEN** `verification.html` links to progress, triage, each card, each executed card's packaged report, and, for each done card, that card's review page and evidence page; every existing target resolves, and a missing target is annotated as unavailable
-
-#### Scenario: A pre-change batch links only existing targets
-
-- **WHEN** a view is generated for a batch that predates this capability
-- **THEN** the entry page links only to existing targets or annotates a missing target as unavailable, and does not invent a file
-
-#### Scenario: A failed card has no review or evidence link
-
-- **WHEN** a current batch contains a failed card that was executed and has a packaged report
-- **THEN** the entry page links that card's HTML view and packaged report, and annotates the absent review/evidence target as unavailable
-
-#### Scenario: A skipped card has no packaged report
-
-- **WHEN** a card is `skipped (covered)` and was never executed
-- **THEN** the entry page links that card's HTML view and annotates the missing report, review, and evidence targets as unavailable
-
-#### Scenario: A zero-done batch still gets an entry page
-
-- **WHEN** a batch finishes with zero done cards
-- **THEN** `verification.html` still exists and links progress, triage, each card, each executed card's packaged report, and annotates every review/evidence target as unavailable
-
-#### Scenario: The auto-open gate reads the recorded trigger
-
-- **WHEN** the first progress entry records `Trigger: interactive`
-- **THEN** the dispatcher may auto-open the Stage 3 entry page; when it records `Trigger: scheduled`, the dispatcher prints paths and does not auto-open, while an explicit view request may still open the requested page
-
-#### Scenario: Protocol-relative and obfuscated schemes are rejected
-
-- **WHEN** a link target is `//example.com/x`, `file:...`, `JaVaScRiPt:...`, `java\tscript:...`, or a backslash-prefixed path
-- **THEN** normalization rejects the target and the renderer emits no active link for it
-
-#### Scenario: Interactive handback opens the entry page
-
-- **WHEN** the first progress entry records `Trigger: interactive` and the Stage 3 handback runs
-- **THEN** the dispatcher auto-opens `verification.html` in the system default browser
-
-#### Scenario: On-demand view opens the requested page
-
-- **WHEN** the human explicitly asks to view a covered record, regardless of the recorded trigger
-- **THEN** the dispatcher regenerates that view if stale and opens it in the system default browser; the request itself is the presence input
-
-#### Scenario: Unattended runs do not auto-open a browser
-
-- **WHEN** a scheduled or unattended run assembles the package
-- **THEN** no browser auto-opens and the dispatcher prints the view paths; an explicit view request may still open a page
-
-#### Scenario: A stale view is regenerated before opening
-
-- **WHEN** the `.md` source is newer than its HTML view
-- **THEN** the dispatcher re-renders the view before opening it
-
-#### Scenario: The renderer escapes content and stays self-contained
-
-- **WHEN** the source contains `<script>`, `&`, quotes, or heading placeholders such as `<batch-id>`
-- **THEN** the renderer's general-behavior contract in `report-output-format` applies: content is escaped, the page carries inline CSS and at most one renderer-owned inline lightbox script, and no external stylesheet, script, font, image, or `@import`
-
-#### Scenario: Unsafe link schemes and attributes are blocked
-
-- **WHEN** the source contains a `javascript:`, `data:`, or `vbscript:` link, or a link with special characters in its target
-- **THEN** the renderer's general-behavior contract in `report-output-format` applies: the scheme is blocked or the attribute value is escaped
-
-#### Scenario: Link rewriting skips code fences and missing targets
-
-- **WHEN** the source links to another `.md` file
-- **THEN** the renderer's general-behavior contract in `report-output-format` applies: the link is rewritten to its `.html` view only when that view exists and the link is not inside a code fence
-
-#### Scenario: The no-Node fallback prints Markdown paths
-
-- **WHEN** Node is unavailable
-- **THEN** the dispatcher prints the `.md` paths and does not hand-write human-facing HTML
-
-#### Scenario: The open action is path-contained and shell-free
-
-- **WHEN** the dispatcher opens a view
-- **THEN** the path resolves under the queue directory and the opener receives an argument vector, not a shell command
 
 ### Requirement: Completed queue cards SHALL auto-submit an MR
 
@@ -817,265 +621,28 @@ Conflict prediction SHALL stay local: the pre-run rebase SHALL happen in a tempo
 
 ### Requirement: Human-facing queue records SHALL use the human's language
 
-The queue SHALL write every human-facing record — task cards, the triage record, the progress document, the verification document, completion reports, and their HTML views — in the language the human used in the conversation. `SKILL.md`, agent-only reference/spec files, and code identifiers SHALL remain English. The dispatcher SHALL localize entry-page labels and HTML footers to the human's language.
+The queue SHALL write every human-facing record — task cards, the triage record, the progress document, the verification document, and completion reports — in the language the human used in the conversation. `SKILL.md`, agent-only reference/spec files, and code identifiers SHALL remain English.
 
 #### Scenario: A Chinese conversation produces Chinese records
 
 - **WHEN** the human writes in Chinese
-- **THEN** the task card, triage record, progress document, verification document, completion report, and HTML views are written in Chinese
+- **THEN** the task card, triage record, progress document, verification document, and completion report are written in Chinese
 
 #### Scenario: The skill body stays English
 
 - **WHEN** the human-facing records are Chinese
 - **THEN** `SKILL.md`, agent-only reference/spec files, and code identifiers remain English
 
-#### Scenario: Entry-page labels and footers are localized
-
-- **WHEN** the human-facing records are Chinese
-- **THEN** the entry-page labels and HTML footers are Chinese
-
-### Requirement: Human-facing HTML views SHALL carry cross-navigation
-
-Every generated human-facing HTML view SHALL carry a navigation block linking to the entry page (`verification.html`) and the other covered views. Links SHALL be relative, SHALL resolve to existing files, and SHALL mark a missing target as unavailable. The block SHALL mark the page being viewed as the current page and SHALL treat that page as available even before its file exists. The block SHALL need no script and SHALL work offline.
-
-#### Scenario: Any view can jump to any other view
-
-- **WHEN** a reader opens a covered HTML view (card, triage, progress, verification, report, review, or evidence)
-- **THEN** the view shows a navigation block whose links reach the entry page and the other covered views
-
-#### Scenario: Missing targets are marked
-
-- **WHEN** a navigation target does not exist
-- **THEN** the block shows that label as unavailable instead of an active link
-
-#### Scenario: Navigation is offline and script-free
-
-- **WHEN** the HTML file is opened from disk without network access
-- **THEN** the navigation links work and the page contains no navigation script
-
-#### Scenario: The current page is marked
-
-- **WHEN** a view is rendered and its own path is in the navigation manifest
-- **THEN** the block marks that entry as the current page, and still renders it as a link even when the file has not been written yet
-
-### Requirement: Human-facing HTML views SHALL be designed reading documents
-
-Human-facing HTML views SHALL be designed reading documents, not a line-by-line Markdown translation. Each view SHALL provide a document header with metadata chips for short values and labeled full-width rows for long values, a section table of contents, section cards, and status pills. Document titles SHALL render inline Markdown. A verification view SHALL provide KPI tiles and a verdict card. A progress view SHALL provide a timeline for events and KPI tiles. A task-card view SHALL provide condition cards and field cards. The entry page SHALL provide a status KPI strip and a grid of link cards. The Markdown file SHALL remain canonical, and the HTML SHALL stay self-contained with at most one renderer-owned inline lightbox script and no external asset.
-
-#### Scenario: A verification view is designed for scanning
-
-- **WHEN** the verification document is rendered
-- **THEN** the page shows a document header, metadata chips, a section table of contents, KPI tiles, section cards, and a verdict card
-
-#### Scenario: A progress view shows a timeline
-
-- **WHEN** the progress document is rendered
-- **THEN** the page shows KPI tiles, section cards, and a timeline for the key events
-
-#### Scenario: A task card uses condition and field cards
-
-- **WHEN** the task card is rendered
-- **THEN** the page shows metadata chips, numbered condition cards, and field cards for the card detail and acceptance summary
-
-#### Scenario: The entry page is a dashboard
-
-- **WHEN** the entry page is rendered
-- **THEN** it shows a status KPI strip and a grid of link cards for the covered views
-
-#### Scenario: The Markdown source remains canonical
-
-- **WHEN** a designed HTML view is generated
-- **THEN** the `.md` source is unchanged and remains the record agents edit
-
-#### Scenario: Long metadata becomes a labeled row
-
-- **WHEN** a header metadata value is long
-- **THEN** the header shows a labeled full-width row instead of an oversized pill, while short values stay as chips
-
-#### Scenario: A title with inline Markdown renders
-
-- **WHEN** the document title contains a code span or emphasis
-- **THEN** the header renders it inline instead of showing the literal markers
-
-### Requirement: All human-facing HTML SHALL be generated by the renderer
-
-The dispatcher SHALL write Markdown for records and small JSON for the review/evidence templates, then run the renderer. It SHALL NOT hand-write human-facing HTML. The renderer SHALL generate the review and evidence pages from those JSON inputs. The Markdown SHALL remain canonical.
-
-#### Scenario: The review page is generated from structured data
-
-- **WHEN** the dispatcher writes a review JSON input
-- **THEN** the renderer generates the review page with the problem, cause, and fix; the review body carries no standalone evidence link
-
-#### Scenario: The evidence page is generated from structured data
-
-- **WHEN** the dispatcher writes an evidence JSON input
-- **THEN** the renderer generates the evidence page, showing images only for items that cite one and command/output for the rest
-
-#### Scenario: No hand-written human-facing HTML
-
-- **WHEN** a human-facing page is needed
-- **THEN** the dispatcher writes Markdown or JSON and runs the renderer; it does not write the HTML itself
-
-### Requirement: Human-facing HTML views SHALL follow the system light/dark preference
-
-Human-facing HTML views SHALL provide a light palette and a dark palette and SHALL select the palette automatically with `prefers-color-scheme`, without requiring a script. Print SHALL use the light palette.
-
-#### Scenario: A dark system preference selects the dark palette
-
-- **WHEN** the operating system is in dark mode
-- **THEN** the view opens with the dark palette
-
-#### Scenario: A light system preference selects the light palette
-
-- **WHEN** the operating system is in light mode
-- **THEN** the view opens with the light palette
-
-#### Scenario: Printing uses the light palette
-
-- **WHEN** the view is printed
-- **THEN** the light palette is used and the navigation and table of contents are hidden
-
-#### Scenario: No script is required
-
-- **WHEN** the view is opened from disk
-- **THEN** the theme follows the system preference without any script
-
-### Requirement: File references in human-facing HTML views SHALL link to the source files
-
-Inline code that names an existing file or directory SHALL render as a link. Resolution SHALL be nearest-first across tiers: the record directory, the queue root, the workspace root, the record's repository root, the batch directories, then the skill directory. A name that matches several distinct paths inside one tier, a glob, and a non-file code span SHALL stay plain. The link SHALL be a local relative path.
-
-#### Scenario: A real file path becomes a link
-
-- **WHEN** inline code names an existing file
-- **THEN** the view renders it as a link to that file
-
-#### Scenario: A command or placeholder stays plain
-
-- **WHEN** inline code is a command, a placeholder, or a non-file string
-- **THEN** the view leaves it as plain code with no link
-
-#### Scenario: The link resolves locally
-
-- **WHEN** the reader clicks a file link
-- **THEN** the browser opens the local source file through a relative path
-
-#### Scenario: A bare name links without an extension or a slash
-
-- **WHEN** inline code names `config`, which exists in the queue root, or `scripts/`, which exists in the workspace root
-- **THEN** the view links each to its existing file or directory
-
-#### Scenario: A bare name resolves against the nearest tier
-
-- **WHEN** inline code names `progress.md` and exactly one batch directory contains it
-- **THEN** the view links it to that batch's file
-
-#### Scenario: The skill directory backs sibling references
-
-- **WHEN** inline code names `reference.md` and only the skill directory contains it
-- **THEN** the view links it to the skill's `reference.md`
-
-#### Scenario: An ambiguous name stays plain
-
-- **WHEN** inline code names `progress.md` and two batch directories contain it
-- **THEN** the view leaves it plain code with no link
-
-#### Scenario: A glob stays plain
-
-- **WHEN** inline code is a glob such as `approaches/*.md`
-- **THEN** the view leaves it plain code with no link
-
-#### Scenario: The record's repository root backs cross-tree references
-
-- **WHEN** the record lives in one repository checkout and `--file-root` points at another checkout that carries the code
-- **THEN** paths belonging to the record's repository resolve through that repository root, and paths belonging to the code resolve through the workspace root
-
-### Requirement: Plain URLs in human-facing HTML views SHALL be links
-
-Plain `http(s)` URLs in body text SHALL render as links. URLs inside code spans and Markdown links SHALL keep their own rendering. A URL SHALL end at whitespace, CJK punctuation, or fullwidth forms; trailing punctuation and any following text SHALL remain outside the link.
-
-#### Scenario: A plain URL becomes a link
-
-- **WHEN** body text contains a plain `http(s)` URL
-- **THEN** the view renders it as a link to that URL
-
-#### Scenario: A URL inside code stays plain
-
-- **WHEN** a URL appears inside an inline code span
-- **THEN** it stays plain code and is not wrapped in a link
-
-#### Scenario: A Markdown link keeps its target
-
-- **WHEN** the source already contains a Markdown link
-- **THEN** the renderer keeps that link and does not create a second one
-
-#### Scenario: A URL followed by CJK punctuation ends at the URL
-
-- **WHEN** body text contains `https://example.com/pull/341；Node ...` with no space after the fullwidth semicolon
-- **THEN** the link ends at `341` and the semicolon and following text stay outside the link
-
-#### Scenario: Fullwidth brackets stay outside the link
-
-- **WHEN** body text contains `（https://example.com/x）。`
-- **THEN** the link is exactly `https://example.com/x`
-
-### Requirement: Wide tables SHALL render as labeled record cards
-
-A table with seven or more columns SHALL render as labeled record cards instead of table columns. Each source row SHALL become one record; each header cell SHALL label its value in the same record. The value SHALL keep inline rendering (links, code spans). A table with fewer columns SHALL render as a table inside a horizontal scroll container, so a long value cannot overflow the section card. Print SHALL keep tables inside the page width.
-
-#### Scenario: A nine-column overview table renders as a record card
-
-- **WHEN** a progress document whose overview table has nine columns is rendered
-- **THEN** each row becomes one record card with the header cells as field labels and the row values beside them, and no horizontal scrolling is required to read the record
-
-#### Scenario: A narrow table stays a table and cannot burst out of the card
-
-- **WHEN** a document contains a three-column table with a long value
-- **THEN** the table renders inside a horizontal scroll container with readable minimum column widths
-
-#### Scenario: Values keep their inline rendering
-
-- **WHEN** a record field or table cell contains a link, a file path, or a URL
-- **THEN** the value keeps the same link and code rendering as before
-
-#### Scenario: Print keeps tables inside the page
-
-- **WHEN** a page with a table is printed
-- **THEN** the table is not clipped by a scroll container and column widths shrink to the page width
-
-### Requirement: Generated HTML images SHALL support a single-image lightbox
-
-When the renderer emits an `<img>` for a local relative image in a human-facing HTML view, the page SHALL open that image in a single-image lightbox on activation and SHALL close it via backdrop click, Escape, or an explicit close control. Lightbox assets SHALL be renderer-owned and inline only.
-
-#### Scenario: Clicking a Markdown image opens the lightbox
-
-- **WHEN** a human-facing HTML view contains a renderer-emitted Markdown image and the human activates that image
-- **THEN** a lightbox shows that image over a darkened backdrop
-
-#### Scenario: Clicking an evidence figure image opens the lightbox
-
-- **WHEN** an evidence HTML page contains a renderer-emitted figure image and the human activates that image
-- **THEN** a lightbox shows that image over a darkened backdrop
-
-#### Scenario: Backdrop, Escape, and close control dismiss the lightbox
-
-- **WHEN** the lightbox is open
-- **THEN** clicking the backdrop, pressing Escape, or activating the close control closes it
-
-#### Scenario: A page with no images needs no lightbox interaction
-
-- **WHEN** a human-facing HTML view contains no renderer-emitted images
-- **THEN** the page remains usable without opening a lightbox
-
-#### Scenario: Lightbox assets stay inline and self-contained
-
-- **WHEN** a page that includes the lightbox is generated
-- **THEN** lightbox behavior comes from renderer-owned inline CSS and inline script only, with no external stylesheet, script, font, image, or `@import` for that behavior
-
 ### Requirement: goal-driven-queue SHALL strong-depend on system-browser-open-discipline for human-view opens
 
-`goal-driven-queue` MUST declare `system-browser-open-discipline` in frontmatter `dependencies`, verify it at the prerequisite skill check (abort with install guidance when missing), and thin-reference it at interactive auto-open and explicit view-open steps. The host MUST NOT paste the discipline's Iron Law or platform-open methodology into the queue body.
+`goal-driven-queue` MUST declare `system-browser-open-discipline` in frontmatter `dependencies`, verify it at the prerequisite skill check (abort with install guidance when missing), and thin-reference it at the interactive handback open of `verification.md` and explicit view-open steps. The host MUST NOT paste the discipline's Iron Law or platform-open methodology into the queue body.
 
 #### Scenario: Missing dependency aborts
 
 - **WHEN** `system-browser-open-discipline` is absent from available skills at queue startup
 - **THEN** the queue aborts with install guidance and does not silently fall back to an integrated preview
+
+#### Scenario: Interactive handback opens the verification document
+
+- **WHEN** the first progress entry records `Trigger: interactive` and the Stage 3 handback runs
+- **THEN** the dispatcher opens `verification.md` in the system default browser

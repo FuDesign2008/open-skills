@@ -140,19 +140,18 @@ The frontmatter `description` MUST include the Chinese triggers 「技术调研�
 | `area:<name>` | `areas/<name>.md`（`<name>` 仅允许小写字母、数字与连字符） |
 | `agenda` | `agenda.md` |
 
-未被记录的层 MUST NOT 被要求存在。每个写出的 Markdown 文件 MUST 按 `report-output-discipline` 派生同名 HTML。
+未被记录的层 MUST NOT 被要求存在。每个写出的文件 MUST 仅为 Markdown，MUST NOT 生成同名 `.html` 文件。
 
 #### Scenario: 主文档与分层记录
 
-- **WHEN** 完整调研流程结束，且共享渲染器可用
+- **WHEN** 完整调研流程结束
 - **THEN** `docs/reports/research/<YYYY-MM-DD>-<topic>/main.md` 存在且含 `Layers:` 行
-- **AND** 同目录存在 `main.html`
 
-#### Scenario: 记录的分层各有文件与派生页
+#### Scenario: 记录的分层各有文件
 
-- **WHEN** `main.md` 的 `Layers:` 行记录 `summary,evidence,memo`，且共享渲染器可用
+- **WHEN** `main.md` 的 `Layers:` 行记录 `summary,evidence,memo`
 - **THEN** `summary.md`、`evidence.md`、`memo.md` 均存在
-- **AND** 三者各有一个同名 `.html`
+- **AND** 该目录不生成同名 `.html` 文件
 
 #### Scenario: 同日同题再次运行写入新目录
 
