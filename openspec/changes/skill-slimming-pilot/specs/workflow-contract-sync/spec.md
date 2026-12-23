@@ -4,6 +4,16 @@
 
 工作流在任一阶段中按指令调用的 skill（含 `test-suite-ensure`、`node-version-discipline`），MUST 声明在其 frontmatter `dependencies` 中作为唯一机器可读依赖源，由安装器（`scripts/install-skills.mjs`）在安装期自动补齐并校验完整性；试点瘦身后的宿主工作流（如 `solve-workflow`）MUST NOT 在 `SKILL.md` 正文重复承载运行时 `Prerequisite Skill Check` 样板。
 
+#### Scenario: 阶段 6 调用 test-suite-ensure 的工作流缺失该 skill 时中止
+
+- **WHEN** 某工作流在测试步骤委托 `test-suite-ensure`，而运行环境未安装它
+- **THEN** 该工作流前置检查不通过，启动即中止并提示安装，不做静默降级
+
+#### Scenario: 工作流不再调用 env-capability-discovery
+
+- **WHEN** 工作流已移除可选环境能力探索
+- **THEN** 其 `dependencies` MUST NOT list `env-capability-discovery`，且正文 MUST NOT instruct loading that skill
+
 #### Scenario: 安装单个工作流 skill 时自动解析传递依赖
 
 - **WHEN** 用户运行 `node scripts/install-skills.mjs --skill solve-workflow`
