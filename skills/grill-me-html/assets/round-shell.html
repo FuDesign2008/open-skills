@@ -1,0 +1,101 @@
+<!-- Reference layout only. Write a new static page in the user's language. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grill Me HTML — Round</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf9f7;
+      --fg: #1a1a1a;
+      --muted: #444444;
+      --surface: #ffffff;
+      --border: #d4d0c8;
+      --code-bg: #f0eeea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --fg: #e8e6e3;
+        --muted: #a8a29e;
+        --surface: #262422;
+        --border: #3f3a36;
+        --code-bg: #2a2826;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    .one-liner { margin: 0 0 1.75rem; color: var(--muted); }
+    h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+    h3 { font-size: 1.02rem; margin: 1.5rem 0 0.4rem; }
+    p, ul { margin: 0.4rem 0; }
+    .context, .question {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: var(--code-bg); }
+    code {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+    }
+    .recommendation { font-weight: 600; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><!-- round title --></h1>
+    <p class="one-liner"><!-- one sentence under the title --></p>
+
+    <section id="design-tree-context">
+      <h2>Design-tree context</h2>
+      <div class="context">
+        <p><strong>Settled so far:</strong> <!-- decisions already locked --></p>
+        <p><strong>This round:</strong> <!-- where the round sits in the tree --></p>
+        <p><strong>Downstream:</strong> <!-- what each answer unlocks --></p>
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>Questions</h2>
+
+      <article class="question" id="q1">
+        <h3>Q1 — <!-- question title --></h3>
+        <p><strong>Question:</strong> <!-- restated question --></p>
+        <p><strong>Why it matters:</strong> <!-- consequence --></p>
+        <table>
+          <thead>
+            <tr><th>Option</th><th>Meaning</th><th>Trade-off</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><!-- option A --></td><td><!-- meaning --></td><td><!-- trade-off --></td></tr>
+            <tr><td><!-- option B --></td><td><!-- meaning --></td><td><!-- trade-off --></td></tr>
+          </tbody>
+        </table>
+        <p><strong>Diagram:</strong> <!-- static diagram when the subject has a shape; otherwise omit --></p>
+        <p class="recommendation">Recommendation: <!-- recommended answer and consequence --></p>
+        <p class="muted"><strong>Unlocks:</strong> <!-- downstream questions per answer --></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
