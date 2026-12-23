@@ -2,6 +2,7 @@
 name: think-big
 version: "1.0.0"
 user-invocable: true
+disable-model-invocation: true
 description: Strategic thinking framework — analyze whether something is worth doing, what the risks are, and what the long-term impact will be. Use when user says 「战略思考」「战略分析」「从战略角度看」「战略视角」「帮我想清楚这件事」「这件事值不值得做」「从更高视角分析」 / think-big, strategic thinking, strategy. Not for execution-level planning (that's tactical).
 ---
 

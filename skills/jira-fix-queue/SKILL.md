@@ -2,6 +2,7 @@
 name: jira-fix-queue
 version: "2.1.0"
 user-invocable: true
+disable-model-invocation: true
 category: development
 tags: [jira, batch, workflow]
 description: "Triggers when the user says「批量修复」「批量 jira-fix」「jira-fix-queue」「jira-fix-batch」「批量修复多个 Jira」「批量修复以下 bug」/ batch fix, batch jira-fix, jira-fix-queue, jira-fix-batch. Thin trigger shell: parse Jira IDs/URLs and enqueue them into goal-driven-queue with Engine jira-fix-workflow. Does not run fixes or merge. Do NOT use for a single issue (jira-fix-workflow) or a non-Jira queue (goal-driven-queue)."

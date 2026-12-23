@@ -8,7 +8,7 @@
 4. **创建 Skill 必须走 `/skill-creator` 工作流** — 新建 skill 或大幅重写已有 skill 时，先 `/skill-creator` 唤起 skill-creator（捕获意图 → 写草稿 → 测试用例 → 评估迭代 → 描述优化），而非凭经验直接手写 `SKILL.md`。skill-creator 提供渐进式披露（SKILL.md <500 行 + reference 详表）、frontmatter 规范、触发词 eval 优化等工程化约束，能显著提升触发准确率与执行质量。仅在以下情况可跳过完整流程直接编辑：① skill 内容极简（纯指令、无测试需求）；② 维护已有 skill 的小修小补（改触发词、修正文）。
 5. **Skill 变更走 `/opsx-solve-workflow` 沉淀** — 新增、改进或修复 skill 时，用 `/opsx-solve-workflow` 将需求、根因、行为变化、方案、计划、验证与归档沉淀到 `openspec/` artifacts（proposal/specs/design/tasks，归档后并入主 `specs/`），形成可追溯的行为契约。临时小修（改触发词、修正文）可直接编辑；涉及行为契约、多人评审或需长期追溯的变更走 opsx 规范化沉淀。skill 的写作质量仍遵循铁律 4（skill-creator）；opsx 管「做什么、为什么、归档」，skill-creator 管「怎么写得准」，两者互补。
 6. **Skill 正文描述意图，让 Agent 自选工具（平台无关）** — Skill 跨平台运行（Claude Code / Cursor / OpenCode 等），正文不得把某平台专属工具（如 Claude Code 的 `AskUserQuestion`、某平台专属 MCP/CLI）作为必需或首选，**也不得枚举「X 平台用 A 工具，Y 平台用 B」**——枚举仍是硬编码，且武断假设其他平台只有兜底能力。正确做法：**描述「要达成什么」（意图，如「结构化单选提问」），由运行该 skill 的 Agent 用其原生能力实现**；无对应能力时退回通用格式（如 prose）。提交前自查：正文是否硬编码了平台/工具枚举。
-7. **Skill description ≤1024 字符，只写触发路由四要素** — frontmatter `description` 的职责是让 Agent 路由触发，不是文档：只写「做什么 / 何时用 / 触发词（含中文，见铁律 3）/ Do NOT use 反向边界」，方法论细节、环节枚举、格式清单一律归入 SKILL.md 正文或 reference.md。硬上限 1024 字符（Agent Skills 规范，超限平台加载器会报警），软目标 ≤950（留统计口径余量）。修改 description 后运行 `npm run lint:skill-description` 校验；pre-commit 已内置该校验，超限将阻断提交。
+7. **Skill description ≤1024 字符，只写触发路由四要素** — frontmatter `description` 的职责是让 Agent 路由触发，不是文档：只写「做什么 / 何时用 / 触发词（含中文，见铁律 3）/ Do NOT use 反向边界」，方法论细节、环节枚举、格式清单一律归入 SKILL.md 正文或 reference.md。硬上限 1024 字符（Agent Skills 规范，超限平台加载器会报警），软目标：模型自动触发（`disable-model-invocation` 未设）≤500 字符，显式调用（`disable-model-invocation: true`）≤950 字符。严禁同时声明 `user-invocable: false` 与 `disable-model-invocation: true`。修改 description 后运行 `npm run lint:skill-description` 校验；pre-commit 已内置该校验，超限或冲突将阻断提交。
 8. **能力断言必须实证** — 凡涉及「某工具/Skill 能做什么、不能做什么」「某能力市场上无竞品」等能力断言，写入文档或 Skill 前必须经一手实证：本地源码实证（目标 skill 的 SKILL.md / API 文档）+ 外部官方数据（GitHub、官方文档），不接受二手转述或「看起来合理」的推断。能力对比类文档需在文首标注核验日期与来源，便于后续刷新。
 9. **改契约必须反查「提及它的需求」** — 修改一条 OpenSpec 需求（MODIFIED / RENAMED）时，清单不能只列「行为需要变的需求」，必须**加上所有提及被改项的其他需求**并一并同步。描述性引用——如清单式枚举、`branch isolation` 这类措辞、`consumption order` 这类术语、场景里的逐项列举——**不会被编号 grep 捕获**，只能人工遍历。自查：`grep` 被改项的关键措辞与旧需求名，命中处逐一判定是否需同步；`openspec validate` 通过**不代表**一致（它只查格式，不查语义引用）。判定口径：需求名、术语、枚举三项与人改项相关的，视同需同步。
 10. **门禁与默认解锁的输入必须可核验** — 设计任何门禁、放行条件，或「满足即自动放行」的默认值时，其判定输入必须是**可独立核验的事实**（文件/符号存在性、分支拓扑、路径集、字段值），不得是 AI 的自由判断（`preference`）。若门禁吃的是判断，则门禁本身不被任何下游实证覆盖——这是最隐蔽的护栏泄漏：看起来有门，实则无门。自查：写下门禁条件后逐条问「这个输入能否被一条命令或一次 grep 证实？」任一为否，即须把该判断拆成可核验信号（如把「难度档」拆成可逆性/既有证据/影响半径/依赖形态四项），或把门禁降级为「须人确认」。
@@ -31,13 +31,14 @@
 
 ### Skill 调用分层（User- vs Model-invoked）
 
-| 类型 | `user-invocable` | 典型例子 |
-|------|------------------|----------|
-| **编排入口** | `true` | `solve-workflow`、`opsx-solve-workflow`、`jira-fix-workflow`、`perf-optimize-workflow`、`write-workflow`、`brainstorm-workflow` |
-| **共享纪律 / 方法论** | 默认 `false`，经 frontmatter `dependencies` 加载 | `*-discipline`、`analysis-core`、`staged-review-flow`、`design-approval-gate`、`feature-branch-closeout` |
-| **可独立触发的横切动作** | 显式 `true`（例外） | `merge-discipline`、`delivery-discipline`、`test-suite-ensure`、`solution-review`、`learn-and-improve`、`pr-code-review`、`jira-wiki-markup`、`system-browser-open-discipline` |
+| 类型 | `user-invocable` | `disable-model-invocation` | 典型例子 |
+|------|------------------|----------------------------|----------|
+| **高频核心入口与横切门禁** | `true` | 不设（模型自动触发） | `solve-workflow`、`runtime-evidence-debug`、`git-commit`、`git-conflict-resolve`、`merge-discipline`、`delivery-discipline`、`node-version-discipline`、`pr-code-review`、`explain-clearly` |
+| **轻量路由入口** | `true` | 不设（模型自动触发） | `skills-router`（将自然语言意图路由到显式专向 skill，避免全量 description 常驻系统提示词） |
+| **重型 / 专向 / 低频工作流与工具** | `true` | `true`（仅用户显式唤起） | `opsx-solve-workflow`、`jira-fix-workflow`、`jira-fix-queue`、`goal-driven-*`、`perf-optimize-workflow`、`git-release-*`、`grill-me-html`、`figma-pixel-*`、`astrill-control`（须同步登记到 `skills-router`） |
+| **共享纪律 / 内部方法论** | `false`（经 `dependencies` 加载） | 不设（保持可被宿主加载） | `*-discipline`、`analysis-core`、`staged-review-flow`、`design-approval-gate`、`feature-branch-closeout` |
 
-新增 skill 时按上表选型；`user-invocable: false` 的 skill 必须被其他 skill 引用，否则视为死 skill。本仓库不分发斜杠命令文件；用户靠 skill 名与触发词唤起。贡献者本仓 OpenSpec 入口在 `.claude/commands/opsx/`。
+新增 skill 时按上表选型；`user-invocable: false` 的 skill 必须被其他 skill 引用，否则视为死 skill；**禁止同时设置 `user-invocable: false` 与 `disable-model-invocation: true`**；新增 `disable-model-invocation: true` 的 skill 时必须同步登记到 `skills/skills-router/SKILL.md`（由 `scripts/skill-invocation-governance.test.mjs` 契约保障）。本仓库不分发斜杠命令文件；用户靠 skill 名与触发词唤起。贡献者本仓 OpenSpec 入口在 `.claude/commands/opsx/`。
 
 ---
 
@@ -77,6 +78,7 @@ open-skills/
 
 | Skill | 类别 | 依赖 |
 |-------|------|------|
+| skills-router | 路由入口 | 无（索引全部 `disable-model-invocation: true` 显式调用 skill） |
 | solve-workflow | 工作流 | solution-review、code-design-review、hybrid-debug、runtime-evidence-debug、browser-debug-toolkit、learn-and-improve、workflow-mode-lifecycle、clarifying-question-discipline、known-issue-research、competitive-research、analysis-core、test-suite-ensure、node-version-discipline、staged-review-flow、completion-evidence-discipline、domain-language-discipline、test-first-discipline、design-approval-gate、delivery-discipline、feature-branch-closeout、decision-fog-discipline、git-worktree-discipline、figma-pixel-implement、figma-pixel-verify、runtime-verification-discipline、ai-proxy-discipline、observability-advisory-discipline |
 | opsx-solve-workflow | 工作流 | solution-review、code-design-review、hybrid-debug、runtime-evidence-debug、browser-debug-toolkit、learn-and-improve、node-version-discipline、workflow-mode-lifecycle、clarifying-question-discipline、known-issue-research、competitive-research、analysis-core、test-suite-ensure、merge-discipline、staged-review-flow、opsx-workspace-gate、completion-evidence-discipline、domain-language-discipline、test-first-discipline、design-approval-gate、delivery-discipline、feature-branch-closeout、decision-fog-discipline、git-worktree-discipline、figma-pixel-implement、figma-pixel-verify、runtime-verification-discipline、ai-proxy-discipline、observability-advisory-discipline |
 | perf-optimize-workflow | 工作流 | clarifying-question-discipline、known-issue-research（证据纪律为文内节；迭代循环为运行时环境强依赖） |
@@ -196,6 +198,7 @@ Skill 内容...
 - **薄引用不夹带 changelog / 相对旧版旁白**：宿主工作流同步下游 skill 行为变更时，只保留层名枚举 +「加载并按其标准」；不得复述下游的新权重、新默认深度，或写「相对旧版变严了」「非平凡默认充分」等演进叙事。现行规则只写在权威 skill；宿主 skill 不需要知道历史上该 skill 是什么样的。自查：这句是现行契约，还是相对旧基线的变更说明？
 - **同一规则用不同措辞重复表述是冗余，不是加强**：若「触发时机」已说清「即将执行 X 时启动」，再独立写一段「X 前置检查（强制）：调用 X 前自问是否已做 Y」就是同一件事的重复——换个说法再强调一遍不增加信息量，只降低信噪比
 - **有序列表的书写顺序与执行/产生顺序一致**：输出项、步骤、检查项等有序列表，其书写顺序应与实际执行或产生的先后顺序一致——AI 读列表时按列表顺序理解执行顺序，顺序不一致会产生认知映射开销且容易出错
+- **条件分支按需披露，确定性检查脚本化**：`SKILL.md` 只保留主干步骤与硬门禁（目标 ≤180 行）；条件分支（如异常路径、特定平台/工具分支）下沉到同目录 `BRANCHES.md` 或 `reference.md` 按需读取；机械重复扫描/校验抽为 `scripts/*.mjs` 确定性脚本；仓内前置依赖通过 frontmatter `dependencies:` 由 `scripts/install-skills.mjs` 传递安装，不在 `SKILL.md` 重复写安装指南
 
 ### JSON
 

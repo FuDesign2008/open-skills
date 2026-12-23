@@ -2,6 +2,7 @@
 name: figma-pixel-implement
 version: "1.8.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Implement Figma UI with export-faithful assets, a screen×state inventory, a control measured in its shipping parent, and a durable living spec in the target repo (state/mode/basis, required Assets subsection). With a component workbench (Storybook or similar), also deliver inventory-covering stories and Spec-locking tests. Use when implementing from Figma URLs/nodes or pixel-level restore / 按稿实现; light/dark is in scope when the file has modes or the project has theme switching. Same run measures laid-out frames via figma-pixel-verify until pass; no person between iterations. Triggers — 「像素级还原」「按稿实现」「Figma 对齐实现」「还原 Figma」「figma 保真实现」「暗黑模式还原」「多主题保真实现」 / implement from Figma, pixel restore, dark mode implement, multi-theme fidelity. Do NOT use for code→Figma canvas writes, no-design creative UI, or post-impl alignment checking alone (use figma-pixel-verify)."
 ---
 

@@ -2,6 +2,7 @@
 name: typescript-check
 version: "1.0.0"
 user-invocable: true
+disable-model-invocation: true
 description: TypeScript type-checking workflow. Use this skill whenever the user works with TypeScript and mentions type errors, type checking, or says "类型检查" (type check), "type-check", "tsc", "检查类型" — even if they don't explicitly ask for a "type check" but are encountering compilation or type issues in a TypeScript project.
 dependencies:
   - node-version-discipline

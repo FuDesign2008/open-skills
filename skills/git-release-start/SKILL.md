@@ -2,6 +2,7 @@
 name: git-release-start
 version: "1.1.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Use when a version iteration starts and a release branch must be created — validates the version and branch name as canonical SemVer (rejects leading-zero forms such as 8.3.01), honors repository-local release conventions (version bump, pointer files, related repos), handles inconsistent branch-naming conventions across repos, multi-repo synchronized creation, and ensures local tracking points to origin/release/X.Y.Z rather than the base branch. Works with GitLab, GitHub, and other Git hosting platforms; single-repo or multi-repo. Triggers — 「创建release分支」「开release分支」「开分支」「迭代分支」「版本语义」「release 分支命名」 / create release branch, semver branch name."
 ---
 

@@ -2,6 +2,7 @@
 name: tech-review-doc
 version: "1.1.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Turn a technical design doc into a product/QA-readable technical review markdown (business language + Mermaid). Hard-gates §1 background/goals until the user explicitly approves before writing the file. Triggers — 「技术评审文档」「生成评审文档」「design to review」「tech review doc」「写技术评审」. Do NOT use for marketing articles (article-writer), code PDCA (solve-workflow), or AI de-slop rewriting (humanizer)."
 dependencies:
   - clarifying-question-discipline

@@ -2,6 +2,7 @@
 name: jira-read
 version: "3.2.0"
 user-invocable: true
+disable-model-invocation: true
 description: Read Jira issue data from local cache or API, and download attachments via script (never into context). Triggers when user says "jira-read [JIRA-ID]", 「读取 Jira」「查看 Jira」「下载 Jira」「下载附件」 (read/view/download Jira / download attachments), or needs to fetch Jira issue data. Requires $JIRA_CACHE_DIR (e.g. ~/.cache/jira).
 ---
 

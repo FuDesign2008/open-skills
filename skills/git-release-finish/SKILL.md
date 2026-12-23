@@ -2,6 +2,7 @@
 name: git-release-finish
 version: "2.3.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Use when releasing a Git repository version — tagging, merging release branches into main, resolving conflicts, or syncing changes between release branches. Validates release branch, tag, and package version as canonical SemVer and consistent with each other, honors repository-local release conventions, handles ambiguous tag naming (v-prefix vs plain), unknown main branch (master/main/develop), ff-only merge method (forces cherry-pick strategy), protected-branch rules, cross-release hash-sensitive sync, and MR/PR extra-file cleanup. Single or multi-repo. Triggers — 「发版」「打tag」「发布版本」「版本发布」「release流程」「git-release」「multi-repo release」「release同步到另一个release」「版本语义校验」 / release a version, tag and merge, finish release branch."
 ---
 

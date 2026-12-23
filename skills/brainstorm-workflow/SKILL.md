@@ -2,6 +2,7 @@
 name: brainstorm-workflow
 version: "1.0.1"
 user-invocable: true
+disable-model-invocation: true
 description: "Design-to-plan host: thin wrap of Superpowers brainstorming, then hard handoff to solve-workflow Make a Plan. Use for new features and fuzzy design before coding. Prefer companion: brainstorming (Superpowers); already wired via dependencies. Triggers — 「头脑风暴」「设计头脑风暴」「brainstorm」「brainstorm workflow」「先设计再计划」「头脑风暴工作流」. Do NOT use for bug root-cause PDCA (solve-workflow / opsx-solve-workflow) or when you only need a one-line edit."
 dependencies:
   - brainstorming

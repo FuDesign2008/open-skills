@@ -2,6 +2,7 @@
 name: figma-pixel-verify
 version: "1.11.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Measure laid-out frames of a running UI against a Figma living artifact (inventory + spec + Verify section). Use when checking pixel alignment / 对照 Figma 验收 after implement, including light/dark or hover/variant states (switch theme and state, measure each row). Non-document UIs use a layout-probe; source-constant compare is not a pass. Fix and remeasure in the same run until overall PASS, without asking a person. Critical unmeasured rows fail overall. Report checker must exit 0; a layout probe mounts the shipping parent. An openable channel must cite a saved non-empty screenshot file; layout-probe may say not-openable. Triggers — 「检查像素对齐」「对照 Figma 验收」「设计保真检查」「是否对齐稿面」「figma 保真检查」「暗黑模式验收」「多主题保真检查」 / verify Figma fidelity, pixel check, dark mode fidelity check, multi-theme verify. Do NOT use as the primary implement workflow (use figma-pixel-implement) or for code→Figma."
 ---
 

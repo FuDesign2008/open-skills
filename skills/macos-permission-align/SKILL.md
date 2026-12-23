@@ -2,6 +2,7 @@
 name: macos-permission-align
 version: "1.0.0"
 user-invocable: true
+disable-model-invocation: true
 description: "Align macOS Privacy & Security (TCC) grants from a reference app to a target app: build a reference baseline from Unified Logging new-entry lines, register the target and any nested helper bundles, grant per System Settings panel where the OS allows pre-grant, verify with triple fresh evidence, and document rollback. Use when one app should match another's Accessibility, Screen Recording, Full Disk Access, Input Monitoring, or related grants, or when toggles look on but behavior still fails. Triggers — 「权限对齐」「和某个应用一样的权限」「给应用授权」「TCC 权限」「辅助功能没生效」「屏幕录制没生效」「完全磁盘访问」「应用不在权限列表」 / macOS permission align, TCC audit, grant accessibility, screen recording permission. Do NOT use on Windows or Linux, for direct TCC.db read/write, with SIP disabled, for Astrill/VPN control, or to report granted without fresh log, app, or probe evidence."
 ---
 
