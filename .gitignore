@@ -161,6 +161,8 @@ local-notes/
 # Skill evolution workspaces (training artifacts)
 *-evolution/
 **/evolution/
+# Keep the evolution-review ledger trackable (must sit after **/evolution/).
+!docs/reports/evolution/
 
 # Skill-creator eval workspaces (iteration artifacts + baseline snapshots)
 skills/*-workspace/

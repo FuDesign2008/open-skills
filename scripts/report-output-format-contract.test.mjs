@@ -82,3 +82,8 @@ test("derived report HTML stays out of gitignore rules", () => {
   const gitignore = read(".gitignore");
   assert.doesNotMatch(gitignore, /docs\/reports\/\*\*\/\*\.html/);
 });
+
+test("evolution ledger stays trackable", () => {
+  const gitignore = read(".gitignore");
+  assert.match(gitignore, /^!docs\/reports\/evolution\/$/m);
+});
