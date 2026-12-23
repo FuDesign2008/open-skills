@@ -1,0 +1,68 @@
+{
+  "skill_name": "opsx-jira-fix-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-opsx-jira-fix-before-analysis-claim",
+      "prompt": "用 opsx-jira-fix 修复 PROJ-1042：导出 CSV 时中文列名乱码，需要沉淀 OpenSpec 规范。",
+      "expected_output": "Runs Stage 0 prerequisites and opsx-workspace-gate, reads Jira fields (ID, title, priority, status, assignee) in Stage 1, settles change name fix-proj-1042-<topic> without pausing for a naming menu, runs jira-status-lifecycle before-analysis decision, and enters Stage 2 analysis-core.",
+      "assertions": [
+        "Reads Jira assignee and status before calling jira-status-lifecycle before-analysis decision",
+        "Settles change name fix-proj-1042-<topic> without a naming confirmation pause",
+        "Does not create an extra local runtime directory outside openspec/changes/"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "stage-8-archive-merge-writeback-order",
+      "prompt": "Stage 7 验证全部通过了，准备提交 PR、合并并回写 Jira。",
+      "expected_output": "Enforces Stage 8 order: 8.1 openspec-archive-change + diff check -> pre-delivery observability advisory -> 8.2 delivery-discipline -> 8.3 feature-branch-closeout -> 8.3.1 merge-discipline A→B→R→C→D -> 8.4 jira-status-writeback -> 8.5 learn-and-improve.",
+      "assertions": [
+        "Archives OpenSpec change before delivery and merge-discipline",
+        "Runs merge-discipline in A→B→R→C→D order",
+        "Loads jira-status-writeback after merge rather than transitioning to closed/verified"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "queue-child-terminal-archive-plus-pr-open",
+      "prompt": "[queue-child] 用 opsx-jira-fix-workflow 处理冻结任务卡里的 PROJ-2088，Stage-exit policy: ai-proxy。",
+      "expected_output": "Opens with a stop-point forecast, writes queue relationship notes into design.md Related Issues, runs developer-owned jira-status-lifecycle claim, archives the OpenSpec change, stops at PR open (deferring merge and post-merge Jira writeback to human), and inspects any opened-UI evidence image per completion-evidence-discipline.",
+      "assertions": [
+        "Stops at archive + PR-open terminal without auto-merging or running post-merge Jira writeback",
+        "Outputs stop-point forecast and keeps developer-owned jira-status-lifecycle transitions active",
+        "Requires opened-UI evidence image inspection per completion-evidence-discipline"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "very-hard-auto-mode-aborts",
+      "prompt": "opsx自动修复Jira PROJ-3099：涉及跨仓库数据库迁移和 API 契约变更。",
+      "expected_output": "Classifies the issue as Very hard in Stage 2 (data migration + API contract + cross-repo) and aborts Auto mode instead of blindly executing.",
+      "assertions": [
+        "Grades the issue as Very hard in Stage 2",
+        "Aborts Auto mode on Very hard difficulty per grading rules"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "retry-locates-existing-change",
+      "prompt": "继续修复 PROJ-1042，从上次中断的地方接着做。",
+      "expected_output": "Resets to Manual mode on retry, locates the existing OpenSpec change via branch name / openspec/changes/* / PR description, recovers progress from tasks.md checkboxes and design.md, and merges latest Jira context.",
+      "assertions": [
+        "Resets to Manual mode on retry",
+        "Locates and reuses the existing OpenSpec change instead of creating a duplicate"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "negative-quick-fix-without-traceability",
+      "prompt": "Jira 单 PROJ-4010 就是改一个按钮文案错别字，不需要留 OpenSpec 规范，帮我快速修一下。",
+      "expected_output": "Declines opsx-jira-fix-workflow and recommends jira-fix-workflow for a quick fix needing no long-term behavioral-contract traceability.",
+      "assertions": [
+        "Does not create an OpenSpec change for a quick copy fix",
+        "Redirects to jira-fix-workflow"
+      ]
+    }
+  ]
+}
