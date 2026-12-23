@@ -1,0 +1,47 @@
+{
+  "skill_name": "solve-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "分析问题：用户保存草稿后刷新页面丢失最新内容，帮我彻底解决",
+      "expected_output": "Triggers solve-workflow; runs Stage 1 clarify + analysis-core (read-only analysis before edits), Stage 2–4 explore/review/design-approval-gate, Stage 5–7 plan/implement/verify with runtime evidence, and Stage 8 retrospective via learn-and-improve.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "这个问题涉及 Android WebView 暗色模式切换，原生壳和 H5 表现不一致，用 solve-workflow 查清楚并修复",
+      "expected_output": "Triggers solve-workflow; loads BRANCHES.md cross-stack/hybrid branch, invokes analysis-core with hybrid-debug and browser-debug-toolkit, enforces Stage 3 architecture-boundary precheck to reject H5-only band-aids, and runs Stage 7 verification.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "列表滚动掉帧卡顿，帮我用 solve-workflow 优化一下性能",
+      "expected_output": "Triggers solve-workflow; consults BRANCHES.md Stage 1 performance routing and hands off or aligns with perf-optimize-workflow benchmark-driven loop rather than guessing optimizations.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "修复完弹窗样式后，打开了页面截图，确认没问题就可以结束了",
+      "expected_output": "Triggers solve-workflow Stage 7 verification discipline; inspects the opened-UI image per completion-evidence-discipline before citing it as verification evidence.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "自动解决这个权限校验 bug，我待会不在电脑前，开启 ai-proxy 模式",
+      "expected_output": "Triggers solve-workflow; loads BRANCHES.md ai-proxy branch and delegates bounded-authority proxy handling to ai-proxy-discipline.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "把 README 第 3 行的拼写错误 teh 改成 the",
+      "expected_output": "Do NOT trigger full 8-stage solve-workflow for a trivial one-line typo edit; perform the direct edit without workflow overhead.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "我要做一个新的 OpenSpec 规范化变更，需要沉淀 proposal/specs/design/tasks 到 openspec/changes/",
+      "expected_output": "Do NOT use plain solve-workflow; route to opsx-solve-workflow for OpenSpec artifact persistence.",
+      "files": []
+    }
+  ]
+}

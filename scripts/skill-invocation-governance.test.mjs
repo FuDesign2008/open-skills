@@ -103,3 +103,29 @@ test("grill-me-html static HTML validator passes round-shell and rejects scripts
   assert.ok(issues.some((i) => i.includes("color-scheme: light dark")));
   assert.ok(issues.some((i) => i.includes("design-tree-context")));
 });
+
+test("created and rewritten skills have valid, de-identified skill-creator evals.json", () => {
+  const targetSkills = [
+    "open-skills-router",
+    "git-conflict-resolve",
+    "solve-workflow",
+    "grill-me-html",
+  ];
+  for (const name of targetSkills) {
+    const evalsPath = path.join(skillsDir, name, "evals", "evals.json");
+    assert.equal(fs.existsSync(evalsPath), true, `${evalsPath} must exist`);
+    const raw = fs.readFileSync(evalsPath, "utf8");
+    assert.doesNotMatch(raw, /netease|ynote|YNOTR/i, `${name} evals must be deid-safe`);
+    const parsed = JSON.parse(raw);
+    assert.equal(parsed.skill_name, name);
+    assert.ok(
+      Array.isArray(parsed.evals) && parsed.evals.length >= 5,
+      `${name} must have >= 5 eval cases`
+    );
+    for (const item of parsed.evals) {
+      assert.ok(item.id && item.prompt && item.expected_output);
+    }
+    const skillMd = fs.readFileSync(path.join(skillsDir, name, "SKILL.md"), "utf8");
+    assert.doesNotMatch(skillMd, /AskUserQuestion/, `${name} must stay platform-agnostic`);
+  }
+});
