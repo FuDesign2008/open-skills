@@ -221,6 +221,94 @@ export function missingInstalledSkills(root, names) {
 }
 
 /**
+ * Parse YAML frontmatter `dependencies:` array from a SKILL.md file.
+ * Returns [] when absent or unreadable.
+ * @param {string} skillMdPath
+ * @returns {string[]}
+ */
+export function readSkillDependencies(skillMdPath) {
+  if (!existsSync(skillMdPath)) return []
+  const raw = readFileSync(skillMdPath, 'utf8')
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!m) return []
+  const lines = m[1].split(/\r?\n/)
+  const deps = []
+  let inDeps = false
+  for (const line of lines) {
+    if (/^dependencies:\s*$/.test(line)) {
+      inDeps = true
+      continue
+    }
+    if (inDeps) {
+      const item = line.match(/^\s+-\s+([A-Za-z0-9._-]+)\s*(?:#.*)?$/)
+      if (item) {
+        deps.push(item[1])
+      } else if (/^\S/.test(line)) {
+        break
+      }
+    }
+  }
+  return deps
+}
+
+/**
+ * Resolve transitive frontmatter dependencies for `skillName` within `repoRoot`.
+ * Splits dependencies into `inRepo` (shipped in repoRoot/skills) and `external`
+ * (companion/third-party skills not shipped in this repo).
+ * @param {string} repoRoot
+ * @param {string} skillName
+ * @returns {{ inRepo: string[], external: string[] }}
+ */
+export function resolveTransitiveDependencies(repoRoot, skillName) {
+  const shipped = new Set(repoSkillNames(repoRoot))
+  const inRepo = new Set()
+  const external = new Set()
+  const visited = new Set([skillName])
+  const queue = [skillName]
+
+  while (queue.length > 0) {
+    const cur = queue.shift()
+    const deps = readSkillDependencies(join(repoRoot, 'skills', cur, 'SKILL.md'))
+    for (const dep of deps) {
+      if (visited.has(dep)) continue
+      visited.add(dep)
+      if (shipped.has(dep)) {
+        inRepo.add(dep)
+        queue.push(dep)
+      } else {
+        external.add(dep)
+      }
+    }
+  }
+  return {
+    inRepo: [...inRepo].sort(),
+    external: [...external].sort(),
+  }
+}
+
+/**
+ * Validate installed frontmatter dependencies under `installedRoot` for the
+ * given `skillNames` (defaults to all shipped skills in `repoRoot`).
+ * @param {string} repoRoot
+ * @param {string} installedRoot
+ * @param {string[]} [skillNames]
+ * @returns {{ missingInRepo: Array<{ skill: string, missing: string[] }>, missingExternal: Array<{ skill: string, missing: string[] }> }}
+ */
+export function validateRepoDependencies(repoRoot, installedRoot, skillNames) {
+  const targets = skillNames ?? repoSkillNames(repoRoot)
+  const missingInRepo = []
+  const missingExternal = []
+  for (const name of targets) {
+    const { inRepo, external } = resolveTransitiveDependencies(repoRoot, name)
+    const missIn = missingInstalledSkills(installedRoot, inRepo)
+    const missExt = missingInstalledSkills(installedRoot, external)
+    if (missIn.length > 0) missingInRepo.push({ skill: name, missing: missIn })
+    if (missExt.length > 0) missingExternal.push({ skill: name, missing: missExt })
+  }
+  return { missingInRepo, missingExternal }
+}
+
+/**
  * @param {string[]} argv
  * @param {NodeJS.ProcessEnv} [env]
  */
@@ -465,14 +553,29 @@ function main(argv = process.argv.slice(2)) {
     process.exit(1)
   }
 
+  const isFullInstall = parsed.skill === '*'
+  const repoRoot = resolve(fileURLToPath(import.meta.url), '..', '..')
+
+  // On partial install (--skill <name>), automatically include transitive
+  // in-repo frontmatter dependencies so hosts never land without their deps.
+  let skillsToAdd = [parsed.skill]
+  if (!isFullInstall) {
+    const { inRepo } = resolveTransitiveDependencies(repoRoot, parsed.skill)
+    if (inRepo.length > 0) {
+      skillsToAdd = [parsed.skill, ...inRepo]
+      console.log(
+        `→ resolved ${inRepo.length} in-repo dependency skill(s) for ${parsed.skill}: ${inRepo.join(', ')}`,
+      )
+    }
+  }
+
   const cliArgs = [
     'skills',
     'add',
     parsed.source,
     '-g',
     '--yes',
-    '--skill',
-    parsed.skill,
+    ...skillsToAdd.flatMap((name) => ['--skill', name]),
     '--agent',
     ...parsed.agents,
     ...parsed.rest,
@@ -510,8 +613,6 @@ function main(argv = process.argv.slice(2)) {
     process.exit(1)
   }
 
-  const isFullInstall = parsed.skill === '*'
-  const repoRoot = resolve(fileURLToPath(import.meta.url), '..', '..')
   const primaryRoot = GLOBAL_SKILL_ROOTS[0]
 
   // Full installs must actually land every shipped skill on disk. A partial
@@ -526,6 +627,25 @@ function main(argv = process.argv.slice(2)) {
           '\n  Manifest not updated. Re-run the install (or use --source .).',
       )
       process.exit(1)
+    }
+  } else {
+    const depCheck = validateRepoDependencies(repoRoot, primaryRoot, [parsed.skill])
+    if (depCheck.missingInRepo.length > 0) {
+      console.error(
+        `\n✗ dependency check failed for ${parsed.skill}: missing in-repo dependencies:\n` +
+          depCheck.missingInRepo
+            .map((entry) => `  - ${entry.skill}: ${entry.missing.join(', ')}`)
+            .join('\n'),
+      )
+      process.exit(1)
+    }
+    if (depCheck.missingExternal.length > 0) {
+      console.warn(
+        `\n! external/companion dependencies not found under ${primaryRoot} (install with --with-superpowers / --with-mattpocock if needed):\n` +
+          depCheck.missingExternal
+            .map((entry) => `  - ${entry.skill}: ${entry.missing.join(', ')}`)
+            .join('\n'),
+      )
     }
   }
 

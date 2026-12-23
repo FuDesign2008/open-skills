@@ -1,90 +1,59 @@
 # git-conflict-resolve Reference
 
-> Referenced by SKILL.md's Y.1.5 ("Build-Artifact Short-Circuit"). The full details of the identification checklist and short-circuit rules live here; SKILL.md keeps only the process skeleton.
+Disclosed branch references for [`SKILL.md`](SKILL.md). Load only the section your current conflict hits.
 
-## Build Artifact Identification Checklist
+## 1. Build-Artifact Identification & Short-Circuit (Y.1.5)
 
-A build artifact = a compiled/bundled derived file (machine-generated, carries no source intent, huge content). For each file in the cumulative list, Y.1.5 classifies it against the rules below — **matching any one of them** is enough to classify it as a build artifact.
+Build artifacts are machine-generated derivatives whose authority is always the release branch. Match **any one** rule below to short-circuit without reading three-way content:
 
-### 1. Build-output directory prefixes
+- **Directory prefixes**: `dist/`, `build/`, `out/`, `output/`, `assets/`, `static/` (build output), `resources/<bundle>/`, `release/`, `artifacts/`, `.next/`, `.nuxt/`, `target/`, plus any project-specific artifact paths.
+- **File signatures**: hash chunks `[0-9a-f]{8,}\.(js|css|mjs|map)$`, minified `.min.js` / `.min.css`, `*.map`, binary assets (`.wasm`, fonts, images).
+- **Default to caution**: if a file is ambiguous, route it through Y.2 semantic analysis rather than short-circuiting.
 
-The file path is under one of these directory prefixes:
+Resolution by conflict type:
+- **Content (UU) / Add-Add**: `git checkout --theirs <FILE> && git add <FILE>`
+- **Whole-directory artifact**: `git rm -rfq <DIR> && git checkout origin/<SOURCE> -- <DIR> && git add <DIR>`
+- **Rename + hash chunk** (never read full file):
+  1. Get `OLD_FILE` / `NEW_FILE` from `git diff --name-status --diff-filter=U` (fallback only if metadata is missing: grep `^<<<<<<<` / `^>>>>>>>` marker lines from `git show :2:<FILE>` and `:3:<FILE>`).
+  2. Delete the old chunk (`git rm -f "$OLD_FILE" 2>/dev/null`) so duplicate hashes do not remain, then take the new chunk (`git checkout origin/<SOURCE> -- "$NEW_FILE" && git add "$NEW_FILE"`).
 
-- `dist/`, `build/`, `out/`, `output/`
-- `assets/`, `static/` (when used for build output)
-- Bundled-resource directories: `resources/<bundle>/` (e.g. a desktop/mobile app's packaged-resource directory)
-- Other common artifact roots seen across projects: `release/`, `artifacts/`, `.next/`, `.nuxt/`, `target/` (depending on the project)
+## 2. Mechanical Triage & `diff3` Trap (Y.1.6)
 
-### 2. File signatures
+- **Subset diff**: `diff <(ours_block) <(theirs_block) | grep -c '^>'` — `0` proves `theirs ⊆ ours` (🟢 High confidence, take ours); `>0` escalates.
+- **Symbol-existence (source files)**: confirm theirs' top-level symbols exist in ours with compatible parameter signatures; if base/ours/theirs show two alternative designs for the same feature, treat as design divergence and route through Y.3 confidence tiers.
+- **Heading-key union merge (specs/docs)**: keep all of ours and append theirs' blocks whose headings are absent from ours; merge same-heading entries once.
+- **`diff3` parsing trap**: check for `^\|{7,}` (or `git config merge.conflictStyle`) before parsing conflict blocks. In `diff3`, a block has four sections (`<<<<<<<` ours, `|||||||` base, `=======` separator, `>>>>>>>` theirs); a 3-part parser mistakes `base` for `ours` and falsely declares a superset.
 
-- **Hash chunk**: filename matches `<name>.<8+ hex digits>.js|css|mjs|map` (webpack/vite/rollup content-hash artifacts)
-  - Regex: `[0-9a-f]{8,}\.(js|css|mjs|map)$`
-- **Minified files**: `.min.js`, `.min.css`
-- **Source maps**: `*.map`
-- **Binary assets**: `.wasm`, fonts (`.woff2?`, `.ttf`, `.eot`), images (`.png`, `.jpg`, `.webp`)
+## 3. Structural Types & Confidence Rule Library (Y.3)
 
-### 3. Project-specific directory additions
+Inspect `git status --porcelain` and `git diff --name-status --diff-filter=U` to classify structural type (`UU` content, `UU` with differing filenames = rename, `AA` add/add, `DU`/`UD` delete/modify).
 
-Users may declare project-specific build-artifact directories or file signatures to append to the checklist above. Once declared, files under those paths/signatures are likewise classified as build artifacts.
+| Tier | Structural Type & Scenario | Rule |
+|---|---|---|
+| 🟢 High | `UU`: release updated `version`/`testVersion` | Take release |
+| 🟢 High | `UU`: release deleted or refactored a block, main unchanged vs BASE | Take release |
+| 🟢 High | `UU` / `AA`: build artifact (fallback if Y.1.5 missed) | Take release |
+| 🟢 High | Rename + hash chunk (`[0-9a-f]{8,}\.(js\|css\|map)$`) | Delete old hash + take new from release |
+| 🟡 Medium | `UU`: release deleted/refactored, main has an independent hotfix | Recommend + ask user A/B/C |
+| 🟡 Medium | `UU`: both sides edited imports or disjoint config fields | Merge / list fields + ask user |
+| 🟡 Medium | Rename + source code (non-artifact) | Ask user to confirm rename intent |
+| 🔴 Low | `UU`: substantive business-logic changes on both sides | Three-way view + user decides |
+| 🔴 Low | `AA` (non-artifact) or `DU`/`UD` or unclassified | Three-way view + user decides |
 
-### Default to caution (important)
+## 4. User Confirmation & Review Templates (Y.4 / Y.6)
 
-Files with ambiguous boundaries (neither under a known build directory prefix nor matching a clear artifact signature) **must never be short-circuited** — route them through Y.2's semantic analysis instead.
+**Medium confidence prompt (Y.4)**: state `<FILE>`, main-side change, release-side change, AI recommendation, and offer `A = Accept recommendation / B = Keep main / C = Manual edit`.
 
-Rationale: misclassifying source code as a build artifact and short-circuiting it → takes the release side directly and loses main-side changes, and that cost far outweighs reading one extra file. **When in doubt, read it rather than misjudge it.**
+**Low confidence prompt (Y.4)**: show `BASE`, `main (ours)`, and `release (theirs)` hunks with line ranges, state why neither side is authoritative, and offer `A = Release / B = Main / C = Manual merge`.
 
----
+**Global review checklist (Y.6)**: render one table covering every file in the cumulative list (`File | First Round | Resolution | Confidence | Logic Verification | Needs Extra Review`), highlight any `⚠️`/`❌` or 🔴 Low files below the table, and wait for user `"continue"` before committing.
 
-## Build-Artifact Short-Circuit Resolution Rules (Y.1.5 details)
+## 5. Error Handling
 
-Build artifacts are machine-generated derivatives whose authority is always the release branch. Once the short-circuit matches, **do not read the three-way content and do not perform semantic analysis** — resolve directly by taking the release side, based on the conflict type.
-
-### Content conflict (UU) / Add-Add
-
-```bash
-# Take the release side (theirs)
-git checkout --theirs <FILE> && git add <FILE>
-```
-
-### Whole-directory build artifact
-
-```bash
-git rm -rfq <DIR>
-git checkout origin/<SOURCE> -- <DIR>
-git add <DIR>
-```
-
-### Rename + build-artifact hash (never reads file content)
-
-When the conflict is a rename + hash (the diff3 labels reference different hash filenames), use **git's rename metadata** to get both sides' filenames — never read the file content:
-
-```bash
-# Rename info from the git index (diff3 carries old -> new)
-git diff --name-status --diff-filter=U
-# Output looks like: R100  old-abc123.js  new-def456.js
-
-# Or (git 2.49+): git status --renamed-files
-```
-
-Once you have `OLD_FILE` / `NEW_FILE`:
-
-```bash
-git rm -f "$OLD_FILE" 2>/dev/null            # delete the old hash file, avoiding a leftover duplicate chunk
-git checkout origin/<SOURCE> -- "$NEW_FILE"  # take the new hash file from release
-git add "$NEW_FILE"
-```
-
-**Fallback (when rename metadata is missing)**: fall back to extracting the filename by "reading only the conflict-marker lines" — grep the first few lines from `git show :2:<FILE>` for the `^<<<<<<<` / `>>>>>>>` markers to get the filename, **without reading the full file**. This is a degraded path, used only when rename metadata isn't available.
-
-### Post-resolution verification
-
-Files resolved via the short-circuit **still go through the Y.4.5 instant verification** (a scan for residual conflict markers), to confirm no markers remain after taking the release side.
-
----
-
-## Why Build Artifacts Aren't Read
-
-1. **Token cost**: a single line of a minified/bundled file can run to hundreds of thousands of characters, so `git show :1:/:2:/:3:` can burn through a large number of tokens instantly.
-2. **Semantic analysis is meaningless**: compressed code has no "intent from either side" to weigh, so Y.2's intent analysis doesn't apply to it.
-3. **Extremely error-prone**: merging bundled files easily leaves residual conflict markers or keeps a stale version (real-world case: conflict markers were left inside a minified bundle chunk, and an old hash version was mistakenly kept, requiring a separate follow-up MR to fix it).
-4. **Authority is unambiguous**: a build artifact's authority is always the release branch, with no ambiguity — simply overwrite it.
+| Symptom | Recovery |
+|---|---|
+| `git show :1:/:2:/:3:` empty | Check `git status` (auto-resolved or newly added file without that stage) |
+| `git merge-base` fails | Inspect `git log --oneline --graph -10` and specify base commit manually |
+| `git rebase --continue` hits a new conflict | Return to Y.1, union into cumulative list, continue |
+| `git checkout --theirs/--ours` pathspec error | Stage index state (`git add -A`) or use `git checkout origin/<SOURCE> -- <FILE>` |
+| Logic verification `❌` with no clear fix | Pause, show three-way view, let user decide |

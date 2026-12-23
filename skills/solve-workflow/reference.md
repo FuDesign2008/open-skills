@@ -26,54 +26,9 @@ The stage output MUST close with the **analysis gate output block** (SoT: `analy
 
 ---
 
-## Prerequisite Skill Check — Missing Notice
+## Prerequisite Dependencies
 
-When a skill declared in frontmatter `dependencies` is missing, print the following and abort immediately:
-
-```
-⚠️ solve-workflow is missing a strong dependency and cannot run in full
-
-【Missing skill(s)】
-- [skill-name]: [what it is for]
-
-【Why it's needed】
-solve-workflow strongly depends on the following skills via frontmatter dependencies (missing = abort):
-- `staged-review-flow`: stage 4 review orchestration (full `solution-review` + conditional `code-design-review`)
-- `solution-review` / `code-design-review`: review frameworks invoked by the orchestration skill
-- `analysis-core`: single source of truth for stage 2's methodology (temporary-change gate / instrumentation debug with runtime-evidence-debug as default entry / analysis step skeleton / analysis gate output block / debug-verify loop)
-- `hybrid-debug` / `runtime-evidence-debug` / `browser-debug-toolkit`: debug skills delegated to via `analysis-core` (stage 2 + stage 7)
-- `learn-and-improve`: stage 8 retrospective and knowledge sediment
-- `workflow-mode-lifecycle`: core manual/auto mode lifecycle rules
-- `ai-proxy-discipline`: optional AI-proxy overlay that occupies manual stage exits
-- `clarifying-question-discipline`: hard clarifying-question discipline and investigation-first principle
-- `known-issue-research`: stage 2 research routing / known-issue quick search / industry-wide evaluation
-- `competitive-research`: stage 2 competitive/product behavior research routing
-- `test-suite-ensure`: stage 6 test completion (`mode=advisory`)
-- `test-first-discipline`: stage 6 failing-test-first for behavior changes (distinct from test-suite-ensure)
-- `design-approval-gate`: before stage 6 — no production impl without approval (named auto/hotfix escapes)
-- `delivery-discipline`: stage 8 optional commit + open/update PR/MR (not every run delivers)
-- `observability-advisory-discipline`: optional plan and pre-delivery advisory (silent unless a provider is configured)
-- `feature-branch-closeout`: stage 8 post-verify branch menu (merge delegates to merge-discipline when used)
-- `decision-fog-discipline`: before explore solutions — graduate fog / decision tickets first
-- `git-worktree-discipline`: before stage 6 — worktree gate + optional isolated workspace
-- `domain-language-discipline`: clarify/analyze — project glossary / CONTEXT.md when domain terms matter
-- `completion-evidence-discipline`: verification honesty — fresh current-turn evidence before pass claims
-- `context-budget-discipline`: execution/verify/report phase-boundary context budget and ledger handoff
-- `node-version-discipline`: Node-version alignment before running tests in stage 7
-- `runtime-verification-discipline`: stage 7 environment verification selection (real over simulated)
-- `figma-pixel-implement` / `figma-pixel-verify`: Figma export-faithful implement + measured verify (required installed; invoke when the goal, card, issue, or plan contains `figma.com` or `node-id=`, or the user asks for pixel restore; missing durable spec path or Verify section after a Figma implement blocks the verification stage; spec-gap FAIL re-enters implement)
-
-Without them, stage gates lose their single sources of truth — running anyway would produce unreviewed solutions with unclear root causes, defeating the point of a PDCA workflow.
-
-【Install】
-- Install **each** missing skill by name (preferred):
-  npx skills add FuDesign2008/open-skills -g --skill <name> --yes
-  (repeat once per missing name)
-- Or install every open-skills skill:
-  npx skills add FuDesign2008/open-skills -g --skill '*' --yes
-
-Re-trigger this workflow after installing.
-```
+Strong dependencies live in YAML frontmatter `dependencies:` and are verified/installed by `scripts/install-skills.mjs` (not repeated as a runtime prompt checklist).
 
 ---
 
