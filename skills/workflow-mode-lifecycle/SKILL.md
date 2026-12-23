@@ -2,7 +2,7 @@
 name: workflow-mode-lifecycle
 version: "1.1.0"
 user-invocable: false
-description: "Shared lifecycle contract for manual/auto control-flow plus optional ai-proxy overlay recognition in workflow skills: auto and overlay always revert to manual on completion or interruption; re-entry needs an explicit trigger; implicit continuation never re-activates them; batch orchestrators pass Stage-exit policy explicitly. Overlay maps to auto carrier + policy; charter stays in ai-proxy-discipline. Hosts that omit ai-proxy triggers ignore overlay. Referenced via frontmatter dependencies. Triggers — 「模式生命周期」「切换自动模式」「切换 ai-proxy」 / workflow mode lifecycle. Do NOT use as the proxy charter or as a third control-flow enum."
+description: "Shared lifecycle contract for manual/auto control-flow plus optional ai-proxy overlay in workflows: auto and overlay always revert to manual on completion or interruption; re-entry requires an explicit trigger. Referenced via dependencies. Triggers: 「模式生命周期」「切换自动模式」「切换 ai-proxy」 / workflow mode lifecycle. Do NOT use as the proxy charter (ai-proxy-discipline) or a third control-flow enum."
 ---
 
 # Workflow Mode Lifecycle

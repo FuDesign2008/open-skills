@@ -2,7 +2,7 @@
 name: system-browser-open-discipline
 version: "1.0.0"
 user-invocable: true
-description: "Hard discipline for human-view opens of .md/.html: open via the OS default handler so files land in the system default browser — not IDE Simple Browser or in-editor Markdown preview. Use when presenting generated HTML/Markdown for human acceptance, or when the user asks to open/view those files in a browser. Triggers — 「用浏览器打开」「系统浏览器打开」「打开 markdown」「打开 html」「浏览器查看 md」 / open in browser, system browser open, view markdown in browser. Referenced by goal-driven-queue and goal-driven-workflow via frontmatter dependencies. Do NOT use for Agent self-read/analysis, for editing files in the editor, or as an installer for browser extensions."
+description: "Hard discipline for human-view opens of .md/.html: open via the OS default handler so files land in the system default browser rather than IDE Simple Browser or editor preview. Referenced via dependencies. Triggers: 「用浏览器打开」「系统浏览器打开」「打开 markdown」「打开 html」「浏览器查看 md」 / open in browser, system browser open. Do NOT use for Agent self-read, editing files, or browser extensions."
 ---
 
 # System Browser Open Discipline

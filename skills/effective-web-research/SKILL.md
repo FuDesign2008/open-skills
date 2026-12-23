@@ -2,7 +2,7 @@
 name: effective-web-research
 version: "1.0.0"
 user-invocable: true
-description: "Effective web research discipline for AI agents — route first, then research with rigor. Step 0 triages whether a question needs external web lookup vs is answerable from the internal codebase/docs; when external, default mode auto-applies 4 maxims; on explicit 'strict/deep research' requests it runs a 7-dimension source-credibility evaluation (CRAAP + E-E-A-T) with an auditable report. When the static layer (WebSearch/WebFetch/curl) can't reach content (login-required / JS-rendered / anti-scraping like 小红书·公众号), it escalates to the real browser via the web-access skill (CDP, carries login state). Triggers: 「web 调研」「外部调研」「查资料」「有效调研」「严格调研」「深度调研」「严格查证」「登录态访问」「动态页面」「反爬」「这个库/框架怎么用」「有没有漏洞」「best practice 是什么」 / web research, look up, investigate, strict research, deep research, fact-check, login-state access, dynamic page, anti-scraping. Do NOT use for: searching the local codebase, reading repo files, grepping code."
+description: "Route-first web research discipline: triage internal vs external lookup, auto-apply 4 maxims by default, run 7-dimension credibility audit on strict/deep research, and escalate login/JS/anti-scraping pages via browser CDP. Triggers: 「web 调研」「外部调研」「查资料」「有效调研」「严格调研」「深度调研」「登录态访问」「反爬」 / web research, strict research, fact-check. Do NOT use for local codebase search."
 ---
 
 # effective-web-research

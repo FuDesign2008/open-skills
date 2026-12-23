@@ -2,7 +2,7 @@
 name: node-version-discipline
 version: "1.2.1"
 user-invocable: true
-description: "Node version discipline — before running tsc / eslint / build / test / install in any Node project, align the Node version to the project's declared version (.nvmrc / .node-version / .tool-versions / volta / engines.node) and disclose it in the verification report, preventing false-pass / false-fail when the host default Node mismatches the project-pinned version; when the project declares no Node version at all, ask the user for the version and offer to persist a declaration file so future sessions/CI auto-align. Use this skill whenever the user is about to run a version-sensitive Node command, or mentions Node version mismatch / wrong Node / version conflict. 中文触发词「node 版本对齐」「nvm 对齐」「.nvmrc」「Node 版本纪律」「对齐 Node 版本」「切换 node 版本」「版本不匹配」「初始化 node 版本管理」「为工程增加 node 版本声明」「给工程加 .nvmrc」「无 .nvmrc 时补一个」「工程没有 node 版本管理」, English aliases node version discipline, nvm use, align node version, switch node version, add nvmrc, initialize node version."
+description: "Align Node version to the project's declaration (.nvmrc / .node-version / .tool-versions / volta / engines.node) before running tsc, eslint, build, test, or install, and disclose it in verification reports; offer to add a declaration if missing. Triggers: 「node 版本对齐」「nvm 对齐」「.nvmrc」「Node 版本纪律」「切换 node 版本」「版本不匹配」「给工程加 .nvmrc」 / node version discipline, nvm use, align node version."
 ---
 
 # Node Version Discipline

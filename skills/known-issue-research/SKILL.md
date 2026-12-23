@@ -2,7 +2,7 @@
 name: known-issue-research
 version: "1.2.0"
 user-invocable: false
-description: "External-research routing for confirmed code problems: triage whether the root cause is internal / external / hybrid, run a known-issue quick search before deep root-causing (platform silent failures, nested host runtimes, no code-level suspects), and evaluate industry-wide hard limits. Delegates all WebSearch discipline to effective-web-research. Referenced by PDCA hosts via frontmatter dependencies; load during the technical-analysis stage. Do NOT use for competitor product-behavior, interaction-boundary, or mechanism observation (competitive-research)."
+description: "External-research routing for confirmed code problems: triage internal vs external vs hybrid root cause, run quick known-issue search before deep diving, and evaluate industry-wide limits (delegates web search to effective-web-research). Referenced via dependencies. Triggers: 「已知问题调研」「已知坑调研」「外部问题排查」 / known issue research. Do NOT use for competitor product-behavior observation (competitive-research)."
 dependencies:
   - effective-web-research
 ---

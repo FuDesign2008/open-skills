@@ -2,7 +2,7 @@
 name: git-worktree-discipline
 version: "1.1.1"
 user-invocable: false
-description: "Pre-write (docs or code) git/native worktree isolation with worktree-gate (always|never|ask; unset≡ask): detect reuse (incl. submodule guard), recommend suitability, create (native then ignored .worktrees/), setup+baseline, or decline/lean with 留痕; cleanup via feature-branch-closeout. Prefer companion: using-git-worktrees (Superpowers) when installed. Triggers — 「git worktree」「工作区隔离」「隔离工作区」「执行前隔离」「worktree 门控」 / git worktree discipline. Do NOT use as Superpowers using-git-worktrees alias or for closeout destroy."
+description: "Pre-write git/native worktree isolation governed by worktree-gate (always|never|ask; unset≡ask): detect reuse, recommend suitability, create isolated worktree + baseline, or record decline; cleanup via feature-branch-closeout. Prefer companion: using-git-worktrees. Triggers: 「git worktree」「工作区隔离」「隔离工作区」「执行前隔离」「worktree 门控」 / git worktree discipline. Do NOT use for closeout destroy."
 ---
 
 # Git Worktree Discipline

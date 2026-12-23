@@ -2,7 +2,7 @@
 name: merge-discipline
 version: "1.11.0"
 user-invocable: true
-description: "Hard gate before merging into a protected branch: read-only preflight, ONE batch merge decision sheet for pending human preferences (rebase, coverage, review depth, squash, optional branch delete), then Parts A→B→R→C→D (archive association, rebase, pr-code-review, coverage gate with auto, squash + tip-pin) without re-asking. Do NOT merge while an associated OpenSpec change is active; do NOT skip on a direct \"merge MR\"; do NOT auto-select squash when two strategies exist; mid-flight failures (review fail, coverage below threshold, tip mismatch, stuck conflict, ancestor MISSING) pause separately. Then sync the workspace onto the target branch. Triggers — 「合并 tip」「merge tip」「合并纪律」「合并决策单」「push 后合并」「archive 合入」「合并前门控」「rebase 检查」「冲突预检」「合并前 rebase」「先 archive 再 merge」「合并前 code-review」 / merge discipline, merge decision sheet, archive-before-merge, rebase pre-check, coverage gate."
+description: "Hard gate before merging into a protected branch: read-only preflight, ONE batch decision sheet (rebase, coverage, review depth, squash, branch delete), Parts A→B→R→C→D (archive, rebase, pr-code-review, coverage, squash + tip-pin), and post-merge workspace sync. Triggers: 「合并 tip」「merge tip」「合并纪律」「合并决策单」「先 archive 再 merge」「合并前门控」「合并前 rebase」 / merge discipline, merge decision sheet. Do NOT skip on direct merge MR."
 dependencies:
   - pr-code-review
 ---

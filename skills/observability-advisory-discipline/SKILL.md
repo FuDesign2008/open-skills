@@ -2,7 +2,7 @@
 name: observability-advisory-discipline
 version: "1.0.0"
 user-invocable: true
-description: "Neutral optional observability advisory extension point for workflow hosts: resolve the project preference and a configured provider skill, then ask once whether this repository should enable the advisory and hand off to that provider. Use at a plan-stage exit or a pre-delivery exit, or when the user asks 「要不要打点」「埋点建议」「观测建议」「要不要做观测」 / \"observability advisory\", \"should we add tracking\". Do NOT use for business-specific event design, metric queries, or post-release verification — those belong to the provider skill — and do not use on hosts that expose no plan or pre-delivery call point."
+description: "Optional observability advisory extension point for workflow hosts at plan or pre-delivery exits: resolve project preference and configured provider skill, ask once whether to enable, and hand off. Triggers: 「要不要打点」「埋点建议」「观测建议」「要不要做观测」 / observability advisory, should we add tracking. Do NOT use for event design, metric queries, or post-release verification (provider-owned)."
 ---
 
 # Observability Advisory Discipline

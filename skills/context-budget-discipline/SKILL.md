@@ -2,7 +2,7 @@
 name: context-budget-discipline
 version: "1.0.0"
 user-invocable: false
-description: "Hard context-budget discipline for long-running workflow hosts: evaluate a session reset at every lifecycle phase boundary, compact proactively at ~60-70% of the context window (never only near the hard limit), write an atomic disk ledger before any reset so a fresh session resumes without replaying history, and hold sub-agent returns to ~1-2k summary contracts. Referenced by long-run hosts via frontmatter dependencies. Triggers — 「上下文预算」「上下文瘦身」「会话瘦身」「上下文膨胀」 / context budget, context slimming, session reset discipline, context rot."
+description: "Hard context-budget discipline for long-running hosts: evaluate session resets at phase boundaries, compact proactively at 60–70% context, write an atomic disk ledger before reset, and cap sub-agent returns to ~1–2k summaries. Referenced via dependencies. Triggers: 「上下文预算」「上下文瘦身」「会话瘦身」「上下文膨胀」 / context budget, context slimming, session reset discipline."
 dependencies: []
 ---
 

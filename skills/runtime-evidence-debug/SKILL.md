@@ -2,7 +2,7 @@
 name: runtime-evidence-debug
 version: "1.1.1"
 user-invocable: true
-description: "Default entry of the debug skill family when runtime observation is needed: static analysis stalled, a fix did not work, logs look correct but behavior is wrong, or fix verification needs before/after evidence. Covers escalation decision, targeted instrumentation (not shotgun logging), MRE reproduction, evidence tiers, confidence gating, escape hatches, and fix verification; composes with browser-debug-toolkit / hybrid-debug / channel enablers without demoting them. Prefer companion: systematic-debugging (Superpowers) when installed. Triggers — 「打点调试」「打日志调试」「运行时调试」「运行时验证」「复现验证」「日志分析根因」「根因置信度不足」「静态分析碰壁」「修了还是不行」「日志正常但行为不对」「偶现」「调试默认入口」 / runtime evidence debugging, instrumentation debugging, escalate to runtime, evidence-driven debugging, fix didn't work, intermittent bug."
+description: "Default debug entry when runtime observation is needed (static analysis stalled, fix failed, logs look right but behavior is wrong, or before/after verification needed): targeted instrumentation, MRE, evidence tiers, and fix verification. Prefer companion: systematic-debugging. Triggers: 「打点调试」「打日志调试」「运行时调试」「运行时验证」「复现验证」「日志分析根因」「静态分析碰壁」「修了还是不行」「偶现」 / runtime evidence debugging."
 ---
 
 # Runtime Evidence-Driven Debugging
