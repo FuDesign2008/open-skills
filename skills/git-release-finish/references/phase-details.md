@@ -17,7 +17,7 @@ node "<SKILLS_DIR>/git-conflict-resolve/scripts/check-conflict-markers.mjs" --tr
 
 # Phase 8 (merge-scope files only)
 BASE=$(git merge-base origin/<MAIN_BRANCH> HEAD)
-git diff --name-only "$BASE..HEAD" | xargs -r node "<SKILLS_DIR>/git-conflict-resolve/scripts/check-conflict-markers.mjs"
+git diff --name-only -z "$BASE..HEAD" | xargs -0 -r node "<SKILLS_DIR>/git-conflict-resolve/scripts/check-conflict-markers.mjs" --files
 ```
 
 **Fallback shell commands (if the script is unavailable)**:

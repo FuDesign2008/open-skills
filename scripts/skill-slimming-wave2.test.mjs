@@ -100,3 +100,56 @@ test("Wave 2 slimmed skills each have valid evals/evals.json with >=5 cases", ()
     }
   }
 });
+
+test("git-release-finish check-conflict-markers invocations match script CLI (--tracked and --files)", async () => {
+  const { execFileSync, spawnSync } = await import("node:child_process");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+
+  const phaseDetails = read("skills/git-release-finish/references/phase-details.md");
+  assert.match(phaseDetails, /check-conflict-markers\.mjs"\s+--tracked\b/);
+  assert.match(phaseDetails, /check-conflict-markers\.mjs"\s+--files\b/);
+
+  const scriptPath = fileURLToPath(
+    new URL("../skills/git-conflict-resolve/scripts/check-conflict-markers.mjs", import.meta.url),
+  );
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ccm-wave2-"));
+  try {
+    execFileSync("git", ["init", "-q"], { cwd: tmpDir });
+    fs.writeFileSync(path.join(tmpDir, "clean.md"), "Title\n=======\nBody\n");
+    execFileSync("git", ["add", "clean.md"], { cwd: tmpDir });
+
+    const cleanTracked = spawnSync(process.execPath, [scriptPath, "--tracked"], {
+      cwd: tmpDir,
+      encoding: "utf8",
+    });
+    assert.equal(cleanTracked.status, 0, cleanTracked.stderr);
+
+    const cleanFiles = spawnSync(process.execPath, [scriptPath, "--files", "clean.md"], {
+      cwd: tmpDir,
+      encoding: "utf8",
+    });
+    assert.equal(cleanFiles.status, 0, cleanFiles.stderr);
+
+    fs.writeFileSync(
+      path.join(tmpDir, "bad.txt"),
+      "<<<<<<< HEAD\nours\n=======\ntheirs\n>>>>>>> main\n",
+    );
+    execFileSync("git", ["add", "bad.txt"], { cwd: tmpDir });
+
+    const dirtyTracked = spawnSync(process.execPath, [scriptPath, "--tracked"], {
+      cwd: tmpDir,
+      encoding: "utf8",
+    });
+    assert.equal(dirtyTracked.status, 1);
+
+    const dirtyFiles = spawnSync(process.execPath, [scriptPath, "--files", "bad.txt"], {
+      cwd: tmpDir,
+      encoding: "utf8",
+    });
+    assert.equal(dirtyFiles.status, 1);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

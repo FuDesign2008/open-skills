@@ -9,6 +9,7 @@
  * Usage:
  *   node check-conflict-markers.mjs --files <file1> [file2 ...]
  *   node check-conflict-markers.mjs --staged
+ *   node check-conflict-markers.mjs --tracked
  */
 
 import { execFileSync } from 'node:child_process'
@@ -56,14 +57,23 @@ function getStagedFiles() {
     .filter(Boolean)
 }
 
+function getTrackedFiles() {
+  const out = execFileSync('git', ['ls-files', '-z'], {
+    encoding: 'utf8',
+  })
+  return out.split('\0').filter(Boolean)
+}
+
 function main(argv = process.argv.slice(2)) {
   let files = []
   if (argv[0] === '--staged') {
     files = getStagedFiles()
+  } else if (argv[0] === '--tracked') {
+    files = getTrackedFiles()
   } else if (argv[0] === '--files') {
     files = argv.slice(1).filter(Boolean)
   } else {
-    console.error('Usage: node check-conflict-markers.mjs --staged | --files <file...>')
+    console.error('Usage: node check-conflict-markers.mjs --staged | --tracked | --files <file...>')
     process.exit(2)
   }
 
