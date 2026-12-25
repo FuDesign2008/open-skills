@@ -2,7 +2,7 @@
 name: analysis-core
 version: "1.3.1"
 user-invocable: false
-description: "Shared analysis-stage methodology for PDCA fix workflows: temporary-change permission and rollback gate, red-capable reproduction loop before hypothesis lists (user-pasted evidence excluded), instrumentation-debug with runtime-evidence-debug as default entry, analysis step skeleton (existence → research routing → phenomenon/locate/root-cause/upstream-eval/impact), mandatory analysis gate output block, and debug-verify loop. Parameterizes the post-analysis exit as {next-stage}. Prefer companion: systematic-debugging (Superpowers) when installed. Referenced by PDCA hosts via frontmatter dependencies. Triggers — 「分析阶段核心」「分析核心」「临时改动门控」「红环门控」「打点调试门控」「调试验证闭环」「分析门控」 / analysis stage core, red-capable loop gate, temp-change gate, instrumentation debug gate, analysis gate output block, debug-verify loop."
+description: "Shared analysis-stage methodology for PDCA fix workflows: temp-change rollback gate, red-capable reproduction loop, runtime-evidence-debug escalation, analysis skeleton, and debug-verify loop (parameterized {next-stage}). Prefer companion: systematic-debugging. Referenced via dependencies. Triggers: 「分析阶段核心」「分析核心」「临时改动门控」「红环门控」「打点调试门控」「调试验证闭环」 / analysis stage core, temp-change gate, debug-verify loop."
 dependencies:
   - known-issue-research
   - runtime-evidence-debug

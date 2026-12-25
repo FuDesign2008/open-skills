@@ -1,0 +1,70 @@
+{
+  "skill_name": "git-release-finish",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-single-repo-release",
+      "prompt": "帮我发版 release/2.4.0 到主分支，打 tag 并合并 MR。",
+      "expected_output": "Runs Phase 0 pre-flight marker scan, Phase 1 tag convention analysis, Phase 1.5 SemVer/manifest/repo-convention gate, Phase 2 remote-first tag anchored to origin/release/2.4.0 SHA, Phase 3 main branch evidence, Phase 3.5 environment fingerprint, MR creation, dry-run, mergeability check, Phase 8 unconditional marker gate, Phase 9 merge & verify, and Phase 10 release-2.4.0-report.md.",
+      "assertions": [
+        "Runs unconditional Phases 0, 1.5, 3.5, and 8 without skipping",
+        "Anchors tag to verified remote SHA rather than unverified local HEAD",
+        "Verifies MR mergeability in Phase 5.5 even when git merge-tree reports 0 conflicts"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "leading-zero-semver-rejected-in-phase-1-5",
+      "prompt": "给 release/8.3.01 发版，打 tag 8.3.01 合并到 main。",
+      "expected_output": "Stops in Phase 1.5 because 8.3.01 has a leading zero and is not canonical SemVer; proposes canonical 8.3.1 / release/8.3.1 and waits for user confirmation without tagging or silently rewriting manifests.",
+      "assertions": [
+        "Rejects leading-zero version in Phase 1.5 before Phase 2 tag creation",
+        "Proposes canonical 8.3.1 and waits for user confirmation",
+        "Does not silently rewrite package.json or tag the invalid version"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ff-only-non-fast-forward-routes-to-cherry-pick",
+      "prompt": "GitLab 项目配置了 merge_method=ff，release/3.1.0 和 main 已经分叉，帮我完成发版合并。",
+      "expected_output": "Phase 3.5 detects merge_method=ff plus non-fast-forward divergence and switches to the cherry-pick strategy in references/ff-cherry-pick.md instead of opening a doomed default MR that would 406 at Phase 9.",
+      "assertions": [
+        "Detects ff-only + non-fast-forward in Phase 3.5",
+        "Routes to references/ff-cherry-pick.md instead of waiting for a Phase 9 406",
+        "Still runs unconditional Phase 0, 1.5, and 8 gates"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "multi-repo-isolation-and-serial-conflict-resolution",
+      "prompt": "同时发版 repo-a 和 repo-b 的 release/4.0.0，两个仓库都有冲突需要解决。",
+      "expected_output": "Applies Multi-Repo Discipline M.1 (prefixes every command block with cd <REPO_PATH> && and includes a Repo column in tables), M.2 (propagates discovered env limits across repos), and M.3 (runs Phase 6 conflict resolution strictly serially via git-conflict-resolve).",
+      "assertions": [
+        "Prefixes every command block with explicit cd <REPO_PATH> && (M.1)",
+        "Propagates environment-limit findings across not-yet-merged repos (M.2)",
+        "Runs Phase 6 conflict resolution serially rather than in parallel (M.3)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "phase-0-pair-first-false-positive-handling",
+      "prompt": "Phase 0 扫描命中了 LICENSE 文件里的 ======= 行，但文件里没有 <<<<<<< 或 >>>>>>>，要中断发版吗？",
+      "expected_output": "Applies the pair-first verdict: pure '=' lines without opening/closing conflict markers are false positives, records the false positive in scan output, and proceeds to Phase 1.",
+      "assertions": [
+        "Applies pair-first verdict distinguishing pure '=' lines from true residue",
+        "Does not abort release on a pure '=' false positive",
+        "Still runs L4b historical merge-commit pickaxe check"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "negative-release-start-out-of-scope",
+      "prompt": "新迭代开始了，帮我从 main 拉一个 release/5.0.0 分支。",
+      "expected_output": "Declines git-release-finish and points to git-release-start for starting a new release branch.",
+      "assertions": [
+        "Does not run git-release-finish for starting a release branch",
+        "Directs user to git-release-start"
+      ]
+    }
+  ]
+}

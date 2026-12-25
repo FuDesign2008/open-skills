@@ -2,7 +2,7 @@
 name: intake-interview-discipline
 version: "0.5.0"
 user-invocable: false
-description: "Deep intake discipline for unattended long-run hosts: interview with interactive-workflow depth while the human is present (destination → fog tickets → one-per-turn resolution → approach comparison), freeze the chosen approach plus open assumptions into the run contract with a bounded pre-launch self-review, self-answer mid-run decisions with recorded assumptions (clean stop + ticket report when the frozen approach is falsified — never a silent pivot), and roll the decision/assumption ledger into human acceptance. Referenced by goal-driven hosts via frontmatter dependencies. Triggers — 「深谈入库」「入库深谈」「前置深谈」「无人值守深谈」「决策冻结」「冻结方向」「自答留痕」「票台账」「方向证伪」 / deep intake interview, freeze the approach, runtime self-answer ledger, falsified-approach clean stop. Do NOT use as a name alias for clarifying-question-discipline or decision-fog-discipline, or for interactive attended workflows (solve-workflow owns those pauses)."
+description: "Deep intake discipline for unattended long-run hosts: interactive-depth interview while human is present, freeze chosen approach + open assumptions into the run contract, self-answer mid-run decisions with ledgered assumptions, and stop cleanly if falsified. Referenced via dependencies. Triggers: 「深谈入库」「前置深谈」「无人值守深谈」「决策冻结」「自答留痕」「方向证伪」 / deep intake interview, freeze approach. Do NOT use for attended solve-workflow."
 dependencies:
   - clarifying-question-discipline
   - decision-fog-discipline

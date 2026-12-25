@@ -2,7 +2,7 @@
 name: clarifying-question-discipline
 version: "1.3.2"
 user-invocable: false
-description: "Hard discipline for clarifying with the user: one question per turn until shared understanding; walk the decision tree by dependencies; recommend an answer; look up facts, ask only decisions; explore context before asking; do not act until the user confirms clarity (or skips). Prefer companion: brainstorming (Superpowers) one-question habit when installed. Referenced by PDCA and perf hosts via frontmatter dependencies. Triggers — 「一次一问」「多轮问清」「澄清提问纪律」「推荐答案提问」「决策树追问」 / clarifying question discipline, decision-tree grilling."
+description: "Hard discipline for clarifying with the user: one question per turn, walk decision tree by dependencies, recommend an answer, look up facts before asking, and wait for clarity confirmation. Prefer companion: brainstorming. Referenced via dependencies. Triggers: 「一次一问」「多轮问清」「澄清提问纪律」「推荐答案提问」「决策树追问」 / clarifying question discipline, decision-tree grilling."
 ---
 
 # Clarifying Question Discipline

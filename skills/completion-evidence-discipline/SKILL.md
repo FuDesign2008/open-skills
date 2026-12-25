@@ -2,7 +2,7 @@
 name: completion-evidence-discipline
 version: "1.2.0"
 user-invocable: false
-description: "Thin host for completion claims: hard-depends on Superpowers verification-before-completion for evidence-before-claims; keeps opened-UI screenshot inspection, Executed/Pending honesty, orthogonality vs runtime-verification-discipline, and Chinese triggers. Referenced by PDCA verification stages. Triggers — 「完成须有证据」「验证证据纪律」「宣称完成前验证」「completion evidence」 / completion evidence discipline, fresh verification evidence. An opened-UI pass claim cites a non-empty image saved this turn. Do NOT use as a standalone product workflow; Do NOT vendor the companion."
+description: "Thin host for completion claims: hard-depends on Superpowers verification-before-completion for fresh evidence before claims, plus opened-UI screenshot inspection and Executed/Pending honesty. Referenced by PDCA verify stages. Triggers: 「完成须有证据」「验证证据纪律」「宣称完成前验证」 / completion evidence discipline, fresh verification evidence. Do NOT use as a standalone workflow."
 dependencies:
   - verification-before-completion
 ---

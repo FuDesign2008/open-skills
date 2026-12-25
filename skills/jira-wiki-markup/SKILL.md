@@ -2,7 +2,7 @@
 name: jira-wiki-markup
 version: "1.4.0"
 user-invocable: true
-description: "Compose Jira wiki-rendered fields (especially comments) in Jira Wiki markup. Use whenever writing jira_add_comment body, a wiki description, or a repair report that will be posted to Jira. Triggers — Markup: 「Jira 语法」「Jira Wiki」「wiki markup」「jira comment markup」「写 Jira 评论」「Jira 评论格式」; Writeback: 「回写 Jira」「回写工单」「回写结论」「更新 Jira 评论」「jira comment writeback」. Do NOT use for reading issues, status transitions, GitHub/PR Markdown, or Jira Cloud ADF. Referenced by Jira comment writers via frontmatter dependencies."
+description: "Compose Jira wiki-rendered fields (especially jira_add_comment bodies and repair reports) in Jira Wiki markup. Referenced by Jira writers via dependencies. Triggers: 「Jira 语法」「Jira Wiki」「wiki markup」「写 Jira 评论」「Jira 评论格式」「回写 Jira」「回写工单」「更新 Jira 评论」 / jira comment markup, jira comment writeback. Do NOT use for reading issues, transitions, GitHub Markdown, or Jira Cloud ADF."
 ---
 
 # Jira Wiki Markup

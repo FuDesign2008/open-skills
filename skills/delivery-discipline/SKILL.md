@@ -2,7 +2,7 @@
 name: delivery-discipline
 version: "1.0.1"
 user-invocable: true
-description: "Optional code-delivery discipline: decide whether this run needs commit + PR/MR, then commit/push via git-commit and create or update the PR/MR. Use after verification (and OpenSpec archive when the host requires it) and before feature-branch-closeout. Prefer companion: finishing-a-development-branch (Superpowers) when installed. Do NOT use for protected-branch merge (merge-discipline) or release→main shipping (git-release-finish). Triggers — 「提交并开PR」「提交并开MR」「代码交付」「开PR」「开MR」「delivery-discipline」 / deliver code, commit and open PR, open merge request."
+description: "Optional code-delivery discipline: decide whether a run needs commit + PR/MR, then commit/push via git-commit and open or update the PR/MR after verification. Prefer companion: finishing-a-development-branch. Triggers: 「提交并开PR」「提交并开MR」「代码交付」「开PR」「开MR」 / deliver code, commit and open PR. Do NOT use for protected-branch merge (merge-discipline) or release shipping (git-release-finish)."
 dependencies:
   - git-commit
 ---

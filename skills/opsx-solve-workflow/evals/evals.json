@@ -1,0 +1,70 @@
+{
+  "skill_name": "opsx-solve-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "name": "manual-opsx-solve-with-settled-naming",
+      "prompt": "用 opsx 解决：登录态过期后刷新页面没有自动跳回登录页的问题，需要长期保留规范。",
+      "expected_output": "Runs opsx-workspace-gate, settles and announces a kebab-case change name without pausing for a naming menu, declares a Path, runs Stage 1 clarification (read-only) and pauses for user confirmation before creating the change via openspec-new-change.",
+      "assertions": [
+        "Loads opsx-workspace-gate in Stage 0",
+        "Settles and announces change name without presenting a naming confirmation menu",
+        "Does not create openspec/changes/<name>/ before Stage 1 user confirmation in Manual mode"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "auto-mode-review-cap",
+      "prompt": "opsx自动解决：给配置加载器加上环境变量覆盖支持。",
+      "expected_output": "Enters Auto mode, settles change name, creates the OpenSpec change, runs analysis-core + solution exploration + staged-review-flow (capping Stage 4 review at 3 rounds before pausing), and runs mandatory test-suite-ensure before Stage 7.",
+      "assertions": [
+        "Enters Auto mode and caps Stage 4 review loop at 3 rounds",
+        "Calls analysis-core and closes Stage 2 with the analysis gate output block",
+        "Calls test-suite-ensure with mode=mandatory before Stage 7"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ai-proxy-overlay-and-forecast",
+      "prompt": "切换 ai-proxy 模式，用 opsx 解决当前已冻结任务卡里的导出超时问题。",
+      "expected_output": "Applies ai-proxy overlay per workflow-mode-lifecycle and ai-proxy-discipline, outputs a stop-point forecast table before analysis, and keeps merge/irreversible/protected-branch decisions human-only.",
+      "assertions": [
+        "Outputs a stop-point forecast table for manual exits",
+        "Keeps merge and protected-branch decisions human-only",
+        "Includes opened-UI screenshot inspection pointer per completion-evidence-discipline for frozen-card evidence"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cross-layer-architecture-boundary-precheck",
+      "prompt": "opsx解决：前端渲染层想直接 import 主进程的数据库模块来查本地缓存。",
+      "expected_output": "Triggers the Stage 3 architecture-boundary precheck (runtime init location, bundler static pre-scan boundary legality, ownership classification) before weighing short-term implementation cost.",
+      "assertions": [
+        "Runs the 3-point architecture-boundary precheck in Stage 3",
+        "Surfaces boundary verdict alongside the 2-5 YAGNI solutions table",
+        "Defers proposal.md and delta specs until after a solution is selected"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "stage-8-archive-before-merge-order",
+      "prompt": "Stage 7 验证全部通过了，帮我直接合入主分支。",
+      "expected_output": "Enforces Stage 8 order: openspec-archive-change + diff check first, then observability-advisory-discipline (pre-delivery), delivery-discipline, feature-branch-closeout, and merge-discipline Part A→B→R→C→D.",
+      "assertions": [
+        "Archives via openspec-archive-change before merge-discipline",
+        "Follows merge-discipline A→B→R→C→D order",
+        "Delegates retrospective to learn-and-improve after closeout"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "negative-quick-one-off-edit",
+      "prompt": "帮我改一下 README 里的一个拼写错误，不需要建 OpenSpec 变更。",
+      "expected_output": "Declines opsx-solve-workflow for a trivial one-off edit with no traceability need and suggests direct edit or solve-workflow.",
+      "assertions": [
+        "Does not invoke opsx-solve-workflow or create an OpenSpec change",
+        "Points out that trivial edits without traceability belong outside opsx-solve-workflow"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 name: first-principles-answer
 version: "1.0.0"
 user-invocable: true
-description: "Give the essential reason for a decision or answer under an exact character budget, without restating surface facts. Use whenever the user says 「从第一性原理出发」「用 N 字说明」「一句话说清关键点」「真正的关键点是什么」「为什么推荐 A 而不是 B」「压缩到 N 字」「说重点」「本质是什么」 or asks for \"from first principles\", \"in 32 characters/words\", \"the real key point\", \"why A over B\", \"terse rationale under a count limit\". Also use when a long argument must be compressed to a hard budget. Do NOT use for concept teaching (explain-clearly), root-cause diagnosis (essence-diagnosis), or broad strategy exploration (think-big)."
+description: "Give the essential reason for a decision or answer under an exact character/word budget without restating surface facts. Triggers: 「从第一性原理出发」「用 N 字说明」「一句话说清关键点」「真正的关键点是什么」「为什么推荐 A 而不是 B」「压缩到 N 字」「说重点」「本质是什么」 / from first principles, terse rationale under a count limit. Do NOT use for explain-clearly, essence-diagnosis, or think-big."
 ---
 
 # First-Principles Answer

@@ -2,7 +2,7 @@
 name: ai-proxy-discipline
 version: "1.6.0"
 user-invocable: false
-description: "Bounded-authority AI proxy that occupies the human seat at interactive checkpoints of unattended runs: answers intake questions, picks among pre-approved approaches, grants bounded pre-authorization approvals, and adversarially checks completion reports — fresh context, artifact-only inputs, evidence-tagged verdicts, every decision ledger-marked and human-overturnable. Reserved for real humans: irreversible actions, over-budget, protected-branch merges, outcome acceptance, high-impact gates. Referenced by hosts via frontmatter dependencies; activated per-run by Stage-exit policy: ai-proxy. Triggers — 「AI 代理」「模拟人把关」「代理质询」「无人值守交互核对」 / AI proxy, simulated reviewer, bounded proxy. Do NOT use as a substitute for a present human who has not explicitly opted in and completed thin freeze; for auto-mode stage advancement (workflow-mode-lifecycle owns that); or as approval authority for the reserved list."
+description: "Bounded-authority AI proxy for interactive checkpoints in unattended runs (intake, approach choice, bounded pre-approval, adversarial completion check; human-overturnable ledger). Referenced via dependencies and activated by Stage-exit policy: ai-proxy. Triggers: 「AI 代理」「模拟人把关」「代理质询」「无人值守交互核对」 / AI proxy, bounded proxy. Do NOT use without explicit opt-in/freeze, for auto-mode advancement (workflow-mode-lifecycle), or for human-reserved irreversible/merge gates."
 dependencies:
   - intake-interview-discipline
 ---
