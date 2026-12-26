@@ -19,10 +19,10 @@ The skill SHALL establish a reproduction or an equally precise static causal tra
 
 ### Requirement: Bounded hypothesis recovery
 
-The skill SHALL change hypothesis direction after two failed causal attempts and stop edit cycles for reassessment or rollback after three cumulative failed fix cycles.
+The skill SHALL change hypothesis direction after two failed fix cycles on the same hypothesis and stop edit cycles for reassessment or rollback after three cumulative failed fix cycles.
 
 #### Scenario: Fixes fail repeatedly
-- **WHEN** two causal hypotheses fail verification or three fix attempts fail cumulatively
+- **WHEN** two fix attempts on the same hypothesis fail verification or three cumulative fix cycles fail
 - **THEN** the workflow explicitly triggers the corresponding hypothesis change or stop-and-reassess gate rather than trying another guess
 
 ### Requirement: Minimal non-masking repair and verification
