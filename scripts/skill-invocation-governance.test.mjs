@@ -110,6 +110,8 @@ test("created and rewritten skills have valid, de-identified skill-creator evals
     "git-conflict-resolve",
     "solve-workflow",
     "grill-me-html",
+    "debug-workflow",
+    "distill-session",
   ];
   for (const name of targetSkills) {
     const evalsPath = path.join(skillsDir, name, "evals", "evals.json");

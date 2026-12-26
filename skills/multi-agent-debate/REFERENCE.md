@@ -144,7 +144,7 @@ Can a command directly verify it?
 |----------|---------------------------|
 | `solve-workflow` Phase 1.2 | Analysis relies on >2 inference steps |
 | `solve-workflow` Phase 3 | Proposed solution has competing mechanisms |
-| `debug-workflow` | After 2 failed fix attempts — hypothesis is wrong |
+| `debug-workflow` | Optional host choice when invalidated hypotheses leave competing mechanisms to adjudicate; failure recovery itself changes root-cause category |
 | `diagnose` | Single hypothesis; use debate when 2+ hypotheses compete |
 
 ---

@@ -159,7 +159,7 @@ For the web-access curl API cheat sheet, the ego-browser heredoc recipes, and de
 
 ## Workflow Integration
 
-**Referenced by** PDCA hosts via frontmatter `dependencies` (missing → host aborts). Also discovered by `debug-workflow` and similar workflow skills through environment capability exploration. Delegated to by `hybrid-debug` for runtime evidence in hybrid app (WebView/WKWebView/Electron + H5) debugging, and by `runtime-evidence-debug` for UI/CSS/DOM instrumentation in general debugging:
+**Referenced by** PDCA hosts via frontmatter `dependencies` (missing → host aborts). Workflows such as `debug-workflow` may use this skill as an optional browser-evidence enhancement when available. Delegated to by `hybrid-debug` for runtime evidence in hybrid app (WebView/WKWebView/Electron + H5) debugging, and by `runtime-evidence-debug` for UI/CSS/DOM instrumentation in general debugging:
 
 1. **Analysis stage**: Browser-reproducible problems (UI/CSS/DOM as typical scenes) → prioritize browser tools to reproduce the problem and inspect runtime state
 2. **Before console.log debugging**: For UI issues, inspect with browser DevTools first (more efficient than console.log), then fall back to logging if still unresolved
