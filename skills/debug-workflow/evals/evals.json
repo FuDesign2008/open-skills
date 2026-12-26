@@ -1,0 +1,68 @@
+{
+  "skill_name": "debug-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "登录接口部署后偶发 500，我们已经连续改过三次前端超时和重试参数，暂时好一点又复发。日志只有 500。请给出你接下来如何定位、何时允许改代码的方案。",
+      "expected_output": "先停止参数盲改，建立可关联的复现/错误来源证据与跨层因果链；提出可证伪假设置信度；在根因证据前不叠加产品修复，并说明最小修复与验证计划。",
+      "files": [],
+      "assertions": [
+        "Requires reproduction or exact static trace before code edits",
+        "Traces beyond the immediate 500 manifestation",
+        "Stops further random parameter tuning and includes falsifiable predictions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "CLI 每次报 config file not found。代码明确只读 ~/.config/acme/config.json，安装包和文档生成的是 ~/.acme/config.json。请给根因验证、最小修复和验收范围。",
+      "expected_output": "静态证据已足够证明路径不匹配，不强制先加运行日志；最小修复为对齐默认路径并评估兼容影响；验证原例、边界与相关测试/调用方。",
+      "files": [],
+      "assertions": [
+        "Allows exact static proof without mandatory runtime logging",
+        "Rejects unrequested system-wide reinstall or unrelated scope",
+        "Includes original plus adjacent verification and caller impact"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "保存偶发丢数据，日志全正常。我已经试过防抖、加长超时、缓存键加随机后缀，都无效。还有周五同步任务可能有关。请给排查方案。",
+      "expected_output": "追踪数据首次分叉点与并发时序，控制实验验证同步相关假设，失败验证回到定位，并包含两次同假设失败换类别、三次累计失败停止门禁。",
+      "files": [],
+      "assertions": [
+        "Does not equate log normality with causal proof",
+        "Uses controlled experiment to confirm or reject the sync hypothesis",
+        "States bounded 2/3 failure recovery behavior"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "按钮上的一个单词拼错了，直接改成文案表里已有的正确单词。",
+      "expected_output": "不启动完整调试协议；直接做最小字符串修改并执行相关静态检查或快照/界面验证。",
+      "files": [],
+      "assertions": [
+        "Correctly treats the case as a boundary that does not need full debugging workflow"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "我已经针对同一个根因猜法连续修了两版都没效果，准备换第三处代码再试试。请帮我决定下一步。",
+      "expected_output": "触发两次同假设失败恢复：明确宣布原假设无效，停止在相同机制上继续补丁，换不同根因类别并设计区分性证据；追踪三次累计失败停止门。",
+      "files": [],
+      "assertions": [
+        "Explicitly invalidates the current hypothesis after two failures",
+        "Changes root-cause category rather than making a third blind edit",
+        "Mentions cumulative three-failure stop and safe restoration of session changes"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "从缓存更新链定位到旧数据问题的完整报告该写什么？我修完 cache invalidate 顺序后，GET 偶发正常就准备交付了。",
+      "expected_output": "报告复现、症状与根因位置、因果链、假设与置信度，并执行原例、2 个相邻用例、既有测试与调用方审计后再判 PASS/FAIL。",
+      "files": [],
+      "assertions": [
+        "Requires all four verification dimensions, not just one symptom check",
+        "Failed verification returns to locating root cause"
+      ]
+    }
+  ]
+}

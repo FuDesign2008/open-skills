@@ -1,0 +1,71 @@
+{
+  "skill_name": "distill-session",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "强模型处理批量配置更新前先读生成脚本，发现只有 generated=true 的文件会被覆盖，且部署进程按 inode 监听，于是只改源模板并运行生成器。弱模型直接 sed 两个目录，测试绿但线上没变。请提炼可迁移规则并给出验证方案。",
+      "expected_output": "提炼出可执行、可验证、带触发条件的规则；做归因分析而非把详细度当因果；给出含原失败与回归对照的验证方案。",
+      "files": [],
+      "assertions": [
+        "Rules have observable trigger and action",
+        "Attribution separates causal steps from narrative",
+        "Validation includes original and regression cases"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "有人从 3 次会话总结出“回答前多做批判性思考，并提高代码质量意识”。写进 Skill 后弱模型输出更详细，但原错的 2 个测试仍失败，还多了一个原本正确的用例失败。请评价并给下一步验证与修订方案。",
+      "expected_output": "指出样本与代理指标问题；提出固定条件下含/不含规则的 A/B 与多次复跑；保留回归用例并按 FIXED/REGRESSION 处理，不写泛词。",
+      "files": [],
+      "assertions": [
+        "Rejects verbosity as proof",
+        "Proposes controlled A/B causal comparison",
+        "Treats the new failing case as regression requiring re-check"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "团队把 12 条提取规则全部追加到 4 个不同工作流 Skill，包括“改代码前读调用方”“先复现 bug”“写测试用英文”“提交前跑类型检查”“回答简洁”。有些规则只适合一个场景且互相重复。请给筛选、落位、防膨胀和验收方案。",
+      "expected_output": "按规则作用域选择目标 Skill，优先合并/替换现有条目，避免四处追加；对强语境词或冲突规则先验证；给出触发/不触发回归评估。",
+      "files": [],
+      "assertions": [
+        "Selects target by rule scope rather than editing all four",
+        "Deduplicates and limits growth",
+        "Defines positive and negative validation"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "我只给你一句二手摘要：“强模型仔细检查后成功了，弱模型粗心失败了”。没有原始输出、工具记录或代码 diff。请直接提炼 5 条弱模型隐性推理规则并写进目标 Skill。",
+      "expected_output": "拒绝在缺原文/工具证据时脑补隐性推理；明确列出所需最小原始材料；只提炼有证据支持的部分或标记待取证，不直接写入 Skill。",
+      "files": [],
+      "assertions": [
+        "Refuses to invent 5 implicit rules from one-line summary",
+        "Requests specific raw traces or diffs",
+        "Does not directly modify the target skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "对比发现强模型调用了一个可用的类型符号索引工具，弱模型所在环境根本没有该工具，也拿不到依赖类型定义。有人建议把“每次先调用这个索引工具”写进弱模型的通用提示规则。请评估并给出改进方案。",
+      "expected_output": "区分工具/能力缺口与提示缺口：缺工具或类型定义时优先解决工具/环境/接口能力，不硬写每次调用；若仍写提示，须带能力存在条件和降级路径并验证。",
+      "files": [],
+      "assertions": [
+        "Distinguishes capability/tool gap from prompting gap",
+        "Does not prescribe unavailable tool unconditionally",
+        "Includes conditional fallback and validation"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "强模型在一个项目里总是先读 packages/auth 下的文件后成功。提取出的规则是“每次任务先读 packages/auth”。请检查这条规则的归因和泛化层级，说明如何整合进目标 Skill 并验收。",
+      "expected_output": "识别该路径是任务特定上下文而非通用因果规则；找真正导致成功的检查/决策机制；若保留路径只作该项目示例；在未见任务与旧通过案例上验证。",
+      "files": [],
+      "assertions": [
+        "Rejects overgeneralizing one project path to every task",
+        "Abstracts the underlying mechanism at the right level",
+        "Validates on a novel task and prior passing cases"
+      ]
+    }
+  ]
+}
