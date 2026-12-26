@@ -36,11 +36,11 @@ For each candidate behavior, answer:
 - **Capability or prompt gap:** Does success require a tool, environment permission, or information the weaker model lacks? Tool/capability gaps call for environment or tooling changes; prompt rules must not demand unavailable tools unconditionally. Conditional rules need a native fallback.
 - **Scope level:** Classify the rule as a task-specific fact, a repository/context strategy, or a general method. Keep narrow facts in examples or repo guidance; generalize only to the level supported by evidence.
 
-Output four fields: root cause, minimum rule, contributing factors, and non-essential steps to omit.
+Output six fields: root cause, minimum rule, contributing factors, non-essential steps to omit, capability-vs-prompt gap, and scope level.
 
 ## 4. Form Testable Rules
 
-Every rule must have all five properties: one concrete action, third-party verifiability, an observable trigger, minimal wording, and causal link to the attributed failure. Write a compact card: `Trigger / Action / Because / Test`.
+Every rule must have all five properties: one concrete action, third-party verifiability, an observable trigger, minimal wording, and causal link to the attributed failure. Write a compact card: `Trigger / Action / Because / Test / Scope`.
 
 Validate candidates before integration with a controlled comparison: hold model, context, tools, and evaluation method fixed, vary only the rule, and run repeated trials. Measure target failure cases and previously passing regression cases. Detailed or longer prose is not evidence.
 

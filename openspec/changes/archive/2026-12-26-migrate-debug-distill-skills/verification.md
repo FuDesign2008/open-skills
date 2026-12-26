@@ -18,6 +18,13 @@ Node version: `.nvmrc` = 22; runtime `v22.24.0`.
 - `node scripts/gen-skill-docs.mjs`: wrote 78 skills; rerun hash unchanged (`index-stable: yes`).
 - `openspec validate migrate-debug-distill-skills`: valid, exit 0.
 
+## Post-Review Round 1 Follow-up
+
+- Fixed a review-found contradiction: `debug-workflow` Phase 3 now requires the discriminating check to confirm a MEDIUM mechanism before production editing; MEDIUM alone no longer permits a production edit.
+- Removed the duplicate `Gate Traceability` summary table from `debug-workflow/reference.md` (also eliminating its ambiguous counter wording).
+- Aligned `distill-session` Attribution output and rule-card fields with `Scope` and `capability-vs-prompt gap`.
+- `openspec validate --strict --all`: exit 1 due to pre-existing warnings in unrelated specs/changes. Both new main specs appear as `✓ spec/debug-workflow` and `✓ spec/distill-session`; targeted commands `openspec validate debug-workflow --type spec --strict` and `openspec validate distill-session --type spec --strict` both exit 0.
+
 ## Scope Notes
 
-Phase A stops before OpenSpec archive, git push, PR creation, merge, or global Skill replacement. Both new skill directories were checked to contain zero occurrences of `learn-from-claude`, `task-router`, `coding-workflow`, `AskUserQuestion`, and internal denylist terms.
+Phase A implementation and OpenSpec artifacts were verified before archive. Later review and delivery steps are recorded in the pull request. Both new skill directories were checked to contain zero occurrences of `learn-from-claude`, `task-router`, `coding-workflow`, `AskUserQuestion`, and internal denylist terms.

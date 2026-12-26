@@ -43,7 +43,7 @@ Write a falsifiable mechanism, the supporting evidence, and a prediction that di
 - **MEDIUM**: mechanism plausible, one chain link unverified.
 - **LOW**: candidate direction only.
 
-Prefer HIGH before a production edit. Use MEDIUM only when further tracing is impractical, pair it with the discriminating check that will confirm or reject it, and keep the edit reversible. When LOW, return to location or gather targeted evidence.
+Before a production edit, verify the mechanism with evidence and reach HIGH confidence. Use MEDIUM hypotheses for diagnosis only: run the stated discriminating check first, and edit production code only after it confirms the mechanism and its key chain links. Otherwise continue tracing. When LOW, return to location or gather targeted evidence.
 
 ## 4. Fix
 

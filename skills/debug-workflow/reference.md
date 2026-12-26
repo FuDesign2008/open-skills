@@ -53,14 +53,3 @@ A profile update returns 200 with the new data, yet refreshing sometimes shows o
 Static trace finds this chain: the handler writes through a deferred transaction, invalidates cache before commit, and a periodic `refreshCache` job reads uncommitted old database state and repopulates the cache before commit. The next refresh serves that stale cache entry. This explains both the intermittent loss and the correct immediate response.
 
 A minimal fix moves cache invalidation to the transaction's after-commit hook. Verification runs 50 rapid updates, checks concurrent sessions and restart recovery, and runs the existing cache and profile tests. Adding a catch-ignore around the refresh job or disabling caching would hide symptoms instead of repairing the causal mechanism.
-
-## Gate Traceability
-
-| Gate | Verification focus |
-|---|---|
-| Reproduce or exact static trace | Evidence exists before causal editing |
-| Symptom-to-intent trace | Origin is separated from manifestation |
-| Falsifiable hypothesis + confidence | Predictions distinguish alternatives |
-| Minimal non-masking fix | Cause changes, unrelated scope stays stable |
-| 1 original + 2 adjacent + tests + callers | Mechanism is verified, not symptom suppression |
-| 2 hypothesis invalidations / 3 stop | No open-ended guess loops |
