@@ -71,10 +71,19 @@
       border-radius: 0.25rem;
       margin: 0.75rem 0;
     }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
     .muted { color: var(--muted); }
   </style>
 </head>
 <body>
+  <!--
+    External reference convention: render issue keys, MR tokens, and external doc URLs as
+    <a href="https://jira.example.com/browse/ABC-123" target="_blank" rel="noopener noreferrer">ABC-123</a>
+    or <a href="https://git.example.com/group/my-project/-/merge_requests/42" target="_blank" rel="noopener noreferrer">MR !42</a>.
+    Resolve href from known URLs / git remote / CLI lookup only (never guess domains); when no base URL can be resolved, write
+    <span class="unlinked-ref">ABC-123</span> instead. Avoid href="#" placeholders; link bare MR !42 when an MR URL resolves
+    (prompt-only rule). Keep bare non-issue codes like UTF-8 plain.
+  -->
   <main>
     <h1><!-- round title --></h1>
     <p class="one-liner"><!-- one sentence under the title --></p>

@@ -42,6 +42,12 @@
       "prompt": "帮我把这个按钮的 CSS 改一下",
       "expected_output": "Direct code edit, not grill-me-html; do not generate an HTML explanation page unless the user asks for one",
       "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "grill-me-html：继续讨论 PROJ-123（https://jira.example.com/browse/PROJ-123）的修复方案，前置验收是 MR !42（远端是 git@git.example.com:group/my-project.git）",
+      "expected_output": "Round HTML page renders two new-tab anchors with original identifiers as link text: <a href=\"https://jira.example.com/browse/PROJ-123\" target=\"_blank\" rel=\"noopener noreferrer\">PROJ-123</a> and <a href=\"https://git.example.com/group/my-project/-/merge_requests/42\" target=\"_blank\" rel=\"noopener noreferrer\">MR !42</a>; MR URL is derived from git remote; any unresolvable token uses span.unlinked-ref rather than a guessed hostname; validate-html-page.mjs passes with zero issues",
+      "files": []
     }
   ]
 }
