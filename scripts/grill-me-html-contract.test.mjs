@@ -69,6 +69,9 @@ test("grill-me-html frontmatter and routing contract", () => {
   assert.match(skill, /Every round/i);
   assert.match(skill, /reference\.md/);
   assert.match(skill, /assets\/round-shell\.html/);
+  assert.match(skill, /target="_blank"/);
+  assert.match(skill, /rel="noopener noreferrer"/);
+  assert.match(skill, /unlinked-ref/);
   assert.doesNotMatch(skill, /AskUserQuestion/);
   assert.doesNotMatch(skill, /platform X uses|X 平台用/);
 });
@@ -84,8 +87,14 @@ test("grill-me-html reference and shell stay static and deid-safe", () => {
   assert.match(reference, /not reproduced on real device/i);
   assert.match(reference, /Options/i);
   assert.match(reference, /Recommendation/i);
+  assert.match(reference, /External reference hyperlinks/);
+  assert.match(reference, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(reference, /unlinked-ref/);
+  assert.match(reference, /git remote get-url origin/);
 
   const shell = read(shellUrl);
+  assert.match(shell, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(shell, /unlinked-ref/);
   assert.match(shell, /<style/i);
   assert.doesNotMatch(shell, /<script/i);
   assert.match(shell, /color-scheme:\s*light dark/);
