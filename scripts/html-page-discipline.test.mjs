@@ -335,3 +335,46 @@ test("host skills reference html-page-discipline and shells pass shared static v
     assert.deepEqual(validateHtmlPageFile(shellPath, { profile: "static" }), [], `${shellRel} passes shared static validator`);
   }
 });
+
+test("rejects directory, fragment-only, and query-only image src and image link href", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hpd-nonfile-"));
+  try {
+    fs.mkdirSync(path.join(dir, "evidence"));
+    fs.writeFileSync(path.join(dir, "evidence", "a.png"), Buffer.from("89504e47", "hex"));
+
+    // positive control: real relative file passes in both profiles
+    assert.deepEqual(
+      validateHtmlPageText(page('<a href="./evidence/a.png" target="_blank" rel="noopener noreferrer"><img src="./evidence/a.png" alt="ok"></a>'), { profile: "static", baseDir: dir }),
+      [],
+    );
+    assert.deepEqual(
+      validateHtmlPageText(page('<img src="./evidence/a.png?x=1#y" alt="ok">', snippet), { profile: "rich", baseDir: dir }),
+      [],
+    );
+
+    for (const bad of ["#", "#frag", "?img", "?", "./evidence/", "evidence", "."]) {
+      const richIssues = validateHtmlPageText(page(`<img src="${bad}" alt="bad">`, snippet), { profile: "rich", baseDir: dir });
+      assert.ok(richIssues.length > 0, `rich profile rejects bad src="${bad}"`);
+      const staticIssues = validateHtmlPageText(page(`<a href="./evidence/a.png" target="_blank" rel="noopener noreferrer"><img src="${bad}" alt="bad"></a>`), { profile: "static", baseDir: dir });
+      assert.ok(staticIssues.length > 0, `static profile rejects bad src="${bad}"`);
+    }
+
+    for (const badHref of ["?zoom", "#full", "./evidence/"]) {
+      const richHrefIssues = validateHtmlPageText(page(`<a href="${badHref}" target="_blank" rel="noopener noreferrer"><img src="./evidence/a.png" alt="x"></a>`, snippet), { profile: "rich", baseDir: dir });
+      assert.ok(richHrefIssues.length > 0, `rejects relative image <a> bad href="${badHref}"`);
+      const staticHrefIssues = validateHtmlPageText(page(`<a href="${badHref}" target="_blank" rel="noopener noreferrer"><img src="./evidence/a.png" alt="x"></a>`), { profile: "static", baseDir: dir });
+      assert.ok(staticHrefIssues.length > 0, `static rejects <a> bad image href="${badHref}"`);
+    }
+
+    // directory passed as the HTML page path returns clean File not found instead of EISDIR stack
+    assert.deepEqual(validateHtmlPageFile(dir), [`File not found: ${dir}`]);
+    assert.ok(validateGrillHtmlText(page('<section id="design-tree-context">c</section><a href="?zoom" target="_blank"><img src="?i" alt="x"></a>'), { mode: "ui", baseDir: dir }).length > 0, "grill wrapper also rejects query-only image src/href");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("lightbox close handler tests event target so toolbar and caption clicks do not close", () => {
+  assert.ok(snippet.includes("var target = e.target;"), "close handler reads e.target");
+  assert.ok(snippet.includes("target.id === 'hpd-lightbox' || target.id === 'hpd-lb-vp' || target.id === 'hpd-lb-inner'"), "backdrop check uses original target ids");
+});

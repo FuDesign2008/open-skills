@@ -249,7 +249,7 @@ import {
 |--------|---------|----------|
 | `profile` | `"static"` | `"static"` rejects `<script>` and enforces `<a target="_blank">` image zoom; `"rich"` allows `<script>` and enforces `<main>` + `#hpd-lightbox` lightbox rules |
 | `allowBase64` | `false` | Set `true` to allow `data:` image `src` (still blocked as a `static` zoom target) |
-| `baseDir` | `undefined` | Base directory for resolving relative `src` and relative image `href` disk-existence checks; skipped when undefined |
+| `baseDir` | `undefined` | Base directory for resolving relative `src` and relative image `href` disk-existence checks; skipped when undefined. Checked targets must be existing regular files (directories, query-only, and fragment-only values fail) |
 | `requireTargetBlank` | `true` | When `true`, every `<a>` with an `http(s)://` `href` must have `target="_blank"` (case-insensitive). Legacy wrappers that historically enforced `target="_blank"` only as a writing-prompt rule on text anchors pass `false` so existing pages are not broken; note that `static` image-zoom `<a>` wrappers always require `target="_blank"` regardless of this flag |
 | `allowRelativeImageHref` | `true` | When `true`, `<a>` tags wrapping an `<img>` may use a relative path `href` (not `#...`, `data:`, `javascript:`, or any `scheme:` prefix). Non-image `<a>` tags still reject relative `href`. Legacy wrappers that want to forbid relative image links too may pass `false` |
 | `requireMain` | `true` | When `true`, requires a `<main>` element containing non-whitespace text or child content. Pass `false` only for partial HTML fragments |

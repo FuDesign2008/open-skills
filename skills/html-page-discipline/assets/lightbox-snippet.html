@@ -277,7 +277,8 @@
       }
       t = t.parentNode;
     }
-    if (t && (t.id === 'hpd-lightbox' || t.id === 'hpd-lb-vp' || t.id === 'hpd-lb-inner')) {
+    var target = e.target;
+    if (target && (target.id === 'hpd-lightbox' || target.id === 'hpd-lb-vp' || target.id === 'hpd-lb-inner')) {
       closeLb();
     }
   });

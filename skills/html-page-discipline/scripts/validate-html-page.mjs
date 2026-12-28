@@ -228,11 +228,20 @@ export function findBareIssueKeys(html) {
   return [...found];
 }
 
+function isExistingFile(p) {
+  try {
+    return fs.statSync(p).isFile();
+  } catch {
+    return false;
+  }
+}
+
 function isRelativePath(value) {
   if (typeof value !== "string") return false;
   const v = value.trim();
-  if (!v || v.startsWith("#") || v.startsWith("//")) return false;
-  return !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v);
+  if (!v || v.startsWith("#") || v.startsWith("?") || v.startsWith("//")) return false;
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v)) return false;
+  return v.split("#")[0].split("?")[0].trim().length > 0;
 }
 
 function resolveLocalFile(baseDir, urlPath) {
@@ -387,7 +396,7 @@ export function validateHtmlPageText(html, options = {}) {
     }
     if (relativeImgOk && !navigable && hasBaseDir) {
       const targetPath = resolveLocalFile(baseDir, trimmed);
-      if (!fs.existsSync(targetPath)) missingAnchorFiles.push(targetPath);
+      if (!isExistingFile(targetPath)) missingAnchorFiles.push(targetPath);
     }
     if (requireTargetBlank && /^https?:\/\//i.test(trimmed)) {
       const target = typeof a.target === "string" ? a.target.trim().toLowerCase() : "";
@@ -438,10 +447,14 @@ export function validateHtmlPageText(html, options = {}) {
           `Image uses base64 data: src (use a relative file path, or pass allowBase64 for standalone single-file distribution): ${img.raw.slice(0, 60)}`,
         );
       }
-    } else if (!isHttp && !srcTrim.startsWith("//") && hasBaseDir) {
-      const p = resolveLocalFile(baseDir, srcTrim);
-      if (!fs.existsSync(p)) {
-        issues.push(`Image src file does not exist: ${p}`);
+    } else if (!isHttp && !srcTrim.startsWith("//")) {
+      if (!isRelativePath(srcTrim)) {
+        issues.push(`Image src must be a relative file path or http(s) URL (fragment/query-only values are not image files): ${srcTrim.slice(0, 120)}`);
+      } else if (hasBaseDir) {
+        const p = resolveLocalFile(baseDir, srcTrim);
+        if (!isExistingFile(p)) {
+          issues.push(`Image src file does not exist: ${p}`);
+        }
       }
     }
 
@@ -466,7 +479,7 @@ export function validateHtmlPageText(html, options = {}) {
           );
         } else if (isRelativePath(aHref) && hasBaseDir) {
           const p = resolveLocalFile(baseDir, aHref);
-          if (!fs.existsSync(p)) {
+          if (!isExistingFile(p)) {
             issues.push(`Image link href target file does not exist: ${p}`);
           }
         }
@@ -490,7 +503,7 @@ export function validateHtmlPageText(html, options = {}) {
 }
 
 export function validateHtmlPageFile(filePath, options = {}) {
-  if (!fs.existsSync(filePath)) {
+  if (!isExistingFile(filePath)) {
     return [`File not found: ${filePath}`];
   }
   const opts = { ...options };
