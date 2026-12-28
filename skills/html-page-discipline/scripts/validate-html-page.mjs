@@ -564,9 +564,15 @@ function main() {
   if (failed > 0) process.exit(1);
 }
 
-const isCli =
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+const isCli = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    // Compare real paths so invocation through symlinked skill directories still runs main()
+    return fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+  }
+})();
 if (isCli) {
   main();
 }
