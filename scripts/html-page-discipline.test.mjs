@@ -378,3 +378,50 @@ test("lightbox close handler tests event target so toolbar and caption clicks do
   assert.ok(snippet.includes("var target = e.target;"), "close handler reads e.target");
   assert.ok(snippet.includes("target.id === 'hpd-lightbox' || target.id === 'hpd-lb-vp' || target.id === 'hpd-lb-inner'"), "backdrop check uses original target ids");
 });
+
+
+test("symlinked skill directory invocation still runs CLI main and prints output", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "hpd-symlink-cli-"));
+  try {
+    const linkHpd = path.join(tmp, "linked-hpd");
+    const linkGrill = path.join(tmp, "linked-grill");
+    try {
+      fs.symlinkSync(path.join(repoRoot, "skills", "html-page-discipline"), linkHpd, "dir");
+      fs.symlinkSync(path.join(repoRoot, "skills", "grill-me-html"), linkGrill, "dir");
+    } catch (e) {
+      if (e.code === "EPERM" || e.code === "EACCES") return; // platforms without symlink privilege
+      throw e;
+    }
+    const dir = path.join(tmp, "page");
+    fs.mkdirSync(path.join(dir, "evidence"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "evidence", "a.png"), Buffer.from("89504e47", "hex"));
+    const htmlPath = path.join(dir, "p.html");
+    fs.writeFileSync(htmlPath, page('<img src="./evidence/a.png" alt="ok">', snippet));
+
+    // Public validator through symlinked skill dir: must exit 0 AND print OK (never silent exit 0)
+    const r1 = spawnSync(process.execPath, [path.join(linkHpd, "scripts", "validate-html-page.mjs"), htmlPath, "--profile", "rich"], { encoding: "utf8" });
+    assert.equal(r1.status, 0, r1.stderr);
+    assert.match(r1.stdout, /OK\s+/);
+
+    // grill-me-html wrapper via symlinked dir pointing to its real sibling layout
+    // Build a realistic sibling layout under tmp2 so ../../html-page-discipline resolves naturally
+    const layout = path.join(tmp, "layout", "skills");
+    fs.mkdirSync(layout, { recursive: true });
+    const grillTarget = path.join(repoRoot, "skills", "grill-me-html");
+    const hpdTarget = path.join(repoRoot, "skills", "html-page-discipline");
+    fs.symlinkSync(grillTarget, path.join(layout, "grill-me-html"), "dir");
+    fs.symlinkSync(hpdTarget, path.join(layout, "html-page-discipline"), "dir");
+    const r2 = spawnSync(process.execPath, [path.join(layout, "grill-me-html", "scripts", "validate-html-page.mjs"), "--mode", "ui", htmlPath], { encoding: "utf8" });
+    // rich html has <script> so grill static wrapper should FAIL (exit 1) AND print FAIL — proves main ran!
+    assert.equal(r2.status, 1, `expected grill static wrapper to reject script page but got status=${r2.status}`);
+    assert.match(r2.stderr, /FAIL\s+/);
+
+    const staticHtmlPath = path.join(dir, "s.html");
+    fs.writeFileSync(staticHtmlPath, page('<a href="./evidence/a.png" target="_blank" rel="noopener noreferrer"><img src="./evidence/a.png" alt="ok"></a>'));
+    const r3 = spawnSync(process.execPath, [path.join(linkHpd, "scripts", "validate-html-page.mjs"), staticHtmlPath, "--profile", "static"], { encoding: "utf8" });
+    assert.equal(r3.status, 0, r3.stderr);
+    assert.match(r3.stdout, /OK\s+/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
