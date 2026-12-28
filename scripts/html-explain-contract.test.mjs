@@ -22,6 +22,7 @@ test("html-explain contract", () => {
   const depsBlock = skill.match(/^dependencies:\n((?:  - .+\n)*)/m);
   assert.ok(depsBlock, "dependencies block present");
   assert.match(depsBlock[0], /system-browser-open-discipline/);
+  assert.match(depsBlock[0], /html-page-discipline/);
   assert.doesNotMatch(depsBlock[0], /explain-clearly/);
 
   const description = skill.split("\n").find((line) => line.startsWith("description:"));
@@ -56,7 +57,7 @@ test("html-explain contract", () => {
   const agents = fs.readFileSync(agentsUrl, "utf8");
   assert.match(
     agents,
-    /\| html-explain \| 工具 \| system-browser-open-discipline（轻量 HTML 解释 MR\/diff；必要时 optional 加载 explain-clearly；强依赖系统浏览器纪律） \|/,
+    /\| html-explain \| 工具 \| system-browser-open-discipline、html-page-discipline（轻量 HTML 解释 MR\/diff；必要时 optional 加载 explain-clearly；强依赖系统浏览器纪律） \|/,
   );
 
   const reference = fs.readFileSync(referenceUrl, "utf8");

@@ -16,6 +16,27 @@ Sample placeholder MR URL (deid-safe):
 
 `https://example.com/group/project/-/merge_requests/123`
 
+## External references and images (static profile)
+
+Canonical rules live in `html-page-discipline` (`html-page-discipline/reference.md` → External reference hyperlinks, Image source priority, Image click-to-zoom profiles). `html-explain` pages run the **`static` profile** (script-free, zoom via new-tab links).
+
+- **Hyperlinks**: cite MRs, issues, and docs as `<a href="<verified-url>" target="_blank" rel="noopener noreferrer">original identifier</a>`, for example:
+
+  ```html
+  <a href="https://example.com/group/project/-/merge_requests/123" target="_blank" rel="noopener noreferrer">MR !123</a>
+  <a href="https://jira.example.com/browse/ABC-123" target="_blank" rel="noopener noreferrer">ABC-123</a>
+  ```
+
+  Resolve `href` only from verified URLs, session bases, `git remote get-url origin`, or read-only lookup (never guess domains); use `<span class="unlinked-ref">ABC-123</span>` when unresolved. Every `<a>` carries a real non-empty `href` (`http(s)://` or `file://`); `href="#"` placeholders fail validation.
+- **Images**: save screenshots under `.html-explain/evidence/` so a page at `.html-explain/<slug>.html` references them relatively as `./evidence/<name>.png`. Wrap each content `<img>` in `<a href="./evidence/<name>.png" target="_blank" rel="noopener noreferrer">` so clicking opens the full image in a new tab. Use relative paths (`./evidence/...`) or stable `https://` URLs for `src`, never `file:///...` and no base64 `data:` images by default. Decorative images may carry `data-no-zoom` to skip zoom wrapping while keeping valid `src`.
+- **Validator command before browser open** (`<skill-dir>` is the installed `html-page-discipline` skill directory — for example `<this-skill-dir>/../html-page-discipline` resolved from `html-explain`'s own skill directory, `~/.agents/skills/html-page-discipline`, or `~/.claude/skills/html-page-discipline`, not a cwd-relative `skills/...` path alone):
+
+  ```bash
+  node <skill-dir>/scripts/validate-html-page.mjs .html-explain/<topic-slug>-<local-YYYYMMDD-HHmm>.html --profile static
+  ```
+
+  Exit code 0 (`OK   <file> (static)`) is required before opening; fix any `FAIL` issues and re-run until it passes.
+
 ## Escalation decision table
 
 | Subject | Path |

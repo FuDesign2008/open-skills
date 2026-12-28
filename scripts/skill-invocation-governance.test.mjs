@@ -110,6 +110,7 @@ test("created and rewritten skills have valid, de-identified skill-creator evals
     "git-conflict-resolve",
     "solve-workflow",
     "grill-me-html",
+    "html-page-discipline",
     "debug-workflow",
     "distill-session",
   ];

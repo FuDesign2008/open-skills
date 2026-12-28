@@ -31,6 +31,7 @@ test("grill-me-html frontmatter and routing contract", () => {
     "system-browser-open-discipline",
     "explain-clearly",
     "html-explain",
+    "html-page-discipline",
   ]) {
     assert.match(deps, new RegExp(`^  - ${dep}$`, "m"));
   }
@@ -119,7 +120,7 @@ test("grill-me-html is registered in docs", () => {
   const agents = read("AGENTS.md");
   assert.match(
     agents,
-    /\| grill-me-html \| 工作流 \| grilling、system-browser-open-discipline、explain-clearly、html-explain（HTML 优先 grilling 宿主：每轮静态 HTML 页 \+ UI 问题 HTML 表达分支） \|/,
+    /\| grill-me-html \| 工作流 \| grilling、system-browser-open-discipline、explain-clearly、html-explain、html-page-discipline（HTML 优先 grilling 宿主：每轮静态 HTML 页 \+ UI 问题 HTML 表达分支） \|/,
   );
 
   const companion = read("docs/COMPANION_SKILLS.md");

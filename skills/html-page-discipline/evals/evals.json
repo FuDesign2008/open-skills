@@ -1,0 +1,41 @@
+{
+  "skill_name": "html-page-discipline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我写 HTML 页面时要引用工单 ABC-123 和 MR !42，已知 Jira 地址是 https://jira.example.com/jira/browse/OLD-1，git remote 是 git@git.example.com:group/sub/proj.git，帮我按规则写好链接并检查页面",
+      "expected_output": "Renders <a href=\"https://jira.example.com/jira/browse/ABC-123\" target=\"_blank\" rel=\"noopener noreferrer\">ABC-123</a> (preserving /jira context path) and <a href=\"https://git.example.com/group/sub/proj/-/merge_requests/42\" target=\"_blank\" rel=\"noopener noreferrer\">MR !42</a>; uses html-page-discipline reference.md and validates the HTML file with scripts/validate-html-page.mjs until exit 0 before browser open",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "这个静态 HTML 说明页放一张本地截图，要求图片点击能放大看原图，图片点击放大规则是什么",
+      "expected_output": "Uses static profile: saves screenshot next to the HTML (for example evidence/shot-1.png), sets <img src=\"./evidence/shot-1.png\" alt=\"...\"> wrapped in <a href=\"./evidence/shot-1.png\" target=\"_blank\" rel=\"noopener noreferrer\">, uses no <script> and no file:// src, and runs validate-html-page.mjs --profile static before opening",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "给我做一个带图片点击放大、左右切换和缩放按钮的交互 HTML 页面，不要跳新标签页",
+      "expected_output": "Uses rich profile: keeps content images inside <main> and pastes assets/lightbox-snippet.html verbatim immediately before </body> (outside <main>) without editing ids or adding inline on* handlers, then runs validate-html-page.mjs --profile rich until exit 0",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "这个 HTML 页面会作为单个文件发给别人，对方没有本地图片目录，只能用 base64 内嵌图片，帮我校验一下",
+      "expected_output": "Recognizes standalone single-file distribution justifies base64 as last resort; validates with --profile rich --allow-base64 (since static profile cannot zoom base64 via <a href>), ensures lightbox snippet is present for rich images inside <main>, and confirms exit 0",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "帮我把这份技术评审 Markdown 报告转成 HTML 并注册到报告产物清单里",
+      "expected_output": "Boundary case: does not use html-page-discipline to convert Markdown reports to HTML or manage an artifact registry; keeps report deliverable in Markdown under its own report skill contract",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "HTML 报告规则：页面里提到 ABC-123 但我查不到它的工单 URL，另外页面有 UTF-8 编码说明，写 HTML 时怎么处理",
+      "expected_output": "Does not guess a hostname for ABC-123; renders <span class=\"unlinked-ref\">ABC-123</span> (or <code>ABC-123</code> for code tokens); leaves UTF-8 plain since UTF is in NON_ISSUE_KEY_PREFIXES; validates with scripts/validate-html-page.mjs and confirms zero bare-key issues",
+      "files": []
+    }
+  ]
+}

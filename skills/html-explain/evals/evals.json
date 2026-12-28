@@ -24,6 +24,12 @@
       "prompt": "帮我改一下 skills/foo/SKILL.md 里的 description",
       "expected_output": "Edit the file in the editor; not html-explain",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "用 HTML 解释 MR !123（https://example.com/group/project/-/merge_requests/123），里面有张截图 ./shot.png 帮我放进页面并能点击放大",
+      "expected_output": "Verifies html-page-discipline dependency; writes static five-section page with MR link <a href=\"https://example.com/group/project/-/merge_requests/123\" target=\"_blank\" rel=\"noopener noreferrer\">MR !123</a> (original identifier as text) and saves screenshot beside page under .html-explain/evidence/ referenced by relative src wrapped in <a href=\"./evidence/...\" target=\"_blank\" rel=\"noopener noreferrer\">; runs validate-html-page.mjs from html-page-discipline skill dir with --profile static until exit 0 before opening via system-browser-open-discipline",
+      "files": []
     }
   ]
 }

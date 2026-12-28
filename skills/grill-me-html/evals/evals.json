@@ -48,6 +48,12 @@
       "prompt": "grill-me-html：继续讨论 PROJ-123（https://jira.example.com/browse/PROJ-123）的修复方案，前置验收是 MR !42（远端是 git@git.example.com:group/my-project.git）",
       "expected_output": "Round HTML page renders two new-tab anchors with original identifiers as link text: <a href=\"https://jira.example.com/browse/PROJ-123\" target=\"_blank\" rel=\"noopener noreferrer\">PROJ-123</a> and <a href=\"https://git.example.com/group/my-project/-/merge_requests/42\" target=\"_blank\" rel=\"noopener noreferrer\">MR !42</a>; MR URL is derived from git remote; any unresolvable token uses span.unlinked-ref rather than a guessed hostname; validate-html-page.mjs passes with zero issues",
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "用 HTML 表达这个 UI 问题：表格横向滚动条遮挡最后一列，截图在 ./shot.png，远端是 git@git.example.com:group/my-project.git，关联 ABC-123",
+      "expected_output": "Checks html-page-discipline dependency alongside other dependencies; UI-issue static page saves screenshot under an evidence folder next to the HTML and references it by relative path wrapped in <a href=\"./evidence/...\" target=\"_blank\" rel=\"noopener noreferrer\"> (no file:// src, no base64 data: src by default); links ABC-123 from verified base or uses span.unlinked-ref; runs node <skill-dir>/scripts/validate-html-page.mjs --mode ui <path> until exit 0 before opening via system-browser-open-discipline",
+      "files": []
     }
   ]
 }
