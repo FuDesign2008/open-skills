@@ -48,7 +48,9 @@ node <skill-dir>/scripts/validate-html-page.mjs --mode round --profile rich <pat
 6. **Candidate fixes and recommendation** — option comparison table and recommendation.
 7. **Open questions** — what needs the user's confirmation.
 
-Choose static or rich using the same presentation rule as round pages. Validate with:
+Choose static or rich using the same presentation rule as round pages. For every page type, answers and open-question replies stay in chat; page controls support exploration rather than answer submission. Round-mode chat replies contain the brief questions, recommendations, and page path.
+
+Validate with:
 
 ```bash
 node <skill-dir>/scripts/validate-html-page.mjs --mode ui --profile <static|rich> <path>

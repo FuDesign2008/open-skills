@@ -31,7 +31,7 @@ In grilling mode, the agent MUST follow `grilling`'s design-tree protocol and MU
 
 ### Requirement: Round pages use static or rich profiles with OS light/dark tokens
 
-Round pages MUST use the `static` profile by default and the `rich` profile when display interaction would materially help branch exploration, state comparison, or sequence understanding. Static pages MUST contain no scripts. Rich pages MAY use display-oriented scripts and controls, but answers MUST stay in chat and core questions and recommendations MUST remain visible without interaction. Both profiles MUST use the established OS light/dark tokens.
+Round pages MUST default to `static`; use `rich` when branch, state, or sequence interaction materially improves understanding. Static pages MUST contain no scripts. Rich pages MAY use display-oriented scripts and controls, but answers MUST stay in chat and core content MUST remain readable without interaction. Inline CSS MUST use shell custom properties, `color-scheme: light dark`, a dark `prefers-color-scheme` block overriding tokens only, and `var(--*)` in component rules.
 
 #### Scenario: Page has no scripts or answer controls
 
@@ -46,7 +46,7 @@ Round pages MUST use the `static` profile by default and the `rich` profile when
 #### Scenario: Rich page supports exploration without capturing answers
 
 - **WHEN** switching branches, states, or steps would materially improve understanding
-- **THEN** the agent may use rich display controls and scripts while keeping the question, options, recommendation, and answer exchange available in the page and chat without a page form submission
+- **THEN** the agent may use rich display controls and scripts while keeping the question, options, and recommendation visible in the page and the answer exchange in chat, without a page form submission
 
 ### Requirement: On-demand single-question explanation generates an HTML page
 
@@ -87,7 +87,7 @@ When real-device screenshots or measurements are available the agent MUST use th
 
 ### Requirement: Validator rejects non-navigable hrefs and bare issue keys
 
-`scripts/validate-html-page.mjs` MUST wrap `html-page-discipline`'s validator with a `static` default profile and an explicit `rich` option. Both profiles MUST retain the existing navigable-href and bare-issue-key checks. `reference.md` and `SKILL.md` MUST document profile selection and the unchanged checks.
+`scripts/validate-html-page.mjs` MUST use the shared validator with default `static` and optional `rich`. Both profiles MUST reject anchors lacking `http(s)://`/`file://` `href` (relative only for image anchors) and bare `\b[A-Z][A-Z0-9]{1,}-\d+\b` keys outside `<a>`, `<code>`, `<pre>`, `<head>`/`<style>`, comments, and exact `unlinked-ref`, except `NON_ISSUE_KEY_PREFIXES`. Bare `!<digits>` MUST NOT be regex-failed; docs MUST cover both profiles.
 
 #### Scenario: Placeholder or empty href fails validation
 
