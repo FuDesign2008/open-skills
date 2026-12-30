@@ -143,7 +143,7 @@ npx skills add mattpocock/skills -g --yes \
 | `test-first-discipline` | `test-driven-development`（硬依赖；缺则 abort；方法论委托伴生） |
 | `completion-evidence-discipline` | `verification-before-completion`（硬依赖；缺则 abort；宣称完成前验证委托伴生） |
 | `feature-branch-closeout` | `finishing-a-development-branch`（硬依赖；缺则 abort；收尾习惯委托伴生；受保护分支合入仍走 `merge-discipline`） |
-| `grill-me-html` | `grilling`（硬依赖；缺则 abort；访谈协议委托伴生；主机负责每轮静态 HTML 页与按需单题解释） |
+| `grill-me-html` | `grilling`（硬依赖；缺则 abort；访谈协议委托伴生；主机负责每轮静态或交互式 HTML 页与按需单题解释） |
 
 ### Complementary（互补重叠，路由时 Prefer 伴生习惯）
 
