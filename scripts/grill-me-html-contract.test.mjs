@@ -64,7 +64,10 @@ test("grill-me-html frontmatter and routing contract", () => {
   assert.match(skill, /explain-clearly/);
   assert.match(skill, /html-explain/);
   assert.match(skill, /abort/i);
-  assert.match(skill, /static HTML|Static HTML/i);
+  assert.match(skill, /Static is the default/);
+  assert.match(skill, /--profile <static\|rich>/);
+  assert.match(skill, /rich profile/i);
+  assert.match(skill, /answers stay in chat/i);
   assert.match(skill, /design[- ]tree/i);
   assert.match(skill, /not reproduced on real device/i);
   assert.match(skill, /Every round/i);
@@ -77,7 +80,7 @@ test("grill-me-html frontmatter and routing contract", () => {
   assert.doesNotMatch(skill, /platform X uses|X 平台用/);
 });
 
-test("grill-me-html reference and shell stay static and deid-safe", () => {
+test("grill-me-html reference documents both profiles and shell stays static and deid-safe", () => {
   const reference = read(referenceUrl);
   assert.match(reference, /example\.com/);
   assert.match(reference, /my-project/);
@@ -92,6 +95,9 @@ test("grill-me-html reference and shell stay static and deid-safe", () => {
   assert.match(reference, /target="_blank" rel="noopener noreferrer"/);
   assert.match(reference, /unlinked-ref/);
   assert.match(reference, /git remote get-url origin/);
+  assert.match(reference, /--profile rich/);
+  assert.match(reference, /### Rich profile/);
+  assert.match(reference, /lightbox-snippet\.html/);
 
   const shell = read(shellUrl);
   assert.match(shell, /target="_blank" rel="noopener noreferrer"/);
@@ -120,12 +126,12 @@ test("grill-me-html is registered in docs", () => {
   const agents = read("AGENTS.md");
   assert.match(
     agents,
-    /\| grill-me-html \| 工作流 \| grilling、system-browser-open-discipline、explain-clearly、html-explain、html-page-discipline（HTML 优先 grilling 宿主：每轮静态 HTML 页 \+ UI 问题 HTML 表达分支） \|/,
+    /\| grill-me-html \| 工作流 \| grilling、system-browser-open-discipline、explain-clearly、html-explain、html-page-discipline（HTML 优先 grilling 宿主：每轮静态或交互式 HTML 页 \+ UI 问题 HTML 表达分支） \|/,
   );
 
   const companion = read("docs/COMPANION_SKILLS.md");
   assert.match(
     companion,
-    /\| `grill-me-html` \| `grilling`（硬依赖；缺则 abort；访谈协议委托伴生；主机负责每轮静态 HTML 页与按需单题解释） \|/,
+    /\| `grill-me-html` \| `grilling`（硬依赖；缺则 abort；访谈协议委托伴生；主机负责每轮静态或交互式 HTML 页与按需单题解释） \|/,
   );
 });

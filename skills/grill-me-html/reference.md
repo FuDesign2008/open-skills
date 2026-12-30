@@ -24,18 +24,19 @@ Write the page in the user's language. English headings below are examples.
    - **Question** — number and restated question.
    - **Why it matters** — the consequence of getting this wrong.
    - **Options** — comparison table with option, meaning, and trade-off.
-   - **Diagram** — only when the subject has a shape (role handoff, topology, flow); omit when there is no shape.
+   - **Diagram** — static or interactive when the subject has a shape; omit when there is no shape.
    - **Recommendation** — the recommended answer and its consequence.
    - **Unlocks** — downstream questions unlocked by each answer.
 4. **Round footer** — round timestamp / page path.
 
-Keep the page static: no scripts and no interactive answer controls. Validate with:
+Use the static profile by default. Choose rich when switching branches, states, or steps materially improves understanding; keep every question, option, and recommendation readable without using a control. Validate with:
 
 ```bash
-node <skill-dir>/scripts/validate-html-page.mjs --mode round <path>
+node <skill-dir>/scripts/validate-html-page.mjs --mode round --profile static <path>
+node <skill-dir>/scripts/validate-html-page.mjs --mode round --profile rich <path>
 ```
 
-`<skill-dir>` is the directory containing `grill-me-html`'s `SKILL.md` (for example `<repo>/skills/grill-me-html` inside this repo or `~/.agents/skills/grill-me-html` when installed globally).
+`<skill-dir>` is the directory containing `grill-me-html`'s `SKILL.md` (for example `<repo>/skills/grill-me-html` in this repository or `~/.agents/skills/grill-me-html` when installed globally). Omitting `--profile` retains the static default.
 
 ## UI-issue page outline
 
@@ -47,11 +48,15 @@ node <skill-dir>/scripts/validate-html-page.mjs --mode round <path>
 6. **Candidate fixes and recommendation** — option comparison table and recommendation.
 7. **Open questions** — what needs the user's confirmation.
 
-Validate with `node <skill-dir>/scripts/validate-html-page.mjs --mode ui <path>`.
+Choose static or rich using the same presentation rule as round pages. Validate with:
+
+```bash
+node <skill-dir>/scripts/validate-html-page.mjs --mode ui --profile <static|rich> <path>
+```
 
 ## External reference hyperlinks
 
-Applies to every page mode (round, on-demand single-question, and UI-issue). Plain-text issue keys or MR numbers force the reader to copy-paste into a search bar; make them one-click jumps instead.
+Applies to every page mode and presentation profile. Plain-text issue keys or MR numbers force the reader to copy-paste into a search bar; make them one-click jumps instead.
 
 **Canonical rules**: see `html-page-discipline` (`html-page-discipline/reference.md` → External reference hyperlinks, covering full href resolution priority, SSH/SCP port and context-path handling, `NON_ISSUE_KEY_PREFIXES`, and exact `unlinked-ref` token semantics). `grill-me-html` applies the same core contract and its validator enforces the shared hyperlink checks below.
 
@@ -68,35 +73,41 @@ Applies to every page mode (round, on-demand single-question, and UI-issue). Pla
 
 ### Validator rules enforced by `grill-me-html/scripts/validate-html-page.mjs`
 
-`validate-html-page.mjs` wraps `html-page-discipline`'s `validateHtmlPageText` with `profile: "static"`, `requireTargetBlank: false`, `allowRelativeImageHref: true`, `requireMain: true`, `requireTokens: true` (plus `baseDir` = HTML file directory in `validateHtmlFile` and the CLI). It checks:
+The wrapper passes `profile: "static"` by default or the explicitly selected `static` / `rich` profile to the shared validator. It retains `allowBase64: false`, `requireTargetBlank: false`, `allowRelativeImageHref: true`, `requireMain: true`, and `requireTokens: true`; `baseDir` is the HTML file directory for file and CLI validation. `--mode round|ui` controls the required `design-tree-context` section independently of `--profile static|rich`.
 
-1. **Static HTML & readability**: no `<script>` open tags, no inline `on*=` event handlers, `color-scheme: light dark`, `prefers-color-scheme: dark` overrides, and non-empty `<main>`. `--mode round` additionally requires `id="design-tree-context"`; `--mode ui` omits that section requirement.
-2. **Anchor `href` check**: every `<a>` must carry a real `href` attribute (not `data-href` or `xlink:href`) that is `http://`, `https://` (with a host), or `file://` — except `<a>` tags wrapping an `<img>` may also use a relative image path `href` (`allowRelativeImageHref: true`), whose target must exist on disk when `baseDir` is known. Missing, empty, `#fragment` placeholder, or non-web-scheme values fail validation. In this legacy wrapper, non-image `<a>` `target="_blank"` remains a prompt rule (`requireTargetBlank: false`), whereas image-zoom `<a>` wrappers always require `target="_blank"` via the static profile check.
-3. **Bare issue-key check**: visible body text (outside `<a>`, `<code>`, `<pre>`, `<head>`, `<style>`, HTML comments, and elements whose `class` list contains the exact token `unlinked-ref`) is scanned for `\b[A-Z][A-Z0-9]{1,}-\d+\b`. Matches whose prefix is in `NON_ISSUE_KEY_PREFIXES` (`UTF`, `HTTP`, `SHA`, etc.) pass — so `UTF-8`, `HTTP-2`, `SHA-256` never fail. Any other unlinked match fails in one combined issue listing offending tokens.
+1. **Structure & readability**: the static profile rejects `<script>` open tags; both profiles reject inline `on*=` event handlers and require `color-scheme: light dark`, `prefers-color-scheme: dark` overrides, and non-empty `<main>`. `--mode round` additionally requires `id="design-tree-context"`; `--mode ui` omits that section requirement.
+2. **Anchor `href` check in both profiles**: every `<a>` must carry a real `href` attribute (not `data-href` or `xlink:href`) that is `http://`, `https://` (with a host), or `file://` — except `<a>` tags wrapping an `<img>` may also use a relative image path `href`, whose target must exist on disk when `baseDir` is known. Missing, empty, `#fragment` placeholder, or non-web-scheme values fail validation. Non-image `<a>` `target="_blank"` remains a prompt rule (`requireTargetBlank: false`), whereas static image-zoom `<a>` wrappers require `target="_blank"` via the static profile check.
+3. **Bare issue-key check in both profiles**: visible body text (outside `<a>`, `<code>`, `<pre>`, `<head>`, `<style>`, HTML comments, and elements whose `class` list contains the exact token `unlinked-ref`) is scanned for `\b[A-Z][A-Z0-9]{1,}-\d+\b`. Matches whose prefix is in `NON_ISSUE_KEY_PREFIXES` (`UTF`, `HTTP`, `SHA`, etc.) pass — so `UTF-8`, `HTTP-2`, `SHA-256` never fail. Any other unlinked match fails in one combined issue listing offending tokens.
 4. **No bare `!<digits>` regex gate**: `!42` also appears in shell syntax, so bare `!<digits>` is a strong prompt rule (link it whenever a GitLab MR base URL resolves) rather than a validator regex failure.
 
 Before writing a round or UI page, scan the drafted body for issue keys and MR tokens; fix any validator failure by linking to the resolved URL (preferred) or wrapping in `unlinked-ref` only when no URL could be resolved.
 
-## Static image zoom and source priority
+## Image rules by presentation profile
 
-`grill-me-html` pages are `static` profile pages (no scripts, so no in-page lightbox overlay):
+### Static profile
 
-- **Source priority**: relative local path first (`./evidence/shot-1.png` relative to the HTML file), then stable `https://` image URL. Save local screenshots to disk before referencing them. Base64 `data:` images are disallowed by default in this wrapper (`allowBase64: false`), and `<img src="file:///...">` always fails.
+- **Source priority**: relative local path first (`./evidence/shot-1.png` relative to the HTML file), then stable `https://` image URL. Save local screenshots to disk before referencing them. Base64 `data:` images and `<img src="file:///...">` fail validation.
 - **Clickable image wrap**: wrap every content `<img>` (without `data-no-zoom`) in `<a href="<relative-image-path-or-https-url>" target="_blank" rel="noopener noreferrer">` so clicking opens the original image in a new browser tab without scripts.
-- **When enforced**: the wrapper runs shared static image checks whenever at least one `<img>` appears, in both `--mode round` and `--mode ui` (and in `validateHtmlText` / `validateHtmlFile`). Pages with zero `<img>` are unaffected. Local relative `src` and relative `<a>` image `href` targets are verified on disk when `baseDir` is available (`validateHtmlFile` and CLI always supply it; `validateHtmlText(html)` only checks string structure unless `baseDir` is passed).
+- **When enforced**: static image checks run whenever at least one `<img>` appears in either mode. Local relative `src` and relative `<a>` image `href` targets are verified on disk when `baseDir` is available.
+
+### Rich profile
+
+Follow the canonical `html-page-discipline` rich-image rules. Keep content images inside `<main>` and include the shared lightbox markup and behavior from `html-page-discipline/assets/lightbox-snippet.html` when content images are present; the static new-tab anchor is not required in this profile. Relative local files and stable `https://` sources remain preferred, while base64 and `file://` image sources stay disallowed. Pages without content images do not need the lightbox.
 
 ## Worked example (public placeholder)
 
 Topic: "Choose a caching strategy for the task list endpoint" for `example.com/my-project`.
 
-A round page could include:
+A static round page could include:
 
 - Q1: Where should the cache live? Options: in-process memory / shared cache service / no cache. Recommendation: shared cache service. Unlocks: Q2 invalidation and Q3 staleness budget.
 - An options comparison table, a small flow diagram (client → API → shared cache → database), and the recommendation sentence under the question.
 
+If the subject instead requires exploring several eviction branches and their downstream states, a rich page can add branch or state controls while retaining the same visible options and recommendations.
+
 ## Color scheme and assets
 
-`assets/round-shell.html` sets `color-scheme: light dark` and defines `--bg`, `--fg`, `--muted`, `--surface`, `--border`, `--code-bg`, `--accent`, `--accent-bg`. Light values are the defaults; `@media (prefers-color-scheme: dark)` overrides only those tokens. Component rules use `var(--*)`.
+`assets/round-shell.html` sets `color-scheme: light dark` and defines `--bg`, `--fg`, `--muted`, `--surface`, `--border`, `--code-bg`, `--accent`, `--accent-bg`. Light values are the defaults; `@media (prefers-color-scheme: dark)` overrides only those tokens. Component rules use `var(--*)`. It remains a static baseline; rich pages may extend it with display-oriented behavior after the core content is complete.
 
 ## Output naming
 
